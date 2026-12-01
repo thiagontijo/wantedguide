@@ -1,0 +1,749 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wanted Guide</title><meta name="description" content="Guia de fã para GTA VI: missões em ordem, segredos, coleção e checklist do seu progresso."><meta name="theme-color" content="#0b0a12"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Wanted Guide"><style>:root{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}html{background:#0b0a12}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Mr+Dafoe&family=Rammetto+One&display=swap">
+<style>
+/* Tema: menu de pausa e HUD de jogo de crime em mundo aberto, na noite neon de Vice City.
+   Painéis pretos de canto reto com 2px de respiro, linha aberta invertida em branco como a seleção do menu,
+   abas com barra de cor, estrelas de procurado, radar com vida e colete, rota de GPS ligando as missões
+   e a faixa de "Missão cumprida". Um tema só, escuro, de propósito. */
+:root {
+  --bg: #0b0a12; --black: #000000; --p1: #15131f; --p2: #211e30; --line: #2e2a42; --line2: #4d4869;
+  --ink: #f6f4fb; --ink2: #c1bcd8; --ink3: #9993b5;
+  --pink: #ff3d9a; --orange: #ff9a3c; --gold: #f0c850; --green: #72cc72; --blue: #5db6e5; --red: #ff5a4f; --purple: #b89cff;
+  --f-logo: "Rammetto One", "Arial Black", Impact, sans-serif;
+  --f-disp: "Anton", "Arial Narrow", Impact, sans-serif;
+  --f-lab: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-neon: "Mr Dafoe", "Brush Script MT", cursive;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--f-body); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--black); }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+a { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.wrap { --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px)); max-width: 780px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* HUD do topo: busca, estrelas e contador */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--black); border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--pink), var(--orange), var(--gold)) 1; }
+.hud { display: flex; gap: 10px; align-items: center; padding-block: 9px; }
+.hud input { flex: 1; min-width: 0; height: 44px; border: 2px solid var(--line2); border-radius: 0; background: var(--p1); color: var(--ink); padding: 0 12px; font: 500 16px/1 var(--f-body); -webkit-appearance: none; appearance: none; }
+.hud input::placeholder { color: var(--ink3); font: 600 14px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; }
+.hud input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.hud input:focus { outline: 0; border-color: var(--pink); }
+.limpa { flex: none; height: 44px; padding: 0 12px; border: 2px solid var(--ink); background: none; font: 700 13px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; }
+.hud-r { flex: none; display: grid; gap: 4px; justify-items: end; }
+.stars { font-size: 15px; line-height: 1; letter-spacing: 2px; color: var(--line2); white-space: nowrap; }
+.stars b { font-weight: 400; color: var(--ink); text-shadow: 0 0 6px rgba(255, 255, 255, .6); }
+.grana { font: 700 13px/1 var(--f-lab); letter-spacing: .08em; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aviso { padding-block: 0 10px; color: var(--orange); font-size: 14px; }
+
+/* Abas do menu de pausa */
+.tabs { position: fixed; inset: auto 0 0 0; z-index: 25; background: var(--black); border-top: 2px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs .wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding-left: max(2px, env(safe-area-inset-left, 0px)); padding-right: max(2px, env(safe-area-inset-right, 0px)); }
+.tab { background: none; border: 0; display: grid; justify-items: center; gap: 4px; padding: 10px 2px 8px; min-height: 58px; color: var(--ink2); font: 400 12.5px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { background: var(--ink); color: var(--black); box-shadow: inset 0 4px 0 var(--pink); }
+main { padding-block: 16px 96px; }
+@media (min-width: 860px) {
+  .tabs { position: static; border-top: 0; background: none; padding-bottom: 0; }
+  .tabs .wrap { display: flex; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 10px; }
+  .tab { flex: 1; grid-auto-flow: column; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 12px 8px 10px; font-size: 15px; background: var(--p2); }
+  .tab svg { width: 18px; height: 18px; }
+  main { padding-bottom: 48px; }
+}
+
+/* Textos */
+.aba-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.aba-h h1 { min-width: 0; font: 400 28px/1 var(--f-logo); letter-spacing: .01em; text-transform: uppercase; color: var(--ink); text-shadow: 3px 3px 0 var(--pink); overflow-wrap: anywhere; }
+.aba-p { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.aba-p .bar { flex: 1; }
+.h2 { display: flex; align-items: center; gap: 10px; font: 400 22px/1.1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; }
+.h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.h3 { font: 700 13px/1.1 var(--f-lab); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 18px 0 6px; }
+.mut { color: var(--ink2); font-size: 14.5px; }
+.vazio { color: var(--ink2); padding: 14px; background: var(--p1); }
+.bar { display: block; height: 8px; background: var(--line);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(10% - 2px), transparent calc(10% - 2px), transparent 10%);
+  mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(10% - 2px), transparent calc(10% - 2px), transparent 10%); }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--orange)); }
+.lista { display: grid; gap: 2px; }
+
+/* Início: cartão-postal e HUD */
+.cartao { position: relative; height: clamp(184px, 24vw, 230px); overflow: hidden; margin: -16px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));
+  background: linear-gradient(180deg, #160b3a 0%, #5a1a78 36%, #d4347f 64%, #ff7d45 86%, #ffc857 100%); }
+.cartao::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 40%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 112 340 72' preserveAspectRatio='none'%3E%3Cpath fill='%230b0a12' d='M0 184v-30h14v-10h10v-14h12v24h10v-34h8v-8h6v8h8v34h12v-18h14v18h10v-26h16v26h30v-12h12v12h40v-20h10v-12h8v12h10v20h14v-30h12v30h20v-14h16v14h22v-22h14v22h12v30z'/%3E%3C/svg%3E") repeat-x right bottom / auto 100%; }
+.cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.logo { position: absolute; z-index: 2; left: var(--gl); top: 16px; line-height: 1; }
+.logo span { display: block; font: 400 24px/1 var(--f-logo); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-shadow: 2px 2px 0 var(--black); }
+.logo b { display: block; margin-top: 4px; font: 400 clamp(66px, 8.4vw, 84px)/.9 var(--f-neon); color: var(--ink); transform: rotate(-5deg); transform-origin: left bottom; text-shadow: 0 0 5px var(--ink), 0 0 14px var(--pink), 0 0 30px var(--pink), 3px 4px 0 #8f0f52; }
+.hudbox { display: flex; gap: 16px; align-items: center; background: var(--black); padding: 14px; }
+.radar { flex: none; width: 112px; height: 112px; }
+.st { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.st-r { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; }
+.st-r i { width: 10px; height: 10px; }
+.st-r small { font: 700 12px/1 var(--f-lab); letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); }
+.st-r p { grid-column: 1 / -1; font: 400 30px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
+.st-r p span { font: 500 15px/1.2 var(--f-body); color: var(--ink2); }
+.wanted { font: 700 13px/1.3 var(--f-lab); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.wanted .stars { margin-right: 6px; }
+.bloco { margin-top: 26px; }
+.bloco > .lista, .bloco > .mut { margin-top: 10px; }
+.area { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; width: 100%; background: var(--p1); border: 0; padding: 13px 14px; text-align: left; }
+.area b { min-width: 0; font: 400 18px/1.15 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.area span { font: 700 14px/1 var(--f-lab); letter-spacing: .06em; text-transform: uppercase; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.area .bar { grid-column: 1 / -1; height: 6px; }
+.area p { grid-column: 1 / -1; }
+.ajuste { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 8px 8px 8px 14px; background: var(--p1); }
+.opc { flex: none; border: 0; background: none; padding: 10px 6px; font: 700 15px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.opc::before { content: "◄  "; color: var(--ink3); }
+.opc::after { content: "  ►"; color: var(--ink3); }
+.dica { display: grid; gap: 8px; padding: 12px 14px 14px; background: var(--black); }
+.dica b { font-weight: 600; }
+.dica p { color: var(--ink2); font-size: 15.5px; max-width: 68ch; }
+.rodape { margin-top: 30px; padding-top: 16px; border-top: 2px solid var(--line); color: var(--ink3); font-size: 13.5px; display: grid; gap: 8px; }
+.rodape summary { cursor: pointer; }
+.rodape ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.rodape li { overflow-wrap: anywhere; }
+
+/* Filtros e grupos */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 12px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 38px; border: 2px solid var(--line2); background: none; padding: 8px 12px; color: var(--ink2); font: 700 13.5px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; }
+.chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--black); }
+.grp { margin-top: 2px; scroll-margin-top: 86px; }
+.grp-h { display: grid; grid-template-columns: 1fr auto; gap: 9px 12px; align-items: center; width: 100%; background: var(--black); border: 0; padding: 14px 14px 12px; text-align: left; }
+.grp-t { min-width: 0; font: 400 19px/1.15 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.grp-t::before { content: ""; display: inline-block; width: 8px; height: 8px; border-right: 2px solid var(--ink3); border-bottom: 2px solid var(--ink3); transform: rotate(-45deg); margin-right: 12px; translate: 0 -3px; }
+.is-open > .grp-h { box-shadow: inset 0 4px 0 var(--pink); }
+.is-open > .grp-h .grp-t::before { transform: rotate(45deg); translate: 0 -5px; }
+.grp-n { font: 700 14px/1 var(--f-lab); letter-spacing: .06em; text-transform: uppercase; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.is-full > .grp-h .grp-n { color: var(--gold); }
+.grp-h .bar { grid-column: 1 / -1; height: 6px; }
+.grp-b { display: grid; gap: 2px; margin-top: 2px; padding-bottom: 12px; }
+.grp-s { color: var(--ink2); font-size: 15.5px; padding: 12px 14px; background: var(--p1); }
+.nota { color: var(--orange); font-size: 14.5px; padding: 12px 14px; background: var(--p1); }
+.sec { font: 700 13px/1.1 var(--f-lab); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); padding: 14px 2px 4px; }
+
+/* Linha de item */
+.item { position: relative; background: var(--p1); }
+.row { display: flex; align-items: stretch; min-height: 54px; }
+.blip { flex: none; width: 46px; display: grid; justify-items: center; align-content: start; padding-top: 13px; }
+.blip b { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--black); color: var(--ink); border: 2px solid var(--ink2); font: 700 13px/1 var(--f-lab); font-variant-numeric: tabular-nums; }
+.q-jason .blip b { border-color: var(--blue); }
+.q-lucia .blip b { border-color: var(--pink); }
+.q-ambos .blip b { border-color: var(--gold); }
+.row-b { flex: 1; min-width: 0; display: grid; gap: 4px; align-content: center; background: none; border: 0; text-align: left; padding: 11px 4px 11px 14px; }
+.blip + .row-b { padding-left: 2px; }
+.row-b:disabled { cursor: default; color: inherit; opacity: 1; }
+.row-t { font-weight: 600; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.row-alt { font-size: 14.5px; color: var(--ink2); overflow-wrap: anywhere; }
+.row-m { font: 600 13.5px/1.25 var(--f-lab); letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); overflow-wrap: anywhere; }
+.chk { flex: none; width: 54px; display: grid; place-items: center; background: none; border: 0; padding: 0; }
+.chk i { width: 26px; height: 26px; border: 2px solid var(--ink); display: grid; place-items: center; }
+.chk svg { width: 17px; height: 17px; opacity: 0; stroke: var(--black); }
+.is-done .chk i { background: var(--gold); border-color: var(--gold); }
+.is-done .chk svg { opacity: 1; }
+.is-done .row-t { color: var(--ink2); }
+.is-pop .chk i { animation: pop .24s ease-out; }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.tag { font: 700 11.5px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border: 1.5px solid var(--line2); color: var(--ink2); }
+.tag-seg { border-color: var(--orange); color: var(--orange); }
+.tag-rumor { border-color: var(--purple); color: var(--purple); }
+.is-ab > .row { background: var(--ink); color: var(--black); }
+.is-ab > .row .row-t { color: var(--black); }
+.is-ab > .row .row-alt, .is-ab > .row .row-m { color: #3b3752; }
+.is-ab > .row .chk i { border-color: var(--black); }
+.is-ab > .row .tag { border-color: var(--black); color: var(--black); }
+.tag-jason { background: var(--blue); border-color: var(--blue); color: var(--black); }
+.tag-lucia { background: var(--pink); border-color: var(--pink); color: var(--black); }
+.tag-ambos { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.tag-warn { background: var(--red); border-color: var(--red); color: var(--black); }
+.det { position: relative; z-index: 1; display: grid; gap: 10px; background: var(--p2); padding: 12px 14px 14px; font-size: 15.5px; overflow-wrap: anywhere; }
+.det p { max-width: 68ch; white-space: pre-line; }
+.det b { display: block; font: 700 12px/1.3 var(--f-lab); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.src { font-size: 13.5px; color: var(--ink3); }
+.btn-s { display: inline-block; justify-self: start; border: 2px solid var(--ink); background: none; padding: 8px 12px; color: var(--ink); font: 700 13px/1.2 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+/* Rota de GPS ligando as missões */
+.rota { display: grid; gap: 2px; }
+.rota .item::before { content: ""; position: absolute; left: 21px; top: -2px; bottom: 0; width: 4px; background: var(--gold); }
+.rota .item:first-child::before { top: 27px; }
+.rota .item:last-child::before { bottom: auto; height: 29px; }
+.rota .item:only-child::before { display: none; }
+.fora { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; background: var(--p1); }
+.fora small { display: block; color: var(--ink3); font-size: 13.5px; }
+.step { display: flex; align-items: center; gap: 2px; flex: none; }
+.step button { width: 44px; height: 44px; border: 2px solid var(--ink); background: none; font: 400 22px/1 var(--f-disp); }
+.step output { min-width: 46px; text-align: center; font: 400 24px/1 var(--f-disp); color: var(--green); font-variant-numeric: tabular-nums; }
+
+/* Busca sem resultado e faixa de missão cumprida */
+.wasted { padding: 44px 0; text-align: center; }
+.wasted b { display: block; font: 400 clamp(34px, 11vw, 60px)/1 var(--f-logo); letter-spacing: .02em; text-transform: uppercase; color: var(--red); text-shadow: 3px 3px 0 var(--black); }
+.wasted p { margin-top: 14px; color: var(--ink2); }
+.faixa { position: fixed; left: 0; right: 0; top: 32%; z-index: 40; pointer-events: none; text-align: center; padding: 30px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); opacity: 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .94) 24%, rgba(0, 0, 0, .94) 76%, transparent); }
+.faixa.on { animation: faixa 2s ease both; }
+@keyframes faixa { 0% { opacity: 0; transform: scale(1.08); } 9% { opacity: 1; transform: none; } 82% { opacity: 1; } 100% { opacity: 0; } }
+.faixa b { display: block; font: 400 clamp(25px, 7.6vw, 46px)/1.05 var(--f-logo); text-transform: uppercase; color: var(--gold); text-shadow: 3px 3px 0 var(--black), 0 0 22px rgba(240, 200, 80, .35); text-wrap: balance; }
+.faixa span { display: block; margin-top: 10px; font: 700 16px/1.2 var(--f-lab); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.faixa .resp { margin-top: 6px; color: var(--green); }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .faixa.on { opacity: 1; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap hud">
+    <input id="busca" type="search" placeholder="Buscar missão, arma, lugar…" aria-label="Buscar no guia" autocomplete="off" enterkeyhint="search">
+    <button class="limpa" id="limpa" data-a="limpar" hidden>Limpar</button>
+    <div class="hud-r" id="hud"></div>
+  </div>
+  <p class="wrap aviso" id="aviso" role="status" hidden></p>
+  <nav class="tabs" aria-label="Seções do guia"><div class="wrap" id="abas"></div></nav>
+</header>
+<main class="wrap" id="conteudo"><p class="vazio">Carregando…</p></main>
+<div class="faixa" id="faixa" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const num = n => Number(n || 0).toLocaleString('pt-BR');
+const https = u => typeof u === 'string' && /^https:\/\//.test(u);
+const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'fonte'; } };
+
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ABAS = [
+  { id: 'inicio', nome: 'Início', ico: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/>') },
+  { id: 'historia', nome: 'História', ico: svg('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h5.5"/>') },
+  { id: 'mundo', nome: 'Mundo', ico: svg('<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>') },
+  { id: 'colecao', nome: 'Coleção', ico: svg('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>') },
+  { id: 'segredos', nome: 'Segredos', ico: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>') }
+];
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
+// Pôr do sol com palmeiras: desenho próprio, só formas simples. O céu e os prédios vêm do CSS.
+const CENA = '<svg class="cena" viewBox="0 0 360 184" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs>'
+  + '<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient>'
+  + '<clipPath id="fendas"><rect x="170" y="60" width="180" height="62"/><rect x="170" y="127" width="180" height="9"/><rect x="170" y="141" width="180" height="8"/><rect x="170" y="154" width="180" height="6"/><rect x="170" y="165" width="180" height="5"/><rect x="170" y="175" width="180" height="4"/></clipPath>'
+  + '<symbol id="palma" viewBox="0 0 120 170"><path d="M55 170c1-44 4-78 11-112l5 1c-6 36-8 68-7 111z"/><path d="M68 58C50 34 26 30 6 44c20-6 42-2 58 16zM68 58C56 26 34 10 12 12c20 6 38 22 52 48zM68 58c0-28 12-46 30-54-12 14-20 32-24 56zM68 58c16-22 36-28 50-22-16 0-32 8-46 26zM68 58c20-6 38 2 48 20-14-12-30-16-48-14zM68 58c-14 2-28 14-34 32 8-14 20-24 36-26z"/></symbol>'
+  + '</defs><g clip-path="url(#fendas)"><circle cx="258" cy="132" r="60" fill="url(#sol)"/></g>'
+  + '<g fill="#0b0a12"><use href="#palma" x="268" y="22" width="116" height="164"/><use href="#palma" x="218" y="84" width="72" height="102"/><g transform="translate(76 0) scale(-1 1)"><use href="#palma" x="0" y="96" width="62" height="88"/></g></g></svg>';
+const CHAVE = 'guia-leonida:v1';
+
+let G = null;                 // dados do guia (guia.json)
+const ITEM = new Map();       // id -> { it, g }
+const GRUPO = new Map();      // id -> grupo
+let MISSOES = [];             // missões da história, em ordem
+let F = null;                 // onde o jogador está (recalculado a cada desenho)
+
+// Progresso. done[id] = +hora (feito) ou -hora (desmarcado); vale sempre o registro mais novo.
+const st = { done: {}, extra: {}, cfg: { spoiler: true, lang: 'en', t: 0 } };
+const ui = { aba: 'inicio', q: '', falta: false, open: new Set(), exp: new Set(), rev: new Set(), chip: {}, ult: null };
+const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
+
+const feito = id => (st.done[id] || 0) > 0;
+
+/* ---------- guardar o progresso ---------- */
+function gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) { /* sem armazenamento neste navegador */ } }
+function lerLocal() { try { const b = localStorage.getItem(CHAVE); if (b) fundir(JSON.parse(b)); } catch (e) { /* segue só em memória */ } }
+
+// Junta outro estado no atual. Devolve o que só existe aqui, para mandar à conta.
+function fundir(outro) {
+  const meu = {}; let mudou = false;
+  const od = (outro && typeof outro.done === 'object' && outro.done) || {};
+  for (const id in od) {
+    const v = Number(od[id]) || 0;
+    if (Math.abs(v) > Math.abs(st.done[id] || 0)) { st.done[id] = v; mudou = true; }
+  }
+  for (const id in st.done) {
+    if (Math.abs(st.done[id]) > Math.abs(Number(od[id]) || 0)) (meu.done = meu.done || {})[id] = st.done[id];
+  }
+  const oe = (outro && typeof outro.extra === 'object' && outro.extra) || {};
+  for (const id in oe) {
+    const e = oe[id];
+    if (e && (e.t || 0) > ((st.extra[id] || {}).t || 0)) { st.extra[id] = { n: Number(e.n) || 0, t: e.t }; mudou = true; }
+  }
+  for (const id in st.extra) {
+    if ((st.extra[id].t || 0) > ((oe[id] || {}).t || 0)) (meu.extra = meu.extra || {})[id] = st.extra[id];
+  }
+  const oc = (outro && typeof outro.cfg === 'object' && outro.cfg) || {};
+  if ((oc.t || 0) > (st.cfg.t || 0)) { st.cfg = { spoiler: oc.spoiler !== false, lang: oc.lang === 'pt' ? 'pt' : 'en', t: oc.t }; mudou = true; }
+  else if ((st.cfg.t || 0) > (oc.t || 0)) meu.cfg = st.cfg;
+  return { mudou, meu: Object.keys(meu).length ? meu : null };
+}
+
+function juntar(a, b) {
+  if (!a) return b;
+  for (const k in b) a[k] = k === 'cfg' ? b[k] : Object.assign(a[k] || {}, b[k]);
+  return a;
+}
+function enfileirar(patch) {
+  if (!nuvem.ref) return;
+  nuvem.fila = juntar(nuvem.fila, patch);
+  clearTimeout(nuvem.relogio);
+  nuvem.relogio = setTimeout(descarregar, 700);
+}
+async function descarregar() {
+  if (nuvem.gravando || !nuvem.fila || !nuvem.ref || nuvem.existe === null) return;
+  const patch = nuvem.fila; nuvem.fila = null; nuvem.gravando = true;
+  let denovo = false;
+  try {
+    if (nuvem.existe) await nuvem.ref.update(patch);
+    else { await nuvem.ref.set({ v: 1, done: st.done, extra: st.extra, cfg: st.cfg }); nuvem.existe = true; }
+    nuvem.erro = false; nuvem.tentou = false;
+  } catch (e) {
+    const cod = e && e.code;
+    nuvem.fila = juntar(patch, nuvem.fila || {});
+    if (cod === 'unavailable' && !nuvem.tentou) { nuvem.tentou = true; denovo = true; }
+    else if (cod === 'invalid_argument' && nuvem.existe && !nuvem.tentou) { nuvem.existe = false; nuvem.tentou = true; denovo = true; }
+    else {
+      nuvem.erro = true;
+      if (cod !== 'unavailable' && cod !== 'resource_exhausted' && cod !== 'quota_exceeded') { nuvem.ref = null; nuvem.modo = 'local'; nuvem.fila = null; }
+    }
+  } finally {
+    nuvem.gravando = false;
+    avisar();
+    if (denovo) setTimeout(descarregar, 1500 + Math.random() * 1500);
+    else if (!nuvem.erro && nuvem.fila) descarregar();
+  }
+}
+async function ligarNuvem() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') return;
+  let db, user, uid, ref;
+  try {
+    [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!db || !user) return;
+    uid = await user.id();
+    if (!uid) return;
+    ref = db.doc('data/users/' + uid + '/progresso');
+  } catch (e) { return; }
+  nuvem.ref = ref;
+  const espera = setTimeout(() => { nuvem.lento = true; avisar(); }, 10000);
+  ref.onSnapshot(snap => {
+    const meta = snap.metadata || {};
+    const confirmado = !meta.fromCache;
+    if (confirmado) { clearTimeout(espera); nuvem.lento = false; }
+    if (snap.exists) {
+      nuvem.existe = true;
+      const r = fundir(snap.data());
+      if (r.mudou) { gravarLocal(); desenhar(true); }
+      if (r.meu && confirmado && !meta.hasPendingWrites) enfileirar(r.meu);
+    } else if (confirmado) {
+      nuvem.existe = false;
+      if (Object.keys(st.done).length || Object.keys(st.extra).length || st.cfg.t) enfileirar({});
+    }
+    if (nuvem.modo !== 'conta') { nuvem.modo = 'conta'; if (ui.aba === 'inicio' && !ui.q) desenhar(true); }
+    avisar();
+    if (nuvem.fila) descarregar();
+  }, () => { clearTimeout(espera); nuvem.ref = null; nuvem.modo = 'local'; nuvem.lento = false; avisar(); if (ui.aba === 'inicio' && !ui.q) desenhar(true); });
+}
+function avisar() {
+  const el = $('#aviso'); if (!el) return;
+  let t = '';
+  if (nuvem.erro) t = 'Não consegui salvar na sua conta. O progresso continua guardado neste aparelho e tento de novo no próximo item que você marcar.';
+  else if (nuvem.lento) t = 'A sua conta ainda não respondeu. O que aparece aqui pode estar desatualizado.';
+  el.textContent = t; el.hidden = !t;
+}
+
+/* ---------- mudar o progresso ---------- */
+let tFaixa = 0;
+function faixa(titulo, sub, extra) {
+  const el = $('#faixa');
+  el.innerHTML = `<b>${esc(titulo)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${extra ? `<span class="resp">${esc(extra)}</span>` : ''}`;
+  el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(tFaixa);
+  tFaixa = setTimeout(() => { el.classList.remove('on'); el.hidden = true; }, 2050);
+}
+function alternar(id) {
+  const t = Date.now(), v = feito(id) ? -t : t;
+  st.done[id] = v; ui.ult = id; gravarLocal(); enfileirar({ done: { [id]: v } }); desenhar(true);
+  const x = ITEM.get(id);
+  if (v < 0 || !x || x.g.checavel === false) return;
+  if (x.g.tipo === 'missao') faixa(MISSOES.every(m => feito(m.it.id)) ? 'História completa!' : 'Missão cumprida!', x.it.n, 'Respeito +');
+  else { const c = contagem(x.g); if (c.total > 1 && c.feitos >= c.total) faixa('100% completo!', x.g.titulo); }
+}
+function fora(gid, d) {
+  const g = GRUPO.get(gid); if (!g) return;
+  const lim = Math.max(0, (g.total || 0) - g.itens.length);
+  const n = Math.max(0, Math.min(lim, ((st.extra[gid] || {}).n || 0) + d));
+  st.extra[gid] = { n, t: Date.now() }; gravarLocal(); enfileirar({ extra: { [gid]: st.extra[gid] } }); desenhar(true);
+}
+function ajustar(k, v) {
+  st.cfg = { spoiler: st.cfg.spoiler, lang: st.cfg.lang, [k]: v, t: Date.now() };
+  gravarLocal(); enfileirar({ cfg: st.cfg }); desenhar(true);
+}
+
+/* ---------- contas ---------- */
+function contagem(g) {
+  const listados = g.itens.length, total = Math.max(g.total || 0, listados);
+  let marcados = 0; for (const it of g.itens) if (feito(it.id)) marcados++;
+  const f = Math.min((st.extra[g.id] || {}).n || 0, total - listados);
+  return { total, listados, marcados, fora: f, feitos: marcados + f };
+}
+const conta = g => g.checavel !== false && g.conta !== false;
+function soma(grupos) {
+  let f = 0, t = 0;
+  for (const g of grupos) { if (!conta(g)) continue; const c = contagem(g); f += c.feitos; t += c.total; }
+  return { feitos: f, total: t };
+}
+function frente() {
+  const falta = MISSOES.filter(x => !feito(x.it.id));
+  const prox = falta.find(x => !x.it.opc) || falta[0] || null;
+  const ultCap = MISSOES.length ? (MISSOES[MISSOES.length - 1].it.cap || 0) : 0;
+  return { proxima: prox, fila: prox ? falta.slice(falta.indexOf(prox), falta.indexOf(prox) + 3) : [], cap: prox ? (prox.it.cap || 0) : ultCap, acabou: MISSOES.length > 0 && !prox };
+}
+// Estrelas de procurado: uma por capítulo fechado (ou a proporção, se o jogo não tiver cinco capítulos).
+function estrelas() {
+  let caps = G.grupos.filter(g => g.tipo === 'missao' && (g.cap || 0) >= 1);
+  if (!caps.length) caps = G.grupos.filter(g => g.tipo === 'missao');
+  const fechados = caps.filter(g => { const c = contagem(g); return c.total > 0 && c.feitos >= c.total; }).length;
+  const acesas = caps.length ? Math.min(5, Math.floor(5 * fechados / caps.length)) : 0;
+  return { fechados, caps: caps.length, html: '<b>★</b>'.repeat(acesas) + '★'.repeat(5 - acesas) };
+}
+const pct = c => (c.total ? Math.round(100 * c.feitos / c.total) : 0);
+const barra = c => `<span class="bar"><i style="width:${pct(c)}%"></i></span>`;
+const nomeCap = n => { const g = G.grupos.find(x => x.tipo === 'missao' && x.cap === n); return g ? g.titulo : (n ? 'Capítulo ' + n : 'Prólogo'); };
+
+/* ---------- pedaços de tela ---------- */
+function linha(x, o = {}) {
+  const { it, g } = x;
+  const chk = g.checavel !== false, ok = chk && feito(it.id), ab = ui.exp.has(it.id);
+  const ptn = st.cfg.lang === 'pt' && it.np;
+  const nome = ptn ? it.np : it.n, outro = ptn ? it.n : it.np;
+  const q = ['jason', 'lucia', 'ambos'].includes(norm(it.quem)) ? norm(it.quem) : '';
+  const tags = [];
+  if (it.quem) tags.push([q, it.quem]);
+  if (it.opc) tags.push(['', 'opcional']);
+  if (it.seg) tags.push(['seg', 'secreta']);
+  if (it.perde) tags.push(['warn', 'dá para perder']);
+  if (it.conf === 'media') tags.push(['', 'só 1 fonte']);
+  if (it.conf === 'diverge') tags.push(['', 'fontes divergem']);
+  if (it.conf === 'video') tags.push(['rumor', 'só em vídeos']);
+  if (it.conf === 'baixa') tags.push(['rumor', 'não confirmado']);
+  const meta = [o.grupo ? g.titulo : '', it.onde || ''].filter(Boolean).join(' · ');
+  const mais = !!(it.d || it.local || it.como || it.req || it.rec || typeof it.perde === 'string' || (it.src && it.src.length) || it.link);
+  const id = esc(it.id);
+  let h = `<div class="row${ok ? ' is-done' : ''}${ui.ult === it.id ? ' is-pop' : ''}${q ? ' q-' + q : ''}">`;
+  if (g.tipo === 'missao') h += `<span class="blip" aria-hidden="true"><b>${it.num}</b></span>`;
+  h += `<button class="row-b" data-a="exp" data-id="${id}" aria-expanded="${ab}"${mais ? '' : ' disabled'}>`;
+  h += `<span class="row-t">${esc(nome)}</span>`;
+  if (outro) h += `<span class="row-alt">${esc(outro)}</span>`;
+  if (meta) h += `<span class="row-m">${esc(meta)}</span>`;
+  if (tags.length) h += `<span class="tags">${tags.map(([c, t]) => `<span class="tag${c ? ' tag-' + c : ''}">${esc(t)}</span>`).join('')}</span>`;
+  h += '</button>';
+  if (chk) h += `<button class="chk" data-a="chk" data-id="${id}" aria-pressed="${ok}" aria-label="${ok ? 'Desmarcar' : 'Marcar como feito'}: ${esc(nome)}"><i>${CHECK}</i></button>`;
+  h += '</div>';
+  if (ab && mais) h += detalhe(x);
+  return `<div class="item${ab && mais ? ' is-ab' : ''}">${h}</div>`;
+}
+function detalhe({ it, g }) {
+  const id = esc(it.id);
+  const longe = it.cap == null || it.cap > F.cap;   // ainda não chegou nesse ponto da história
+  const esconde = st.cfg.spoiler && !ui.rev.has(it.id) && ((it.sp && longe) || (g.tipo === 'missao' && (it.cap || 0) > F.cap));
+  if (esconde) return `<div class="det"><button class="btn-s" data-a="rev" data-id="${id}">Mostrar o texto (pode ter spoiler)</button></div>`;
+  let h = '<div class="det">';
+  for (const [r, v] of [['', it.d], ['Onde fica', it.local], ['Como fazer', it.como], ['Precisa de', it.req], ['Você ganha', it.rec], ['Atenção', typeof it.perde === 'string' ? it.perde : '']]) {
+    if (v) h += `<p>${r ? `<b>${r}</b>` : ''}${esc(v)}</p>`;
+  }
+  if (https(it.link)) h += `<a class="btn-s" href="${esc(it.link)}" target="_blank" rel="noopener">Abrir o vídeo</a>`;
+  const src = (it.src || []).filter(https);
+  if (src.length) h += `<p class="src">Fonte: ${src.slice(0, 4).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(dominio(u))}</a>`).join(', ')}</p>`;
+  return h + '</div>';
+}
+function grupoHTML(g) {
+  const c = contagem(g), ab = ui.open.has(g.id), chk = g.checavel !== false;
+  let h = `<section class="grp${ab ? ' is-open' : ''}${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" id="g-${esc(g.id)}">`;
+  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(g.titulo)}</span>`;
+  h += `<span class="grp-n">${chk ? `${num(c.feitos)} de ${num(c.total)}` : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
+  if (ab) h += corpo(g, c);
+  return h + '</section>';
+}
+function corpo(g, c) {
+  const chk = g.checavel !== false, missao = g.tipo === 'missao';
+  let h = '<div class="grp-b">';
+  if (g.sub && !(st.cfg.spoiler && missao && (g.cap || 0) > F.cap)) h += `<p class="grp-s">${esc(g.sub)}</p>`;
+  if (g.nota) h += `<p class="nota">${esc(g.nota)}</p>`;
+  (g.info || []).forEach((b, i) => { h += linha({ it: { id: 'info-' + g.id + '-' + i, n: b.t, d: b.d }, g: { checavel: false, tipo: 'info', titulo: '' } }); });
+  const itens = ui.falta && chk ? g.itens.filter(it => !feito(it.id)) : g.itens;
+  if (missao) h += '<div class="rota">' + itens.map(it => linha({ it, g })).join('') + '</div>';
+  else {
+    let sec = null;
+    for (const it of itens) {
+      if (it.sec && it.sec !== sec) { sec = it.sec; h += `<h3 class="sec">${esc(sec)}</h3>`; }
+      h += linha({ it, g });
+    }
+  }
+  if (!itens.length) h += `<p class="vazio">${g.itens.length ? 'Tudo feito neste grupo.' : 'Ainda não há lista confirmada para este grupo.'}</p>`;
+  if (missao && g.cap != null) {
+    const perde = [...ITEM.values()].filter(x => x.it.perde && x.g.tipo !== 'missao' && x.g.checavel !== false && x.it.cap === g.cap && !(ui.falta && feito(x.it.id)));
+    if (perde.length) h += '<h3 class="sec">Não perca antes de fechar este capítulo</h3>' + perde.map(x => linha(x, { grupo: true })).join('');
+  }
+  if (chk && c.total > c.listados) {
+    h += `<div class="fora"><span>Feitos fora desta lista<small>A lista tem ${num(c.listados)} de ${num(c.total)}.</small></span><span class="step">`
+      + `<button data-a="menos" data-id="${esc(g.id)}" aria-label="Um a menos">−</button><output>${num(c.fora)}</output>`
+      + `<button data-a="mais" data-id="${esc(g.id)}" aria-label="Um a mais">+</button></span></div>`;
+  }
+  return h + '</div>';
+}
+function radar(pv, pc) {
+  return `<svg class="radar" viewBox="0 0 132 132" role="img" aria-label="História em ${pv}%, guia todo em ${pc}%"><defs><clipPath id="rc"><circle cx="66" cy="66" r="47"/></clipPath></defs>`
+    + '<circle cx="66" cy="66" r="47" fill="#1d2b30"/><g clip-path="url(#rc)" fill="none">'
+    + '<path d="M0 98q36-18 66-6t66-14v54H0z" fill="#123844"/>'
+    + '<path d="M8 40l116 18M30 6l22 120M88 4L76 128M4 74l124 12" stroke="#42535a" stroke-width="5"/>'
+    + '<path d="M66 66l10-21 25 4" stroke="#f0c850" stroke-width="4" stroke-linejoin="round"/></g>'
+    + '<circle cx="101" cy="49" r="6" fill="#f0c850" stroke="#000" stroke-width="2"/>'
+    + '<path d="M66 55l8 20-8-5-8 5z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<g fill="none" stroke-width="8"><path d="M61 124A58 58 0 0 1 61 8" stroke="#2e2a42"/><path d="M71 124A58 58 0 0 0 71 8" stroke="#2e2a42"/>'
+    + `<path d="M61 124A58 58 0 0 1 61 8" stroke="#72cc72" pathLength="100" stroke-dasharray="${pv} 100"/>`
+    + `<path d="M71 124A58 58 0 0 0 71 8" stroke="#5db6e5" pathLength="100" stroke-dasharray="${pc} 100"/></g></svg>`;
+}
+
+/* ---------- telas ---------- */
+function vAba(aba) {
+  const grupos = G.grupos.filter(g => g.aba === aba);
+  const tipos = [...new Map(grupos.map(g => [g.tipo, g.tipoNome || g.tipo])).entries()];
+  const at = tipos.some(([id]) => id === ui.chip[aba]) ? ui.chip[aba] : 'tudo';
+  const s = soma(grupos);
+  let h = `<div class="aba-h"><h1>${esc(ABAS.find(a => a.id === aba).nome)}</h1>`
+    + `<button class="chip${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">Só o que falta</button></div>`;
+  if (s.total) h += `<div class="aba-p">${barra(s)}<span class="grana">${num(s.feitos)} de ${num(s.total)}</span></div>`;
+  if (tipos.length > 1) {
+    h += '<div class="chips" role="group" aria-label="Mostrar só um tipo">' + [['tudo', 'Tudo'], ...tipos].map(([id, n]) =>
+      `<button class="chip${at === id ? ' is-on' : ''}" data-a="chip" data-id="${esc(id)}" aria-pressed="${at === id}">${esc(n)}</button>`).join('') + '</div>';
+  }
+  const vis = grupos.filter(g => at === 'tudo' || g.tipo === at);
+  h += vis.map(grupoHTML).join('');
+  if (!vis.length) h += '<p class="vazio">Ainda não há nada confirmado aqui.</p>';
+  return h;
+}
+function vBusca() {
+  const termos = norm(ui.q).split(/\s+/).filter(Boolean), ach = [];
+  for (const x of ITEM.values()) { if (termos.every(t => x.it._s.includes(t))) { ach.push(x); if (ach.length >= 80) break; } }
+  if (!ach.length) return `<div class="wasted"><b>Se deu mal</b><p>Nada com “${esc(ui.q.trim())}”. Tente o nome em inglês ou só um pedaço dele.</p></div>`;
+  return `<div class="aba-h"><h1>Busca</h1><span class="grana">${ach.length >= 80 ? 'mais de 80' : ach.length} ${ach.length === 1 ? 'achado' : 'achados'}</span></div>`
+    + '<div class="lista">' + ach.map(x => linha(x, { grupo: true })).join('') + '</div>';
+}
+function vInicio() {
+  const hist = soma(G.grupos.filter(g => g.tipo === 'missao')), tudo = soma(G.grupos), e = estrelas();
+  const todos = [...ITEM.values()].filter(x => x.g.checavel !== false && !feito(x.it.id));
+  const peso = { alta: 0, media: 1, video: 2, baixa: 3 };
+  let h = `<section class="cartao">${CENA}<h1 class="logo" aria-label="Wanted Guide"><span>Wanted</span><b>Guide</b></h1></section>`;
+  h += `<section class="hudbox">${radar(pct(hist), pct(tudo))}<div class="st">`
+    + `<div class="st-r"><i style="background:var(--green)"></i><small>História</small><p>${num(hist.feitos)} <span>de ${num(hist.total)} missões</span></p></div>`
+    + `<div class="st-r"><i style="background:var(--blue)"></i><small>Guia todo</small><p>${num(tudo.feitos)} <span>de ${num(tudo.total)} itens</span></p></div>`
+    + `<p class="wanted"><span class="stars" aria-hidden="true">${e.html}</span>${e.fechados} de ${e.caps} capítulos fechados</p></div></section>`;
+
+  // O que faço agora?
+  h += '<section class="bloco"><h2 class="h2">O que faço agora?</h2>';
+  if (F.acabou) h += '<p class="mut">História completa. Agora é o resto do mapa.</p>';
+  else if (F.fila.length) h += `<h3 class="h3">Próxima missão</h3><div class="lista">${F.fila.map(x => linha(x)).join('')}</div>`;
+  const perde = todos.filter(x => x.it.perde && x.g.tipo !== 'missao' && x.it.cap != null && x.it.cap === F.cap).slice(0, 6);
+  if (perde.length) h += `<h3 class="h3">Não perca antes de fechar: ${esc(nomeCap(F.cap))}</h3><div class="lista">${perde.map(x => linha(x, { grupo: true })).join('')}</div>`;
+  const pegar = todos.filter(x => x.it.pega && x.it.cap != null && x.it.cap <= F.cap && !perde.includes(x))
+    .sort((a, b) => (peso[a.it.conf] ?? 0) - (peso[b.it.conf] ?? 0)).slice(0, 5);
+  if (pegar.length) h += `<h3 class="h3">Já dá para pegar</h3><div class="lista">${pegar.map(x => linha(x, { grupo: true })).join('')}</div>`;
+  const quase = G.grupos.filter(conta).map(g => ({ g, c: contagem(g) })).filter(o => o.c.total >= 4 && o.c.feitos < o.c.total && o.c.feitos / o.c.total >= 0.75).slice(0, 4);
+  if (quase.length) {
+    h += '<h3 class="h3">Quase completo</h3><div class="lista">' + quase.map(o =>
+      `<button class="area" data-a="vergrupo" data-id="${esc(o.g.id)}"><b>${esc(o.g.titulo)}</b><span>${o.c.total - o.c.feitos === 1 ? 'falta 1' : 'faltam ' + num(o.c.total - o.c.feitos)}</span>${barra(o.c)}</button>`).join('') + '</div>';
+  }
+  const fase = F.cap <= 1 ? 'inicio' : F.cap <= 3 ? 'meio' : 'fim';
+  const dicas = [...ITEM.values()].filter(x => x.g.tipo === 'dica' && !feito(x.it.id) && (x.it.fase === fase || x.it.fase === 'geral' || !x.it.fase))
+    .sort((a, b) => (a.it.fase === fase ? 0 : 1) - (b.it.fase === fase ? 0 : 1)).slice(0, 4);
+  if (dicas.length) {
+    h += '<h3 class="h3">Dicas para esta fase</h3><div class="lista">' + dicas.map(x =>
+      `<div class="dica"><b>${esc(x.it.n)}</b>${x.it.d ? `<p>${esc(x.it.d)}</p>` : ''}<button class="btn-s" data-a="chk" data-id="${esc(x.it.id)}">Já sei</button></div>`).join('') + '</div>';
+  }
+  h += '</section>';
+
+  // Quanto já fiz?
+  h += '<section class="bloco"><h2 class="h2">Quanto já fiz?</h2><div class="lista">';
+  for (const a of ABAS.slice(1)) {
+    const s = soma(G.grupos.filter(g => g.aba === a.id));
+    if (s.total) h += `<button class="area" data-a="aba" data-id="${a.id}"><b>${esc(a.nome)}</b><span>${num(s.feitos)} de ${num(s.total)}</span>${barra(s)}</button>`;
+  }
+  h += '</div></section>';
+
+  // Regra dos 100% do jogo
+  const r = G.regra100;
+  if (r && r.itens && r.itens.length) {
+    h += `<section class="bloco"><h2 class="h2">O que o jogo pede para os 100%</h2>${r.texto ? `<p class="mut" style="max-width:68ch">${esc(r.texto)}</p>` : ''}<div class="lista">`;
+    for (const q of r.itens) {
+      const gs = (q.grupos || []).map(id => GRUPO.get(id)).filter(Boolean);
+      const precisa = q.precisa || q.total || 0;
+      if (gs.length && precisa) {
+        const c = soma(gs), c2 = { feitos: Math.min(c.feitos, precisa), total: precisa };
+        h += `<button class="area" data-a="vergrupo" data-id="${esc(gs[0].id)}"><b>${esc(q.nome)}</b><span>${num(c2.feitos)} de ${num(precisa)}${q.total && q.total !== precisa ? ` (existem ${num(q.total)})` : ''}</span>${barra(c2)}</button>`;
+      } else {
+        h += `<div class="area"><b>${esc(q.nome)}</b><span>${precisa ? num(precisa) : ''}${q.total && q.total !== precisa ? ` de ${num(q.total)}` : ''}</span>${q.nota ? `<p class="mut">${esc(q.nota)}</p>` : ''}</div>`;
+      }
+    }
+    h += '</div></section>';
+  }
+
+  // Ajustes
+  h += '<section class="bloco"><h2 class="h2">Ajustes</h2><div class="lista">'
+    + `<div class="ajuste"><span>Esconder spoilers da história</span><button class="opc" data-a="spoiler" aria-pressed="${!!st.cfg.spoiler}" aria-label="Esconder spoilers da história: ${st.cfg.spoiler ? 'sim' : 'não'}. Tocar para trocar.">${st.cfg.spoiler ? 'Sim' : 'Não'}</button></div>`;
+  if (G.temPt) {
+    const ptAtivo = st.cfg.lang === 'pt';
+    h += `<div class="ajuste"><span>Meu jogo está em</span><button class="opc" data-a="lang" data-id="${ptAtivo ? 'en' : 'pt'}" aria-label="Idioma do jogo: ${ptAtivo ? 'português' : 'inglês'}. Tocar para trocar.">${ptAtivo ? 'Português' : 'Inglês'}</button></div>`;
+  }
+  h += `<div class="ajuste"><span class="mut">${nuvem.modo === 'conta' ? 'Seu progresso fica salvo na sua conta Claude e aparece em todos os seus aparelhos.' : 'Seu progresso fica salvo só neste aparelho.'}</span></div></div></section>`;
+
+  // Rodapé
+  const m = G.meta || {}, fontes = (G.fontes || []).filter(f => https(f.url));
+  h += '<footer class="rodape"><p>Guia de fã, não oficial. Sem ligação com a Rockstar Games nem com a Take-Two Interactive, donas das marcas Grand Theft Auto e GTA.</p>';
+  h += `<p>Dados conferidos em ${esc(m.conferido || '')}${fontes.length ? ` em ${num(fontes.length)} fontes` : ''}. ${esc(m.aviso || '')}</p>`;
+  if (fontes.length) h += `<details><summary>Ver as fontes</summary><ul>${fontes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t || dominio(f.url))}</a></li>`).join('')}</ul></details>`;
+  return h + '</footer>';
+}
+
+/* ---------- desenhar e navegar ---------- */
+function desenhar(manter) {
+  if (!G) return;
+  F = frente();
+  const y = window.scrollY, busca = !!ui.q.trim();
+  $('#conteudo').innerHTML = busca ? vBusca() : ui.aba === 'inicio' ? vInicio() : vAba(ui.aba);
+  ui.ult = null;
+  for (const b of document.querySelectorAll('.tab')) {
+    if (b.dataset.id === ui.aba && !busca) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+  const hist = soma(G.grupos.filter(g => g.tipo === 'missao')), e = estrelas();
+  $('#hud').innerHTML = `<span class="stars" role="img" aria-label="${e.fechados} de ${e.caps} capítulos fechados">${e.html}</span><span class="grana">${num(hist.feitos)} DE ${num(hist.total)} MISSÕES</span>`;
+  $('#hud').hidden = !!ui.q; $('#limpa').hidden = !ui.q;
+  window.scrollTo(0, manter ? y : 0);
+}
+function abrirAtual() {
+  if (ui.aba !== 'historia' || !F || !F.proxima) return;
+  if (!G.grupos.some(g => g.tipo === 'missao' && ui.open.has(g.id))) ui.open.add(F.proxima.g.id);
+}
+function ir(aba) {
+  if (!ABAS.some(a => a.id === aba)) aba = 'inicio';
+  ui.q = ''; $('#busca').value = '';
+  if (location.hash.slice(1) !== aba) { location.hash = aba; return; }
+  ui.aba = aba; F = frente(); abrirAtual(); desenhar(false);
+}
+function verGrupo(gid) {
+  const g = GRUPO.get(gid); if (!g) return;
+  ui.q = ''; $('#busca').value = ''; ui.aba = g.aba; ui.chip[g.aba] = 'tudo'; ui.open.add(gid);
+  if (location.hash.slice(1) !== g.aba) history.replaceState(null, '', '#' + g.aba);
+  desenhar(false);
+  const el = document.getElementById('g-' + gid);
+  if (el) el.scrollIntoView({ block: 'start' });
+}
+const vira = (set, id) => { if (set.has(id)) set.delete(id); else set.add(id); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.dataset.id;
+  switch (b.dataset.a) {
+    case 'aba': ir(id); break;
+    case 'chk': alternar(id); break;
+    case 'exp': vira(ui.exp, id); desenhar(true); break;
+    case 'grp': vira(ui.open, id); desenhar(true); break;
+    case 'rev': ui.rev.add(id); desenhar(true); break;
+    case 'chip': ui.chip[ui.aba] = id; desenhar(true); break;
+    case 'falta': ui.falta = !ui.falta; desenhar(true); break;
+    case 'mais': fora(id, 1); break;
+    case 'menos': fora(id, -1); break;
+    case 'spoiler': ajustar('spoiler', !st.cfg.spoiler); break;
+    case 'lang': ajustar('lang', id === 'pt' ? 'pt' : 'en'); break;
+    case 'vergrupo': verGrupo(id); break;
+    case 'limpar': ui.q = ''; $('#busca').value = ''; desenhar(false); break;
+  }
+});
+let tBusca = 0;
+$('#busca').addEventListener('input', e => { clearTimeout(tBusca); const v = e.target.value; tBusca = setTimeout(() => { ui.q = v; desenhar(false); }, 140); });
+window.addEventListener('hashchange', () => { const a = location.hash.slice(1); ui.aba = ABAS.some(x => x.id === a) ? a : 'inicio'; ui.q = ''; $('#busca').value = ''; F = frente(); abrirAtual(); desenhar(false); });
+
+function preparar(dados) {
+  G = dados; G.grupos = G.grupos || [];
+  let n = 0;
+  for (const g of G.grupos) {
+    g.itens = g.itens || []; GRUPO.set(g.id, g);
+    for (const it of g.itens) {
+      if (it.cap == null && g.cap != null) it.cap = g.cap;
+      if (g.tipo === 'missao') { it.num = ++n; MISSOES.push({ it, g }); }
+      if (it.np) G.temPt = true;
+      it._s = norm([it.n, it.np, it.d, it.onde, it.local, it.como, it.rec, it.req, g.titulo].join(' '));
+      ITEM.set(it.id, { it, g });
+    }
+  }
+}
+
+$('#abas').innerHTML = ABAS.map(a => `<button class="tab" data-a="aba" data-id="${a.id}">${a.ico}<span>${a.nome}</span></button>`).join('');
+lerLocal();
+fetch('guia.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(dados => {
+  preparar(dados);
+  const a = location.hash.slice(1);
+  ui.aba = ABAS.some(x => x.id === a) ? a : 'inicio';
+  F = frente(); abrirAtual(); desenhar(false);
+  ligarNuvem();
+}).catch(() => { $('#conteudo').innerHTML = '<div class="wasted"><b>Se deu mal</b><p>Não consegui carregar os dados do guia. Recarregue a página.</p></div>'; });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  const tinha = !!navigator.serviceWorker.controller;
+  let recarregou = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && !recarregou) { recarregou = true; location.reload(); } });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script><style>
+.inst { position: fixed; left: 12px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 45; max-width: 520px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; background: #000; border: 2px solid #ff3d9a;
+  box-shadow: 0 0 0 2px #000, 0 0 24px rgba(255, 61, 154, .45); color: #f6f4fb; font: 500 15px/1.35 "Barlow", system-ui, sans-serif; }
+.inst img { width: 44px; height: 44px; flex: none; border-radius: 10px; }
+.inst p { margin: 0; flex: 1; }
+.inst b { display: block; font: 700 17px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.inst .ir { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: #ff3d9a; color: #000; font: 700 16px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.inst .x { flex: none; width: 36px; height: 44px; border: 0; background: none; color: #c1bcd8; font-size: 22px; cursor: pointer; }
+.inst svg { vertical-align: -3px; }
+@media (min-width: 761px) { .inst { bottom: 24px; } }
+</style>
+<div class="inst" id="inst" role="dialog" aria-label="Instalar o app" hidden>
+  <img src="icons/icon-192.png" alt="">
+  <p id="inst-txt"></p>
+  <button class="ir" id="inst-ir" type="button" hidden>Instalar</button>
+  <button class="x" id="inst-x" type="button" aria-label="Fechar">×</button>
+</div>
+<script>
+(() => {
+  const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (instalado || window.top !== window) return;
+  const CH = 'wanted:inst-fechado';
+  const pediu = new URLSearchParams(location.search).has('instalar');
+  let fechado = false; try { fechado = localStorage.getItem(CH) === '1'; } catch (e) {}
+  if (fechado && !pediu) return;
+  const el = document.getElementById('inst'), txt = document.getElementById('inst-txt'), ir = document.getElementById('inst-ir');
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const compartilhar = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+  let pedido = null;
+  function mostrar(html, botao) { txt.innerHTML = html; ir.hidden = !botao; el.hidden = false; }
+  if (ios) {
+    mostrar('<b>Instale no iPhone</b>Toque em ' + compartilhar + ' <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.', false);
+  } else if (pediu) {
+    mostrar('<b>Instale o Wanted Guide</b>Se o botão não aparecer, use o menu do navegador e escolha <strong>Instalar app</strong>.', false);
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); pedido = e;
+    mostrar('<b>Instale o Wanted Guide</b>Abre em tela cheia e funciona sem internet.', true);
+  });
+  ir.addEventListener('click', async () => {
+    if (!pedido) return;
+    pedido.prompt();
+    try { await pedido.userChoice; } catch (e) {}
+    pedido = null; el.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { el.hidden = true; });
+  document.getElementById('inst-x').addEventListener('click', () => { el.hidden = true; try { localStorage.setItem(CH, '1'); } catch (e) {} });
+})();
+</script></body></html>
