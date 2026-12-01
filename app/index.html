@@ -190,6 +190,13 @@ main { padding-block: 16px 96px; }
 .faixa b { display: block; font: 400 clamp(25px, 7.6vw, 46px)/1.05 var(--f-logo); text-transform: uppercase; color: var(--gold); text-shadow: 3px 3px 0 var(--black), 0 0 22px rgba(240, 200, 80, .35); text-wrap: balance; }
 .faixa span { display: block; margin-top: 10px; font: 700 16px/1.2 var(--f-lab); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
 .faixa .resp { margin-top: 6px; color: var(--green); }
+/* Barra de desfazer: aparece alguns segundos depois de marcar algo */
+.desfaz { position: fixed; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 46; max-width: 520px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; background: var(--black); border: 2px solid var(--gold); box-shadow: 4px 4px 0 var(--black); }
+.desfaz p { margin: 0; flex: 1; min-width: 0; font: 600 15px/1.25 var(--f-body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desfaz p small { display: block; font: 700 12px/1.2 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.desfaz button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: var(--gold); color: var(--black); font: 700 16px/1 var(--f-lab); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+@media (min-width: 860px) { .desfaz { bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .faixa.on { opacity: 1; }
@@ -207,6 +214,7 @@ main { padding-block: 16px 96px; }
 </header>
 <main class="wrap" id="conteudo"><p class="vazio">Carregando…</p></main>
 <div class="faixa" id="faixa" role="status" hidden></div>
+<div class="desfaz" id="desfaz" role="status" hidden><p id="desfaz-t"></p><button type="button" data-a="desfazer">Desfazer</button></div>
 
 <script>
 (() => {
@@ -362,11 +370,23 @@ function faixa(titulo, sub, extra) {
   clearTimeout(tFaixa);
   tFaixa = setTimeout(() => { el.classList.remove('on'); el.hidden = true; }, 2050);
 }
+// Depois de marcar, a barra "Desfazer" fica alguns segundos na tela, para corrigir um toque sem querer.
+let tDesfaz = 0, idDesfaz = null;
+function oferecerDesfazer(id, nome) {
+  idDesfaz = id;
+  $('#desfaz-t').innerHTML = `<small>Marcado como feito</small>${esc(nome)}`;
+  $('#desfaz').hidden = false;
+  clearTimeout(tDesfaz);
+  tDesfaz = setTimeout(fecharDesfazer, 6000);
+}
+function fecharDesfazer() { clearTimeout(tDesfaz); idDesfaz = null; const el = $('#desfaz'); if (el) el.hidden = true; }
 function alternar(id) {
   const t = Date.now(), v = feito(id) ? -t : t;
   st.done[id] = v; ui.ult = id; gravarLocal(); enfileirar({ done: { [id]: v } }); desenhar(true);
   const x = ITEM.get(id);
-  if (v < 0 || !x || x.g.checavel === false) return;
+  if (v < 0) { if (idDesfaz === id) fecharDesfazer(); return; }
+  if (x) oferecerDesfazer(id, st.cfg.lang === 'pt' && x.it.np ? x.it.np : x.it.n);
+  if (!x || x.g.checavel === false) return;
   if (x.g.tipo === 'missao') faixa(MISSOES.every(m => feito(m.it.id)) ? 'História completa!' : 'Missão cumprida!', x.it.n, 'Respeito +');
   else { const c = contagem(x.g); if (c.total > 1 && c.feitos >= c.total) faixa('100% completo!', x.g.titulo); }
 }
@@ -572,6 +592,14 @@ function vInicio() {
   }
   h += '</div></section>';
 
+  // Os últimos marcados, para desmarcar o que foi marcado sem querer (aparecem mesmo com o filtro "só o que falta")
+  const ultimos = Object.entries(st.done).filter(([k, v]) => v > 0 && ITEM.has(k) && ITEM.get(k).g.checavel !== false)
+    .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => ITEM.get(k));
+  if (ultimos.length) {
+    h += '<section class="bloco"><h2 class="h2">Marcou sem querer?</h2><p class="mut">Os últimos que você marcou. Toque no ✓ para desmarcar.</p>'
+      + `<div class="lista">${ultimos.map(x => linha(x, { grupo: true })).join('')}</div></section>`;
+  }
+
   // Regra dos 100% do jogo
   const r = G.regra100;
   if (r && r.itens && r.itens.length) {
@@ -647,6 +675,7 @@ document.addEventListener('click', e => {
   switch (b.dataset.a) {
     case 'aba': ir(id); break;
     case 'chk': alternar(id); break;
+    case 'desfazer': if (idDesfaz && feito(idDesfaz)) alternar(idDesfaz); fecharDesfazer(); break;
     case 'exp': vira(ui.exp, id); desenhar(true); break;
     case 'grp': vira(ui.open, id); desenhar(true); break;
     case 'rev': ui.rev.add(id); desenhar(true); break;

@@ -1,5 +1,5 @@
-// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão c4a2e46a92.
-const CACHE = 'wanted-c4a2e46a92';
+// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão eb517f7bc8.
+const CACHE = 'wanted-eb517f7bc8';
 const FONTES = 'wanted-fontes';
 const GUARDAR = ["./","index.html","guia.json","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 const FONTES_CSS = "https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Mr+Dafoe&family=Rammetto+One&display=swap";
