@@ -6,14 +6,29 @@
 <title>Wanted Guide: o guia completo de GTA VI no seu celular</title>
 <meta name="description" content="154 missões em ordem, o que fazer, o que não fazer, o que dá para pular, missões escondidas, cheats e easter eggs. Grátis, funciona sem internet.">
 <meta name="theme-color" content="#0b0a12">
+<link rel="canonical" href="https://wantedguide.app/">
+<link rel="alternate" hreflang="pt" href="https://wantedguide.app/">
+<link rel="alternate" hreflang="en" href="https://wantedguide.app/en/">
+<link rel="alternate" hreflang="es" href="https://wantedguide.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://wantedguide.app/">
 <link rel="icon" href="app/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://wantedguide.app/">
 <meta property="og:title" content="Wanted Guide: tudo que o GTA VI não te conta">
 <meta property="og:description" content="154 missões em ordem, o que evitar, o que pular, missões escondidas e truques. Grátis, no seu celular.">
 <meta property="og:image" content="https://wantedguide.app/app/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script>
+// Quem chega na página em português com o navegador em inglês ou espanhol vai para a versão da sua língua.
+// Robôs de busca e quem já escolheu a língua ficam onde estão.
+(function () { try {
+  if ('pt' !== 'pt' || /bot|crawl|spider|slurp|google|bing|facebookexternalhit|whatsapp|telegram|twitter/i.test(navigator.userAgent)) return;
+  var l = localStorage.getItem('wanted:idioma') || ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  if (l === 'en' || l === 'es') location.replace(l + '/' + location.hash);
+} catch (e) {} })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Mr+Dafoe&family=Rammetto+One&display=swap">
@@ -46,6 +61,11 @@ a { color: inherit; }
 .marca img { width: 34px; height: 34px; border-radius: 8px; }
 .marca span { font: 400 15px/1 var(--f-logo); letter-spacing: .08em; text-transform: uppercase; }
 .marca em { font: 400 26px/1 var(--f-neon); color: var(--ink); text-shadow: 0 0 6px var(--pink), 0 0 14px var(--pink); margin-left: -4px; }
+.barra-dir { display: flex; align-items: center; gap: 10px; }
+.idiomas { display: flex; border: 2px solid var(--line); }
+.idiomas a { display: grid; place-items: center; min-width: 34px; min-height: 36px; padding: 0 6px; color: var(--ink2); text-decoration: none; font: 800 14px/1 var(--f-lab); letter-spacing: .08em; }
+.idiomas a:hover { color: var(--ink); }
+.idiomas a[aria-current="page"] { background: var(--gold); color: #000; }
 .mini { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; background: var(--pink); color: #000; text-decoration: none; font: 800 15px/1 var(--f-lab); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 18px rgba(255,61,154,.55); }
 
 /* ---------- hero ---------- */
@@ -198,7 +218,9 @@ section { position: relative; }
 
 @media (max-width: 600px) {
   .bloco { padding: 72px 0; }
+  .barra .mini { padding: 0 11px; }
   .barra .mini span { display: none; }
+  .idiomas a { min-width: 30px; padding: 0 4px; }
   .baixar { padding: 0 20px; min-height: 76px; }
   .hero-in { padding-bottom: 30vh; }
   .sol { bottom: 25%; }
@@ -208,13 +230,21 @@ section { position: relative; }
   .sobe { opacity: 1; transform: none; }
 }
 </style>
+
 </head>
 <body>
 
 <header class="barra">
   <div class="wrap">
     <a class="marca" href="#topo" aria-label="Wanted Guide, início"><img src="app/icons/icon-192.png" alt=""><span>Wanted</span><em>Guide</em></a>
-    <a class="mini" href="app/?instalar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>Baixar<span>&nbsp;grátis</span></a>
+    <div class="barra-dir">
+      <nav class="idiomas" aria-label="Idioma">
+        <a href="" hreflang="pt" lang="pt-BR" data-idioma="pt" aria-current="page">PT</a>
+        <a href="en/" hreflang="en" lang="en" data-idioma="en" >EN</a>
+        <a href="es/" hreflang="es" lang="es" data-idioma="es" >ES</a>
+      </nav>
+      <a class="mini" href="app/?instalar&amp;lang=pt" aria-label="Baixar grátis"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg><span>Baixar grátis</span></a>
+    </div>
   </div>
 </header>
 
@@ -251,7 +281,7 @@ section { position: relative; }
     <h1 class="logo"><span>Wanted</span><b>Guide</b></h1>
     <p class="chamada">Tudo que o jogo <mark>não te conta.</mark></p>
     <p class="sub">154 missões em ordem. O que fazer, o que <strong>nunca</strong> fazer, o que dá para pular, as missões escondidas e os truques. Tudo num app só, no seu bolso.</p>
-    <a class="baixar" href="app/?instalar">
+    <a class="baixar" href="app/?instalar&amp;lang=pt">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>
       Baixar grátis
     </a>
@@ -344,21 +374,11 @@ section { position: relative; }
     <div class="duelo">
       <div class="lado sem sobe">
         <h3>Wasted</h3>
-        <ul>
-          <li>Avança a história e perde um item para sempre</li>
-          <li>Leva spoiler procurando dica no YouTube</li>
-          <li>Passa horas numa missão que era opcional</li>
-          <li>Nem sabe que a missão secreta existia</li>
-        </ul>
+        <ul><li>Avança a história e perde um item para sempre</li><li>Leva spoiler procurando dica no YouTube</li><li>Passa horas numa missão que era opcional</li><li>Nem sabe que a missão secreta existia</li></ul>
       </div>
       <div class="lado com sobe">
         <h3>Missão cumprida</h3>
-        <ul>
-          <li>Recebe o aviso antes do ponto sem volta</li>
-          <li>Vê só o que já liberou, sem spoiler</li>
-          <li>Sabe o que é obrigatório e o que dá para pular</li>
-          <li>Acha as escondidas, os cheats e os easter eggs</li>
-        </ul>
+        <ul><li>Recebe o aviso antes do ponto sem volta</li><li>Vê só o que já liberou, sem spoiler</li><li>Sabe o que é obrigatório e o que dá para pular</li><li>Acha as escondidas, os cheats e os easter eggs</li></ul>
       </div>
     </div>
   </div>
@@ -375,7 +395,7 @@ section { position: relative; }
         <li><b>2</b>Em História, as 154 missões por capítulo, com o passo a passo.</li>
         <li><b>3</b>Em Segredos, cheats, easter eggs e as escondidas.</li>
       </ul>
-      <a class="baixar sobe" href="app/?instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Quero o meu</a>
+      <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Quero o meu</a>
     </div>
     <div class="celular sobe">
       <div class="tela"><iframe src="app/" title="Wanted Guide funcionando" loading="lazy"></iframe></div>
@@ -393,21 +413,9 @@ section { position: relative; }
       <button role="tab" id="ab-and" aria-selected="false" aria-controls="p-and" data-p="and" tabindex="-1">Android</button>
       <button role="tab" id="ab-pc" aria-selected="false" aria-controls="p-pc" data-p="pc" tabindex="-1">Computador</button>
     </div>
-    <ol class="passos" id="p-ios" role="tabpanel" aria-labelledby="ab-ios">
-      <li>Abra este site no <strong>Safari</strong> e toque em <strong>Baixar grátis</strong>.</li>
-      <li>Toque no botão <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li>
-      <li>Escolha <strong>Adicionar à Tela de Início</strong>. Pronto, o ícone aparece.</li>
-    </ol>
-    <ol class="passos" id="p-and" role="tabpanel" aria-labelledby="ab-and" hidden>
-      <li>Abra este site no <strong>Chrome</strong> e toque em <strong>Baixar grátis</strong>.</li>
-      <li>Toque em <strong>Instalar</strong> na faixa que aparece embaixo.</li>
-      <li>Confirme. O Wanted Guide entra na sua lista de apps.</li>
-    </ol>
-    <ol class="passos" id="p-pc" role="tabpanel" aria-labelledby="ab-pc" hidden>
-      <li>Abra no <strong>Chrome</strong> ou no <strong>Edge</strong> e clique em <strong>Baixar grátis</strong>.</li>
-      <li>Clique em <strong>Instalar</strong> na faixa do app ou no ícone da barra de endereço.</li>
-      <li>Ele abre numa janela própria, do lado do jogo.</li>
-    </ol>
+    <ol class="passos" id="p-ios" role="tabpanel" aria-labelledby="ab-ios"><li>Abra este site no <strong>Safari</strong> e toque em <strong>Baixar grátis</strong>.</li><li>Toque no botão <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li><li>Escolha <strong>Adicionar à Tela de Início</strong>. Pronto, o ícone aparece.</li></ol>
+    <ol class="passos" id="p-and" role="tabpanel" aria-labelledby="ab-and" hidden><li>Abra este site no <strong>Chrome</strong> e toque em <strong>Baixar grátis</strong>.</li><li>Toque em <strong>Instalar</strong> na faixa que aparece embaixo.</li><li>Confirme. O Wanted Guide entra na sua lista de apps.</li></ol>
+    <ol class="passos" id="p-pc" role="tabpanel" aria-labelledby="ab-pc" hidden><li>Abra no <strong>Chrome</strong> ou no <strong>Edge</strong> e clique em <strong>Baixar grátis</strong>.</li><li>Clique em <strong>Instalar</strong> na faixa do app ou no ícone da barra de endereço.</li><li>Ele abre numa janela própria, do lado do jogo.</li></ol>
   </div>
 </section>
 
@@ -415,14 +423,7 @@ section { position: relative; }
   <div class="wrap">
     <p class="kick sobe">Perguntas</p>
     <h2 class="titulo sobe" id="t-faq">Antes que você pergunte</h2>
-    <div class="faq-lista sobe">
-      <details><summary>Quanto custa?</summary><p>Nada. Esta versão é grátis.</p></details>
-      <details><summary>Funciona sem internet?</summary><p>Sim. Depois de instalado, o guia inteiro fica no aparelho. Dá para usar no sofá, no ônibus, onde for.</p></details>
-      <details><summary>Precisa criar conta?</summary><p>Não. Seu progresso fica salvo no próprio aparelho.</p></details>
-      <details><summary>Vai me dar spoiler?</summary><p>Só se você quiser. O que vem depois do seu capítulo fica escondido até você liberar.</p></details>
-      <details><summary>As informações são confiáveis?</summary><p>Cada item mostra de onde veio. Quando uma dica só apareceu em um vídeo, ou quando as fontes discordam, o app avisa com um selo. O guia é atualizado conforme a comunidade descobre coisas novas.</p></details>
-      <details><summary>É oficial?</summary><p>Não. O Wanted Guide é um guia feito por fãs, sem ligação com a Rockstar Games ou com a Take-Two Interactive.</p></details>
-    </div>
+    <div class="faq-lista sobe"><details><summary>Quanto custa?</summary><p>Nada. Esta versão é grátis.</p></details><details><summary>Funciona sem internet?</summary><p>Sim. Depois de instalado, o guia inteiro fica no aparelho. Dá para usar no sofá, no ônibus, onde for.</p></details><details><summary>Precisa criar conta?</summary><p>Não. Seu progresso fica salvo no próprio aparelho.</p></details><details><summary>Vai me dar spoiler?</summary><p>Só se você quiser. O que vem depois do seu capítulo fica escondido até você liberar.</p></details><details><summary>As informações são confiáveis?</summary><p>Cada item mostra de onde veio. Quando uma dica só apareceu em um vídeo, ou quando as fontes discordam, o app avisa com um selo. O guia é atualizado conforme a comunidade descobre coisas novas.</p></details><details><summary>É oficial?</summary><p>Não. O Wanted Guide é um guia feito por fãs, sem ligação com a Rockstar Games ou com a Take-Two Interactive.</p></details></div>
   </div>
 </section>
 
@@ -432,7 +433,7 @@ section { position: relative; }
   <div class="wrap">
     <h2 class="titulo sobe" id="t-final">Cinco estrelas. <em>Zero vacilo.</em></h2>
     <p class="lead sobe">Instale agora e jogue sabendo o que fazer, o que evitar e onde está cada segredo.</p>
-    <a class="baixar sobe" href="app/?instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Baixar grátis</a>
+    <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Baixar grátis</a>
     <p class="plataformas">iPhone · Android · Computador · <b>funciona sem internet</b></p>
   </div>
 </section>
@@ -442,12 +443,14 @@ section { position: relative; }
   <div class="wrap">
     <a class="marca" href="#topo"><img src="app/icons/icon-192.png" alt=""><span>Wanted</span><em>Guide</em></a>
     <p>Guia de fã, não oficial. Sem ligação com a Rockstar Games nem com a Take-Two Interactive. Grand Theft Auto, GTA e os nomes do jogo pertencem aos seus donos e aparecem aqui só para identificar de qual jogo o guia trata.</p>
-    <p>Dados conferidos em 29/11/2026. © 2026 Wanted Guide.</p>
+    <p>Dados conferidos em 29 de novembro de 2026. © 2026 Wanted Guide.</p>
   </div>
 </footer>
 
 <script>
 (() => {
+  // a língua escolhida no topo fica guardada (vale também para o app, que está no mesmo endereço)
+  document.querySelectorAll('[data-idioma]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('wanted:idioma', a.dataset.idioma); } catch (e) {} }));
   // aparece ao rolar
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const els = document.querySelectorAll('.sobe');
@@ -457,7 +460,7 @@ section { position: relative; }
     els.forEach(e => io.observe(e));
   }
   // números contando
-  const fmt = n => n.toLocaleString('pt-BR');
+  const fmt = n => n.toLocaleString(document.documentElement.lang);
   const nums = document.querySelectorAll('[data-n]');
   if (!calmo && 'IntersectionObserver' in window) {
     const io2 = new IntersectionObserver(es => es.forEach(e => {

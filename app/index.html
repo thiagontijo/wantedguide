@@ -726,16 +726,33 @@ if ('serviceWorker' in navigator) {
   const el = document.getElementById('inst'), txt = document.getElementById('inst-txt'), ir = document.getElementById('inst-ir');
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const compartilhar = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+  // língua da faixa: a do botão do site (?lang=), a escolhida no site, ou a do navegador
+  const TX = {
+    pt: { ios: '<b>Instale no iPhone</b>Toque em %s <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.',
+      menu: '<b>Instale o Wanted Guide</b>Se o botão não aparecer, use o menu do navegador e escolha <strong>Instalar app</strong>.',
+      pronto: '<b>Instale o Wanted Guide</b>Abre em tela cheia e funciona sem internet.', ir: 'Instalar', fechar: 'Fechar', rotulo: 'Instalar o app' },
+    en: { ios: '<b>Install on iPhone</b>Tap %s <strong>Share</strong>, then <strong>Add to Home Screen</strong>.',
+      menu: '<b>Install Wanted Guide</b>If the button doesn’t show up, open the browser menu and choose <strong>Install app</strong>.',
+      pronto: '<b>Install Wanted Guide</b>Opens full screen and works offline.', ir: 'Install', fechar: 'Close', rotulo: 'Install the app' },
+    es: { ios: '<b>Instálala en el iPhone</b>Toca %s <strong>Compartir</strong> y luego <strong>Agregar a inicio</strong>.',
+      menu: '<b>Instala Wanted Guide</b>Si el botón no aparece, abre el menú del navegador y elige <strong>Instalar app</strong>.',
+      pronto: '<b>Instala Wanted Guide</b>Se abre en pantalla completa y funciona sin internet.', ir: 'Instalar', fechar: 'Cerrar', rotulo: 'Instalar la app' }
+  };
+  let lg = new URLSearchParams(location.search).get('lang') || '';
+  try { if (lg) localStorage.setItem('wanted:idioma', lg); else lg = localStorage.getItem('wanted:idioma') || ''; } catch (e) {}
+  if (!TX[lg]) lg = (navigator.language || '').slice(0, 2).toLowerCase();
+  const tx = TX[lg] || TX.pt;
+  ir.textContent = tx.ir; document.getElementById('inst-x').setAttribute('aria-label', tx.fechar); el.setAttribute('aria-label', tx.rotulo);
   let pedido = null;
   function mostrar(html, botao) { txt.innerHTML = html; ir.hidden = !botao; el.hidden = false; }
   if (ios) {
-    mostrar('<b>Instale no iPhone</b>Toque em ' + compartilhar + ' <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.', false);
+    mostrar(tx.ios.replace('%s', compartilhar), false);
   } else if (pediu) {
-    mostrar('<b>Instale o Wanted Guide</b>Se o botão não aparecer, use o menu do navegador e escolha <strong>Instalar app</strong>.', false);
+    mostrar(tx.menu, false);
   }
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); pedido = e;
-    mostrar('<b>Instale o Wanted Guide</b>Abre em tela cheia e funciona sem internet.', true);
+    mostrar(tx.pronto, true);
   });
   ir.addEventListener('click', async () => {
     if (!pedido) return;
