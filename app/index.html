@@ -56,6 +56,7 @@ a { color: #8fdcff; }
 .stars { font-size: 16px; line-height: 1; letter-spacing: 2px; color: rgba(255, 255, 255, .3); white-space: nowrap; }
 .stars b { font-weight: 400; color: var(--ouro); text-shadow: 0 0 10px rgba(255, 194, 71, .7); }
 body[data-aba="inicio"] .hud .stars { display: none; }
+.limpa:not([hidden]) + .stars { display: none; }   /* buscando: as estrelas saem e a busca ganha espaço para o texto */
 .aviso { padding-block: 0 10px; color: #ffb3ba; font-size: 14px; }
 
 /* Barra de abas no pé */
@@ -389,6 +390,14 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .mapa-cartao .btn-l { justify-content: center; min-height: 46px; border: 0; background: #ffffff; color: var(--tinta); }
 .mapa-cartao p { margin: 0; color: var(--ink2); }
 html.sem-rolar, html.sem-rolar body { overflow: hidden; }
+/* a lupa do mapa: a busca fica por cima do mapa também na tela cheia (o botão de voltar desce); os achados saem em dourado */
+html.sem-rolar .top { z-index: 56; }
+.mapa-h.is-cheio .mapa-x { top: calc(66px + env(safe-area-inset-top, 0px)); }
+.acha-s { margin-top: 10px; color: var(--ink2); }
+.mapa-t h1.acha-t { font-size: clamp(30px, 9.4vw, 46px); line-height: .96; }   /* o texto da busca pode ser comprido: letra um pouco menor que a do nome de um lugar */
+.chip svg { width: 15px; height: 15px; margin: -2px 5px -2px -2px; vertical-align: middle; }
+.chip-a.is-on { background: var(--ouro); border-color: var(--ouro); color: var(--tinta); }
+.acha-b { margin-top: 12px; }
 .k-rosa { --k: var(--rosa); } .k-agua { --k: var(--agua); } .k-ouro { --k: var(--ouro); } .k-roxo { --k: var(--roxo); } .k-lima { --k: var(--lima); } .k-ceu { --k: var(--ceu); } .k-laranja { --k: var(--laranja); }
 .mapa-t { position: relative; z-index: 2; margin-top: 20px; padding-bottom: 14px; }
 .mapa-t h1 { font: italic 800 clamp(40px, 12.5vw, 58px)/.92 var(--f-disp); text-transform: uppercase; color: #ffffff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .4), 0 8px 22px rgba(0, 0, 0, .6); overflow-wrap: anywhere; }
@@ -607,24 +616,28 @@ Object.assign(TX.es, {
 Object.assign(TX.pt, { mapaCredito: 'Desenho próprio, não oficial: as cores e o traço são do app, não do jogo. As divisas de condados e cidades são aproximadas.', mapaGeo: 'Geografia:', mapaMudou: ', simplificada e redesenhada.', mapaLugares: 'Posição dos lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arraste e aproxime o mapa. Toque num lugar para ver tudo o que tem lá.', mapaMais: 'Aproximar', mapaMenos: 'Afastar', mapaTudo: 'Ver Leonida inteira', mapaCheio: 'Mapa em tela cheia', mapaSair: 'Voltar', mapaLista: 'Ver a lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
 Object.assign(TX.en, { mapaCredito: 'Our own drawing, unofficial: the colours and line work are the app\'s, not the game\'s. County and city borders are approximate.', mapaGeo: 'Geography:', mapaMudou: ', simplified and redrawn.', mapaLugares: 'Place positions:', mundo: 'Map', noMundo: 'World', mapaDica: 'Drag and zoom the map. Tap a place to see everything in it.', mapaMais: 'Zoom in', mapaMenos: 'Zoom out', mapaTudo: 'See all of Leonida', mapaCheio: 'Full-screen map', mapaSair: 'Back', mapaLista: 'See the list', mapaRotulo: 'Map of Leonida', mundoLista: 'Missions and activities', verNoMapa: 'See on map', mostrarMais: 'Show more ({0})', nadaRegiao: 'Nothing here with that filter.', todaLeonida: 'Leonida' });
 Object.assign(TX.es, { mapaCredito: 'Dibujo propio, no oficial: los colores y el trazo son de la app, no del juego. Los límites de condados y ciudades son aproximados.', mapaGeo: 'Geografía:', mapaMudou: ', simplificada y redibujada.', mapaLugares: 'Posición de los lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arrastra y acerca el mapa. Toca un lugar para ver todo lo que hay.', mapaMais: 'Acercar', mapaMenos: 'Alejar', mapaTudo: 'Ver toda Leonida', mapaCheio: 'Mapa a pantalla completa', mapaSair: 'Volver', mapaLista: 'Ver la lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Misiones y actividades', verNoMapa: 'Ver en el mapa', mostrarMais: 'Mostrar más ({0})', nadaRegiao: 'Nada aquí con ese filtro.', todaLeonida: 'Leonida' });
+// textos da lupa do mapa
+Object.assign(TX.pt, { buscaMapaPh: 'Buscar no mapa…', achaNoMapa: '{0} no mapa, em {1}', achaLugar1: '1 lugar', achaLugares: '{0} lugares', achaSem: 'Sem lugar no mapa ({0})', achaSemP: 'Não têm um lugar certo, ou os guias não dizem onde ficam.', achaNada: 'Nada no mapa com “{0}”.', achaTodos: 'Todos os achados', achaNome: 'Só os exatos · {0}', achaCita: 'Tudo que cita · {0}', achaVer: 'Ver no mapa · {0}', achaAqui: '{0} aqui', achaToque: 'Toque num número dourado para ver só os de lá.', achaLugaresT: 'Lugares com esse nome' });
+Object.assign(TX.en, { buscaMapaPh: 'Search the map…', achaNoMapa: '{0} on the map, in {1}', achaLugar1: '1 place', achaLugares: '{0} places', achaSem: 'No spot on the map ({0})', achaSemP: "They have no fixed spot, or the guides don't say where they are.", achaNada: 'Nothing on the map for “{0}”.', achaTodos: 'All results', achaNome: 'Exact only · {0}', achaCita: 'Everything that mentions it · {0}', achaVer: 'See on map · {0}', achaAqui: '{0} here', achaToque: 'Tap a gold number to see only the ones there.', achaLugaresT: 'Places with that name' });
+Object.assign(TX.es, { buscaMapaPh: 'Buscar en el mapa…', achaNoMapa: '{0} en el mapa, en {1}', achaLugar1: '1 lugar', achaLugares: '{0} lugares', achaSem: 'Sin lugar en el mapa ({0})', achaSemP: 'No tienen un lugar fijo, o las guías no dicen dónde están.', achaNada: 'Nada en el mapa con “{0}”.', achaTodos: 'Todos los resultados', achaNome: 'Solo los exactos · {0}', achaCita: 'Todo lo que lo menciona · {0}', achaVer: 'Ver en el mapa · {0}', achaAqui: '{0} aquí', achaToque: 'Toca un número dorado para ver solo los de ahí.', achaLugaresT: 'Lugares con ese nombre' });
 // textos do tutorial
 Object.assign(TX.pt, { pular: 'Pular', proximo: 'Próximo', voltarP: 'Voltar', tutRot: 'Como usar o Wanted Guide',
   tut1t: 'Tudo num lugar só', tut1p: 'A tela inicial mostra o seu progresso, a próxima missão e as seções do guia.',
   tut2t: 'A história em ordem', tut2p: 'Abra uma missão para ver o passo a passo. Terminou? Toque no círculo para marcar.',
   tut3t: 'O mapa mostra tudo', tut3p: 'Arraste e aproxime o mapa. Toque num lugar para ver as missões, os segredos e os itens que ficam lá.',
-  tut4t: 'Ache qualquer coisa', tut4p: 'Digite na busca o nome de uma missão, de uma arma ou de um lugar.',
+  tut4t: 'Ache qualquer coisa', tut4p: 'Digite na busca o nome de uma missão, de uma arma ou de um lugar. Toque em Ver no mapa para ver onde fica.',
   tut5t: 'Até os 100%', tut5p: 'Marque o que já fez e toque em "Só o que falta" para ver o que sobrou.' });
 Object.assign(TX.en, { pular: 'Skip', proximo: 'Next', voltarP: 'Back', tutRot: 'How to use Wanted Guide',
   tut1t: 'Everything in one place', tut1p: 'The home screen shows your progress, your next mission and the guide sections.',
   tut2t: 'The story in order', tut2p: 'Open a mission to see the walkthrough. Done? Tap the circle to check it off.',
   tut3t: 'The map shows it all', tut3p: 'Drag and zoom the map. Tap a place to see the missions, secrets and items found there.',
-  tut4t: 'Find anything', tut4p: 'Type the name of a mission, a weapon or a place in the search bar.',
+  tut4t: 'Find anything', tut4p: 'Type the name of a mission, a weapon or a place in the search bar. Tap See on map to see where it is.',
   tut5t: 'All the way to 100%', tut5p: 'Check off what you did and tap "Only what\'s left" to see what remains.' });
 Object.assign(TX.es, { pular: 'Saltar', proximo: 'Siguiente', voltarP: 'Atrás', tutRot: 'Cómo usar Wanted Guide',
   tut1t: 'Todo en un solo lugar', tut1p: 'La pantalla de inicio muestra tu progreso, tu próxima misión y las secciones de la guía.',
   tut2t: 'La historia en orden', tut2p: 'Abre una misión para ver el paso a paso. ¿Terminaste? Toca el círculo para marcarla.',
   tut3t: 'El mapa lo muestra todo', tut3p: 'Arrastra y acerca el mapa. Toca un lugar para ver las misiones, los secretos y los ítems que hay allí.',
-  tut4t: 'Encuentra lo que sea', tut4p: 'Escribe en el buscador el nombre de una misión, un arma o un lugar.',
+  tut4t: 'Encuentra lo que sea', tut4p: 'Escribe en el buscador el nombre de una misión, un arma o un lugar. Toca Ver en el mapa para ver dónde está.',
   tut5t: 'Hasta el 100%', tut5p: 'Marca lo que ya hiciste y toca "Solo lo que falta" para ver lo que queda.' });
 // Checklist dos 100%. Os passos citam as missões pelo nome em inglês: com os nomes em português ligados, citar() põe o nome do jogo na frente.
 Object.assign(TX.pt, {
@@ -770,7 +783,7 @@ let F = null;                 // onde o jogador está (recalculado a cada desenh
 
 // Progresso. done[id] = +hora (feito) ou -hora (desmarcado); vale sempre o registro mais novo.
 const st = { done: {}, extra: {}, cfg: { spoiler: true, lang: 'en', t: 0 } };
-const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40, cheio: false } };
+const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40, cheio: false, amplo: false } };
 const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
 
 const feito = id => (st.done[id] || 0) > 0;
@@ -1176,11 +1189,64 @@ function vCem() {
   if (r.texto) h += `<details class="dobra" id="b-cemcomo"${ui.dobra.has('cemcomo') ? ' open' : ''} data-dobra="cemcomo"><summary>${esc(t('cemComoT'))}</summary><p class="mut" style="max-width:68ch">${esc(citar(r.texto))}</p></details>`;
   return h;
 }
+/* ---------- a busca: as palavras, e a diferença entre "é isso" (nome, tipo, seção) e "cita isso" (o resto do texto) ---------- */
+// Palavras que não ajudam a achar nada: saem da busca quando sobra outra.
+const VAZIAS = new Set('a o as os um uma uns umas de do da dos das no na nos nas em e ou para pra por com que the of in on at to an and or for with el la los las del al en y un una unos unas con'.split(' '));
+function termosDe(q) {
+  const todos = norm(q).split(/\s+/).filter(Boolean), bons = todos.filter(s => !VAZIAS.has(s));
+  // sem o "s" do plural, "relógios" acha "relógio" e "relógios"
+  return (bons.length ? bons : todos).map(s => (s.length > 5 && /(ch|sh|ss|x)es$/.test(s) ? s.slice(0, -2) : s.length > 3 && /[^s]s$/.test(s) ? s.slice(0, -1) : s));
+}
+const bate = (x, termos) => termos.every(s => x.it._s.includes(s) || x.it._n.includes(s));
+// As seções dos colecionáveis ficam com o nome do jogo, em inglês. Para a busca achar "relógio de luxo" em "Luxury Watches",
+// cada seção ganha as palavras da língua do app. Isto é só para a busca: na tela continua o nome do jogo.
+const BUSCA_SECAO = {
+  pt: { 'luxury watches': 'relogios de luxo', "jason's magazine styles": 'estilos de revista roupas', "lucia's magazine styles": 'estilos de revista roupas', 'magazine tattoos': 'tatuagens de revista',
+    landmarks: 'marcos pontos turisticos', curiosities: 'curiosidades', sculptures: 'esculturas', 'peewees billboards': 'outdoors placas', 'no flusher tags': 'pichacoes grafites',
+    mattresses: 'colchoes colchao', tires: 'pneus', wheels: 'rodas', fridges: 'geladeiras', armchairs: 'poltronas', tvs: 'televisoes televisao', containers: 'conteineres', buckets: 'baldes', pallets: 'paletes', chairs: 'cadeiras',
+    'book swaps': 'troca de livros' },
+  es: { 'luxury watches': 'relojes de lujo reloj', "jason's magazine styles": 'estilos de revista ropa', "lucia's magazine styles": 'estilos de revista ropa', 'magazine tattoos': 'tatuajes de revista',
+    landmarks: 'monumentos puntos turisticos', curiosities: 'curiosidades', sculptures: 'esculturas', 'peewees billboards': 'vallas carteles', 'no flusher tags': 'grafitis pintadas',
+    mattresses: 'colchones', tires: 'neumaticos llantas', wheels: 'ruedas', fridges: 'neveras refrigeradores', armchairs: 'sillones', tvs: 'televisores television', containers: 'contenedores', buckets: 'cubos baldes', pallets: 'pales tarimas', chairs: 'sillas',
+    'book swaps': 'intercambio de libros' }
+};
+// O que a lupa do mapa achou. Quando algum achado tem a busca no nome (ou no tipo, ou na seção) e está no mapa, o mapa marca só
+// esses: é a busca "direta". O resto, que só cita a palavra no texto, entra quando não há nome que bata ou quando a pessoa pede.
+let ACHADO = null;
+function achar() {
+  const q = ui.q.trim(); if (!q || !MAPA || !G) return null;
+  const chave = L + '\n' + norm(q) + '\n' + (ui.mapa.amplo ? 1 : 0);
+  if (ACHADO && ACHADO.chave === chave) return ACHADO;
+  const termos = termosDe(q), forte = [], cita = [];
+  for (const x of ITEM.values()) { if (termos.every(s => x.it._n.includes(s))) forte.push(x); else if (bate(x, termos)) cita.push(x); }
+  const temForte = forte.some(x => x.it._r), amplo = ui.mapa.amplo || !temForte, itens = amplo ? forte.concat(cita) : forte;
+  const com = itens.filter(x => x.it._r), sem = itens.filter(x => !x.it._r), porReg = new Map();
+  for (const x of com) porReg.set(x.it._r, (porReg.get(x.it._r) || 0) + 1);
+  // lugares do mapa com esse nome (condado, cidade, bairro, ilha, marco)
+  const lugares = MAPA.regioes.filter(r => r.x != null && r.al.some(a => termos.every(s => a.includes(s)))).sort((a, b) => a.nivel - b.nivel || b.itens.length - a.itens.length).slice(0, 6);
+  // a caixa do desenho que mostra todos os achados de uma vez; um lugar só: o zoom dele
+  const pts = new Set(lugares);
+  for (const id of porReg.keys()) { let r = REG.get(id); while (r && r.x == null) r = REG.get(r.p); if (r) pts.add(r); }
+  let caixa = null;
+  if (pts.size === 1) caixa = caixaDe(focoDe([...pts][0]));
+  else if (pts.size) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const r of pts) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x); y1 = Math.max(y1, r.y); }
+    // achados bem juntos: em vez de um zoom colado neles, o zoom do lugar que contém todos (a ilha, o bairro, a cidade)
+    let perto = null;
+    if (x1 - x0 < 150 && y1 - y0 < 150) { for (let q = [...pts][0]; q && !perto; q = REG.get(q.p)) if (q.b && [...pts].every(r => dentroDe(r, q))) perto = q; }
+    const w = Math.max(x1 - x0, 150), h = Math.max(y1 - y0, 150), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    caixa = perto ? caixaDe(perto) : [cx - w * .64, cy - h * .78, w * 1.28, h * 1.44];
+  }
+  return (ACHADO = { chave, q, termos, forte: forte.length, cita: cita.length, temForte, amplo, itens, com, sem, porReg, lugares, caixa });
+}
 function vBusca() {
-  const termos = norm(ui.q).split(/\s+/).filter(Boolean), ach = [];
-  for (const x of ITEM.values()) { if (termos.every(s => x.it._s.includes(s))) { ach.push(x); if (ach.length >= 80) break; } }
+  const termos = termosDe(ui.q), ach = [];
+  for (const x of ITEM.values()) { if (bate(x, termos)) { ach.push(x); if (ach.length >= 80) break; } }
   if (!ach.length) return `<div class="wasted"><b>${esc(t('seDeuMal'))}</b><p>${esc(t('nadaCom', ui.q.trim()))}</p></div>`;
-  return `<header class="app-h"><div class="linha1"><h1>${esc(t('buscaT'))}</h1><span class="grana">${ach.length >= 80 ? esc(t('mais80')) : ach.length} ${esc(ach.length === 1 ? t('achado') : t('achados'))}</span></div></header>`
+  const a = achar(), noMapa = a ? a.com.length : 0;
+  return `<header class="app-h"><div class="linha1"><h1>${esc(t('buscaT'))}</h1><span class="grana">${ach.length >= 80 ? esc(t('mais80')) : ach.length} ${esc(ach.length === 1 ? t('achado') : t('achados'))}</span></div>`
+    + (noMapa ? `<button class="btn-l acha-b" data-a="bmapa">${ICO.mapa}${esc(t('achaVer', num(noMapa)))}</button>` : '') + '</header>'
     + '<div class="lista">' + ach.map(x => linha(x, { grupo: true })).join('') + '</div>';
 }
 function vInicio() {
@@ -1291,9 +1357,18 @@ function achaLugar(texto) {
   return null;
 }
 // A região mais específica citada no lugar do item: primeiro no campo curto, depois na descrição do local.
-function regiaoDe(it) { return (it.onde && achaLugar(it.onde)) || (it.local && achaLugar(it.local)) || null; }
+const dentroDe = (r, pai) => { for (let q = r; q; q = REG.get(q.p)) if (q === pai) return true; return false; };
+const LUGAR_NO_NOME = new Set(['mundo', 'segredos']);   // abas em que o nome do item costuma dizer o lugar ("Watson Bay Safehouse")
+function regiaoDe(it, g) {
+  const r = (it.onde && achaLugar(it.onde)) || (it.local && achaLugar(it.local)); if (r) return r;
+  // sem lugar nesses dois campos: a seção diz o condado (pontes, acrobacias, saltos). O "como" só afina se o lugar citado ficar dentro dele.
+  const c = it.sec && achaLugar(it.sec);
+  if (c) { const f = it.como && achaLugar(it.como); return f && dentroDe(f, c) ? f : c; }
+  // por último, o lugar citado no próprio nome
+  return (g && LUGAR_NO_NOME.has(g.aba) && achaLugar(it.n)) || null;
+}
 function porNoMapa(x) {
-  const r = MAPA && regiaoDe(x.it); if (!r) return;
+  const r = MAPA && regiaoDe(x.it, x.g); if (!r) return;
   x.it._r = r.id; MAPA.todos.push(x);
   for (let q = r; q; q = REG.get(q.p)) q.itens.push(x);
 }
@@ -1441,60 +1516,86 @@ function pintarNomes(g, s, tx, ty, W, H, dpr, sel) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineJoin = 'round';
   const cheio = ui.mapa.cheio, F = FONTE_MAPA;
   // lugares da tela que já têm dono: a busca em cima, os botões à direita e, na tela cheia, o cartão de baixo
-  const postos = cheio ? [[0, 0, 150, 70], [W - 68, H - 400, W, H - 150], [0, H - 150, W, H]] : [[0, 0, W, 66], [W - 68, H - 232, W, H]];
+  const postos = cheio ? [[0, 0, W, 64], [0, 64, 150, 118], [W - 68, H - 400, W, H - 150], [0, H - 150, W, H]] : [[0, 0, W, 66], [W - 68, H - 232, W, H]];
   const livre = c => c[0] >= 3 && c[2] <= W - 3 && c[1] >= 3 && c[3] <= H - 3 && postos.every(p => c[0] >= p[2] || c[2] <= p[0] || c[1] >= p[3] || c[3] <= p[1]);
   const caixaPai = r => { for (let q = REG.get(r.p); q; q = REG.get(q.p)) if (q.b) return q.b; return MAPA.b; };
   const sTudo = encaixe(MAPA.b, W, H), alvos = [], cand = [];
+  const noZoom = r => (r.nivel === 1 ? s < encaixe(r.b, W, H) * 1.45 : s >= encaixe(caixaPai(r), W, H) * .8);   // na faixa de zoom dele: nome e número
+  // a lupa: cada achado sobe até o lugar que aparece neste zoom, e os números se somam ali. Nenhum achado fica sem marca.
+  const ach = achar(), hits = ach ? new Map() : null;
+  if (ach) {
+    for (const [id, n] of ach.porReg) {
+      let r = REG.get(id);
+      while (r && (r.x == null || !noZoom(r)) && REG.get(r.p)) r = REG.get(r.p);
+      if (r) hits.set(r, (hits.get(r) || 0) + n);
+    }
+    for (const r of ach.lugares) if (!hits.has(r)) hits.set(r, 0);   // lugar com o nome buscado, sem item marcado nele
+  }
   for (const r of MAPA.regioes) {
     if (r.x == null) continue;
     const x = r.x * s + tx, y = r.y * s + ty;
     if (x < -40 || x > W + 40 || y < -24 || y > H + 24) continue;
-    const ativo = r.nivel === 1 ? s < encaixe(r.b, W, H) * 1.45 : s >= encaixe(caixaPai(r), W, H) * .8;   // na faixa de zoom dele: nome e número
+    const ativo = noZoom(r);
+    if (hits) {
+      // com a lupa ligada: os lugares com achado e, de fundo, só os nomes de condado e de cidade
+      const tem = hits.has(r);
+      if (!tem && r !== sel && !(r.nivel === 1 ? ativo : r.t === 'd')) continue;
+      cand.push({ r, x, y, n: { total: tem ? hits.get(r) : 0, feitos: 0 }, ativo: tem, ach: tem });
+      continue;
+    }
     if (r !== sel && !ativo && !(r.t === 'd' || (r.t === 'v' && s >= sTudo * 1.5))) continue;                // cidade tem o nome em qualquer zoom; vila, um pouco mais de perto
     cand.push({ r, x, y, n: contaMapa(r), ativo: ativo || r === sel });
   }
-  const ordem = c => (c.r === sel ? 0 : c.r.nivel === 1 ? 1 : !c.ativo ? 5 : c.r.t === 'd' ? 2 : c.r.t === 'v' ? 3 : 4);
+  const ordem = c => (c.ach ? -1 : c.r === sel ? 0 : c.r.nivel === 1 ? 1 : !c.ativo ? 5 : c.r.t === 'd' ? 2 : c.r.t === 'v' ? 3 : 4);
   cand.sort((a, b) => ordem(a) - ordem(b) || b.n.total - a.n.total);
-  const pilula = (x, y, n, cor, escolhido) => {
-    const pronto = n.total > 0 && n.feitos >= n.total, txt = pronto ? '✓' : num(n.total), h = escolhido ? 22 : 19;
-    g.font = `700 ${escolhido ? 12.5 : 11.5}px ${F.corpo}`; espaco(g, 0);
-    const l = g.measureText(txt).width + 23, x0 = x - l / 2, y0 = y - h / 2;
+  // a marca de um lugar: o número dele; na lupa, dourada e com uma lupinha (sem número quando o achado é o próprio lugar)
+  const fontePilula = (escolhido, achado) => { g.font = `700 ${escolhido || achado ? 12.5 : 11.5}px ${F.corpo}`; espaco(g, 0); };
+  const textoPilula = (n, achado) => (achado ? (n.total ? num(n.total) : '') : n.total > 0 && n.feitos >= n.total ? '✓' : num(n.total));
+  const largPilula = (n, achado, escolhido) => { fontePilula(escolhido, achado); const txt = textoPilula(n, achado); return txt ? g.measureText(txt).width + 23 : 22; };
+  const pilula = (x, y, n, cor, escolhido, achado) => {
+    const pronto = !achado && n.total > 0 && n.feitos >= n.total, txt = textoPilula(n, achado), h = escolhido || achado ? 22 : 19;
+    const l = largPilula(n, achado, escolhido), x0 = x - l / 2, y0 = y - h / 2;
+    if (achado) { g.beginPath(); g.arc(x, y, escolhido ? 22 : 17, 0, 6.2832); g.fillStyle = 'rgba(255, 194, 71, .36)'; g.fill(); }
     g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, l, h, h / 2); else g.rect(x0, y0, l, h);
-    g.fillStyle = pronto ? '#1f9d63' : escolhido ? '#ffffff' : 'rgba(17, 15, 30, .94)'; g.fill();
-    g.lineWidth = escolhido ? 2 : 1; g.strokeStyle = escolhido ? cor : 'rgba(255, 255, 255, .34)'; g.stroke();
-    g.beginPath(); g.arc(x0 + 9.5, y, 3.6, 0, 6.2832); g.fillStyle = cor; g.fill();
-    g.fillStyle = escolhido && !pronto ? '#14121f' : '#ffffff'; g.fillText(txt, x + 5.5, y + .5);
+    g.fillStyle = achado ? '#ffc247' : pronto ? '#1f9d63' : escolhido ? '#ffffff' : 'rgba(17, 15, 30, .94)'; g.fill();
+    g.lineWidth = escolhido || achado ? 2 : 1; g.strokeStyle = achado ? (escolhido ? '#ffffff' : '#14121f') : escolhido ? cor : 'rgba(255, 255, 255, .34)'; g.stroke();
+    if (achado) {
+      const lx = txt ? x0 + 9.5 : x - 1;
+      g.beginPath(); g.arc(lx, y - .8, 3.1, 0, 6.2832); g.moveTo(lx + 2.3, y + 1.5); g.lineTo(lx + 4.6, y + 3.8); g.lineWidth = 1.7; g.lineCap = 'round'; g.strokeStyle = '#14121f'; g.stroke(); g.lineCap = 'butt';
+    } else { g.beginPath(); g.arc(x0 + 9.5, y, 3.6, 0, 6.2832); g.fillStyle = cor; g.fill(); }
+    if (txt) { g.fillStyle = achado || (escolhido && !pronto) ? '#14121f' : '#ffffff'; g.fillText(txt, x + 5.5, y + .5); }
   };
-  const largPilula = n => { g.font = `700 11.5px ${F.corpo}`; espaco(g, 0); return g.measureText(n.total > 0 && n.feitos >= n.total ? '✓' : num(n.total)).width + 23; };
   const escrever = (txt, x, y, e, alinha) => {
     g.font = `${e.f} ${e.tam}px ${F[e.fam]}`; espaco(g, e.esp); g.textAlign = alinha || 'center';
     g.lineWidth = 3.6; g.strokeStyle = e.halo; g.strokeText(txt, x, y); g.fillStyle = e.cor; g.fillText(txt, x, y); g.textAlign = 'center';
   };
   for (const c of cand) {
-    const { r, x, y, n } = c, e = NOME_MAPA[r.t] || NOME_MAPA.m, escolhido = r === sel, cor = corK(r.k || 'agua');
+    const { r, x, y, n } = c, e = NOME_MAPA[r.t] || NOME_MAPA.m, escolhido = r === sel, achado = !!c.ach, cor = corK(r.k || 'agua');
     const nome = r.nivel === 1 ? r.n : r.s || r.n, txt = e.alta ? nome.toUpperCase() : nome;
-    const tem = n.total > 0 && c.ativo, lp = tem ? largPilula(n) : 0;
+    const tem = achado || (n.total > 0 && c.ativo), lp = tem ? largPilula(n, achado, escolhido) : 0;
     g.font = `${e.f} ${e.tam}px ${F[e.fam]}`; espaco(g, e.esp);
     const lt = g.measureText(txt).width, alt = e.tam * .62;
+    // achado da lupa que não tem lugar para o nome: sai só a marca dourada, no ponto
+    const soMarca = () => { const cp = [x - lp / 2 - 2, y - 11, x + lp / 2 + 2, y + 11]; postos.push(cp); pilula(x, y, n, cor, escolhido, true); alvos.push({ c: [cp[0] - 7, cp[1] - 8, cp[2] + 7, cp[3] + 8], id: r.id }); };
     if (r.nivel === 1 || r.t === 'd' || r.t === 'v') {
       // lugar grande: o nome no meio e o número embaixo
       const yn = tem ? y - 9 : y, l = Math.max(lt, lp) / 2 + 4, cx = [x - l, yn - alt - 1, x + l, tem ? y + 23 : yn + alt + 1];
-      if (!escolhido && !livre(cx)) continue;
+      if (!escolhido && !livre(cx)) { if (achado) soMarca(); continue; }
       postos.push(cx); escrever(txt, x, yn, e);
-      if (tem) pilula(x, y + 12, n, cor, escolhido);
-      if (n.total > 0) alvos.push({ c: [cx[0] - 6, cx[1] - 6, cx[2] + 6, cx[3] + 6], id: r.id });
+      if (tem) pilula(x, y + 12, n, cor, escolhido, achado);
+      if (n.total > 0 || achado) alvos.push({ c: [cx[0] - 6, cx[1] - 6, cx[2] + 6, cx[3] + 6], id: r.id });
     } else if (tem) {
       // lugar pequeno: o número no ponto e o nome ao lado (do lado que couber)
       const cp = [x - lp / 2 - 2, y - 11, x + lp / 2 + 2, y + 11];
-      if (!escolhido && !livre(cp)) continue;
+      if (!escolhido && !achado && !livre(cp)) continue;
       const dir = [x + lp / 2 + 5, y - alt - 1, x + lp / 2 + 7 + lt, y + alt + 1], esq = [x - lp / 2 - 7 - lt, y - alt - 1, x - lp / 2 - 5, y + alt + 1];
       const cima = [x - lt / 2 - 3, y - 14 - 2 * alt, x + lt / 2 + 3, y - 12], baixo = [x - lt / 2 - 3, y + 12, x + lt / 2 + 3, y + 14 + 2 * alt];
       const lados = x > W * .64 ? [esq, dir, cima, baixo] : [dir, esq, cima, baixo], cn = lados.find(livre) || (escolhido ? lados[0] : null);
-      if (!cn) continue;
+      if (!cn) { if (achado) soMarca(); continue; }
       postos.push(cp, cn);
-      if (escolhido) { g.beginPath(); g.arc(x, y, 17, 0, 6.2832); g.fillStyle = 'rgba(255, 255, 255, .34)'; g.fill(); }
+      if (escolhido && !achado) { g.beginPath(); g.arc(x, y, 17, 0, 6.2832); g.fillStyle = 'rgba(255, 255, 255, .34)'; g.fill(); }
       if (cn === dir) escrever(txt, dir[0], y, e, 'left'); else if (cn === esq) escrever(txt, esq[2], y, e, 'right'); else escrever(txt, x, (cn[1] + cn[3]) / 2, e);
-      pilula(x, y, n, cor, escolhido);
+      pilula(x, y, n, cor, escolhido, achado);
       alvos.push({ c: [Math.min(cp[0], cn[0]) - 6, Math.min(cp[1], cn[1]) - 7, Math.max(cp[2], cn[2]) + 6, Math.max(cp[3], cn[3]) + 7], id: r.id });
     } else {
       // lugar sem nada no guia, ou fora da faixa de zoom: só o nome, como em qualquer mapa
@@ -1556,11 +1657,17 @@ function tocarMapa(x, y) {
     if (naTerra && v.s < encaixe(MAPA.b, v.W, v.H) * 2.3) { const c = MAPA.regioes.find(r => r.pol && dentroPol(r.pol, mx, my)); if (c && c.id !== ui.mapa.sel) id = c.id; }
   }
   if (!id) return;
+  // com a lupa ligada: lugar sem achado dentro só abre pelo nome dele (aí a busca sai e o lugar abre inteiro); tocar na terra não faz nada
+  const lupa = achar();
+  if (lupa) { const r = REG.get(id), la = r ? new Set(r.itens) : null; if (!la || !lupa.com.some(x => la.has(x))) { if (!a) return; abrirLugar(id); return; } }
   irRegiao(id); desenhar(true);
 }
+// sai da busca e abre um lugar do mapa, com tudo o que tem nele
+function abrirLugar(id) { ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; ui.mapa.sel = REG.has(id) ? id : ''; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; desenhar(false); }
 function ligarMapa(cv) {
   // apoio para as ferramentas de gravação e de teste: onde está cada marcador na tela e qual é a vista
-  cv.mapa = { alvos: () => alvosMapa, vista: vistaMapa, sel: () => ui.mapa.sel };
+  cv.mapa = { alvos: () => alvosMapa, vista: vistaMapa, sel: () => ui.mapa.sel,
+    lupa: () => { const a = achar(); return a && { q: a.q, noMapa: a.com.length, semLugar: a.sem.length, lugares: a.porReg.size, comNome: a.forte, citam: a.cita, amplo: a.amplo, porLugar: [...a.porReg].map(([id, n]) => [id, n]), nomes: a.lugares.map(r => r.id) }; } };
   const dedos = new Map(); let g0 = null;
   const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const comeca = moveu => { cancelAnimationFrame(animMapa); g0 = { v: vistaMapa(), p: [...dedos.values()].map(q => q.slice()), moveu, t: performance.now() }; };
@@ -1600,9 +1707,11 @@ function mapaDepois() {
   const novo = $('#mapa-c'); if (!novo) return;
   if (!cvMapa) { cvMapa = novo; ligarMapa(novo); } else if (novo !== cvMapa) novo.replaceWith(cvMapa);
   contasMapa = new Map();
-  const sel = REG.get(ui.mapa.sel) || null;
-  if (vbAtual && mapaVisto === ui.mapa.sel) { pintarMapa(vbAtual); return; }
-  mapaVisto = ui.mapa.sel;
+  const sel = REG.get(ui.mapa.sel) || null, lupa = achar(), visto = ui.mapa.sel + (lupa ? '\n' + lupa.chave : '');
+  if (vbAtual && mapaVisto === visto) { pintarMapa(vbAtual); return; }
+  mapaVisto = visto;
+  // busca nova, sem lugar escolhido: a vista que mostra todos os achados de uma vez
+  if (lupa && !sel) { enquadrar(lupa.caixa || caixaDe(null)); return; }
   // lugar sem zoom próprio que já aparece na tela: só ganha o destaque, a vista fica onde está
   if (vbAtual && sel && !sel.b) { const v = vistaMapa(), x = (sel.x - v.x) * v.s, y = (sel.y - v.y) * v.s; if (x > v.W * .12 && x < v.W * .88 && y > 80 && y < v.H * .82) { pintarMapa(vbAtual); return; } }
   enquadrar(caixaDe(focoDe(sel)));
@@ -1622,14 +1731,47 @@ function enquadrar(alvo) {
 const cartaoMapa = (sel, c) => '<div class="mapa-cartao">' + (sel
   ? `<b>${esc(sel.n)}</b>${c.total ? `<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span>${barra(c)}` : ''}<button class="btn-l" data-a="mlista">${esc(t('mapaLista'))}</button>`
   : `<p>${esc(t('mapaDica'))}</p>`) + '</div>';
+// o quadro do mapa: o canvas, os botões e, na tela cheia, o botão de voltar e o cartão de baixo
+const quadroDoMapa = (cheio, cartao) => `<header class="mapa-h${cheio ? ' is-cheio' : ''}"><canvas class="mapa-c" id="mapa-c" role="img" aria-label="${esc(t('mapaRotulo'))}"></canvas>`
+  + (cheio ? `<button class="mapa-x" data-a="mcheio">‹ ${esc(t('mapaSair'))}</button>` : '')
+  + `<div class="mapa-ctl"><div class="par"><button data-a="mzoom" data-id="1" aria-label="${esc(t('mapaMais'))}">${ICO.mais}</button><button data-a="mzoom" data-id="-1" aria-label="${esc(t('mapaMenos'))}">${ICO.menos}</button></div>`
+  + `<button data-a="mtudo" aria-label="${esc(t('mapaTudo'))}">${ICO.tudo}</button>${cheio ? '' : `<button data-a="mcheio" aria-label="${esc(t('mapaCheio'))}">${ICO.cheio}</button>`}</div>`
+  + (cheio ? cartao : '') + '</header>';
+// A lupa do mapa: o mapa marca em dourado onde está cada achado; embaixo, a lista. Tocar numa marca mostra só os de lá.
+function vMapaLupa(a) {
+  const sel = REG.get(ui.mapa.sel) || null, cheio = ui.mapa.cheio, titulo = sel ? sel.n : '“' + (a.q.length > 36 ? a.q.slice(0, 35) + '…' : a.q) + '”';
+  const la = sel ? new Set(sel.itens) : null, aqui = la ? a.com.filter(x => la.has(x)) : a.com;
+  const nLug = a.porReg.size, resumo = a.com.length ? t('achaNoMapa', num(a.com.length), nLug === 1 ? t('achaLugar1') : t('achaLugares', num(nLug))) : t('achaNada', a.q);
+  const conta = sel ? t('achaAqui', num(aqui.length)) : resumo;
+  let h = quadroDoMapa(cheio, `<div class="mapa-cartao"><b>${esc(titulo)}</b><p>${esc(conta)}</p><button class="btn-l" data-a="mlista">${esc(t('mapaLista'))}</button></div>`) + '<div class="mapa-t">';
+  if (sel) h += `<button class="mapa-v" data-a="reg" data-id="">‹ ${esc(t('achaTodos'))}</button>`;
+  h += `<h1${sel ? '' : ' class="acha-t"'}>${esc(titulo)}</h1><p class="acha-s">${esc(conta)}</p></div>`;
+  if (!a.itens.length && !a.lugares.length) return h + `<div class="wasted"><b>${esc(t('seDeuMal'))}</b><p>${esc(t('nadaCom', a.q))}</p></div>` + creditoMapa();
+  if (!sel) {
+    // direto ou amplo: só aparece quando há as duas coisas para escolher
+    if (a.temForte && a.cita) h += `<div class="ferr"><button class="chip chip-a${a.amplo ? '' : ' is-on'}" data-a="mamplo" data-id="0" aria-pressed="${!a.amplo}">${esc(t('achaNome', num(a.forte)))}</button>`
+      + `<button class="chip chip-a${a.amplo ? ' is-on' : ''}" data-a="mamplo" data-id="1" aria-pressed="${a.amplo}">${esc(t('achaCita', num(a.forte + a.cita)))}</button></div>`;
+    if (a.lugares.length) h += `<div class="ferr" aria-label="${esc(t('achaLugaresT'))}">` + a.lugares.map(r => `<button class="chip" data-a="lugar" data-id="${esc(r.id)}">${ICO.mapa}${esc(r.n)}</button>`).join('') + '</div>';
+    if (nLug > 1) h += '<div class="ferr">' + [...a.porReg].sort((x, y) => y[1] - x[1]).slice(0, 14).map(([id, n]) => `<button class="chip" data-a="reg" data-id="${esc(id)}">${esc(REG.get(id).n)} · ${num(n)}</button>`).join('') + '</div>'
+      + `<p class="mut mapa-d">${esc(t('achaToque'))}</p>`;
+  }
+  if (aqui.length) {
+    h += `<div class="lista">${aqui.slice(0, ui.mapa.lim).map(x => linha(x, { grupo: true })).join('')}</div>`;
+    if (aqui.length > ui.mapa.lim) h += `<button class="btn-t" data-a="maisreg">${esc(t('mostrarMais', num(aqui.length - ui.mapa.lim)))}</button>`;
+  }
+  // o que bate com a busca mas não tem ponto no mapa: fica à vista quando é só o que há, e dobrado quando há achados no mapa
+  if (!sel && a.sem.length) {
+    const lista = `<p class="mut">${esc(t('achaSemP'))}</p><div class="lista">${a.sem.slice(0, 60).map(x => linha(x, { grupo: true })).join('')}</div>`;
+    h += a.com.length ? `<details class="dobra" id="b-achasem"${ui.dobra.has('achasem') ? ' open' : ''} data-dobra="achasem"><summary>${esc(t('achaSem', num(a.sem.length)))}</summary>${lista}</details>`
+      : `<section class="bloco"><h2 class="h2">${esc(t('achaSem', num(a.sem.length)))}</h2>${lista}</section>`;
+  }
+  return h + creditoMapa();
+}
 function vMapa() {
+  const lupa = achar(); if (lupa) return vMapaLupa(lupa);
   const sel = REG.get(ui.mapa.sel) || null, cheio = ui.mapa.cheio;
   const c = contaReg(sel ? sel.itens : MAPA.todos);
-  let h = `<header class="mapa-h${cheio ? ' is-cheio' : ''}"><canvas class="mapa-c" id="mapa-c" role="img" aria-label="${esc(t('mapaRotulo'))}"></canvas>`
-    + (cheio ? `<button class="mapa-x" data-a="mcheio">‹ ${esc(t('mapaSair'))}</button>` : '')
-    + `<div class="mapa-ctl"><div class="par"><button data-a="mzoom" data-id="1" aria-label="${esc(t('mapaMais'))}">${ICO.mais}</button><button data-a="mzoom" data-id="-1" aria-label="${esc(t('mapaMenos'))}">${ICO.menos}</button></div>`
-    + `<button data-a="mtudo" aria-label="${esc(t('mapaTudo'))}">${ICO.tudo}</button>${cheio ? '' : `<button data-a="mcheio" aria-label="${esc(t('mapaCheio'))}">${ICO.cheio}</button>`}</div>`
-    + (cheio ? cartaoMapa(sel, c) : '') + '</header><div class="mapa-t">';
+  let h = quadroDoMapa(cheio, cartaoMapa(sel, c)) + '<div class="mapa-t">';
   if (sel) { const p = REG.get(sel.p); h += `<button class="mapa-v" data-a="reg" data-id="${p ? esc(p.id) : ''}">‹ ${esc(p ? p.n : t('todaLeonida'))}</button>`; }
   h += `<h1>${esc(sel ? sel.n : t('mundo'))}</h1>`;
   if (c.total) h += `<div class="aba-p">${barra(c)}<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span></div>`;
@@ -1943,7 +2085,10 @@ function barraStatus() {
 function desenhar(manter) {
   if (!G) return;
   F = frente();
-  const y = window.scrollY, busca = !!ui.q.trim(), fx = manter ? ($('.ferr') || {}).scrollLeft || 0 : 0;
+  // na aba do mapa a busca é a lupa do mapa: o mapa fica na tela e marca os achados. Nas outras abas, a busca troca a tela pela lista.
+  const noMapa = ui.aba === 'mundo' && !!MAPA, busca = !!ui.q.trim() && !noMapa;
+  const y = window.scrollY, fx = manter ? ($('.ferr') || {}).scrollLeft || 0 : 0;
+  $('#busca').placeholder = t(noMapa ? 'buscaMapaPh' : 'buscaPh');
   document.body.dataset.aba = busca ? 'busca' : ui.aba;
   ambiente(ui.aba === 'cem' ? 'inicio' : ui.aba);
   $('#conteudo').innerHTML = busca ? vBusca() : ui.aba === 'inicio' ? vInicio() : ui.aba === 'cem' ? vCem() : vAba(ui.aba);
@@ -2011,7 +2156,10 @@ document.addEventListener('click', e => {
     case 'cemmenos': cemSomar(id, -1); break;
     case 'focobusca': { const i = $('#busca'); window.scrollTo(0, 0); i.focus(); break; }
     case 'rolar': { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); break; }
-    case 'limpar': ui.q = ''; $('#busca').value = ''; desenhar(false); break;
+    case 'limpar': ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; desenhar(false); break;
+    case 'mamplo': ui.mapa.amplo = id === '1'; ui.mapa.sel = ''; ui.mapa.lim = 40; desenhar(true); break;
+    case 'lugar': abrirLugar(id); break;
+    case 'bmapa': ui.mapa.sel = ''; ui.mapa.amplo = false; ui.mapa.lim = 40; ui.aba = 'mundo'; if (location.hash.slice(1) !== 'mundo') history.replaceState(null, '', '#mundo'); desenhar(false); break;
     case 'folha': abrirFolha(id); break;
     case 'reg': irRegiao(id); desenhar(true); break;
     case 'mzoom': zoomMapa(id > 0 ? 1.8 : 1 / 1.8, null, null, true); break;
@@ -2020,7 +2168,7 @@ document.addEventListener('click', e => {
     case 'mlista': { telaCheiaMapa(false); desenhar(true); const el = $('.mapa-t'); if (el) el.scrollIntoView({ block: 'start', behavior: semMov ? 'auto' : 'smooth' }); break; }
     case 'mchip': ui.mapa.aba = id; ui.mapa.lim = 40; desenhar(true); break;
     case 'maisreg': ui.mapa.lim += 60; desenhar(true); break;
-    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' && !ui.q ? desenhar(false) : ir('mundo'); } break; }
+    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' ? desenhar(false) : ir('mundo'); } break; }
     case 'fechar': fecharFolha(); break;
     case 'cliente':
       comoCliente = !comoCliente; lic.ok = false; lic.chave = ''; lerLicenca();
@@ -2047,7 +2195,7 @@ $('#tut').addEventListener('pointerdown', e => { tut.x0 = e.clientX; });
 $('#tut').addEventListener('pointerup', e => { if (tut.x0 == null) return; const d = e.clientX - tut.x0; tut.x0 = null; if (Math.abs(d) > 60) passoTutorial(d < 0 ? 1 : -1); });
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.dobra) { if (d.open) ui.dobra.add(d.dataset.dobra); else ui.dobra.delete(d.dataset.dobra); } }, true);
 let tBusca = 0;
-$('#busca').addEventListener('input', e => { clearTimeout(tBusca); const v = e.target.value; tBusca = setTimeout(() => { ui.q = v; desenhar(false); }, 140); });
+$('#busca').addEventListener('input', e => { clearTimeout(tBusca); const v = e.target.value; tBusca = setTimeout(() => { ui.q = v; ui.mapa.amplo = false; if (ui.aba === 'mundo') { ui.mapa.sel = ''; ui.mapa.lim = 40; } desenhar(false); }, 140); });
 window.addEventListener('hashchange', () => { if (itemDoEndereco()) return; const a = location.hash.slice(1); ui.aba = ehTela(a) ? a : 'inicio'; ui.q = ''; $('#busca').value = ''; F = frente(); abrirAtual(); desenhar(false); });
 
 function preparar(dados) {
@@ -2061,7 +2209,11 @@ function preparar(dados) {
       if (it.cap == null && g.cap != null) it.cap = g.cap;
       if (g.tipo === 'missao') { it.num = ++n; MISSOES.push({ it, g }); }
       if (it.np) G.temPt = true;
+      // "não informado" não é lugar: sai da linha do item (fica o que vier entre parênteses, se houver)
+      if (it.onde && /^(n[aã]o|no|not) (informado|reported|specified)/i.test(it.onde)) it.onde = it.onde.replace(/^\S+ \S+\s*/, '').replace(/^\((.*)\)$/, '$1');
       it._s = norm([it.n, it.np, it.d, it.onde, it.local, it.como, it.rec, it.req, g.titulo, g.tituloPt].join(' '));
+      // o que diz o que o item É: nome, seção, tipo e o título do grupo (o título de capítulo não entra: é nome de capítulo, não tipo de coisa)
+      it._n = norm([it.n, it.np, it.sec, (BUSCA_SECAO[L] || {})[norm(it.sec)], g.tipo === 'veiculo' ? it.onde : '', g.tipo === 'missao' ? '' : g.titulo, g.tipo === 'missao' ? '' : g.tituloPt, g.tipoNome].join(' '));
       const x = { it, g }; ITEM.set(it.id, x); porNoMapa(x);
     }
   }
