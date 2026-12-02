@@ -187,6 +187,7 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .grp { margin-top: 12px; scroll-margin-top: 84px; border-radius: var(--r); background: var(--vidro); border: 1px solid var(--linha); box-shadow: var(--painel); overflow: hidden; }
 .grp-h { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; width: 100%; background: none; border: 0; padding: 16px 16px 15px; text-align: left; }
 .grp-t { min-width: 0; font-weight: 700; font-size: 17.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.grp-t small { display: block; margin-top: 3px; font-weight: 500; font-size: 13.5px; color: var(--ink3); }
 .grp-n { font: 700 15px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .is-full > .grp-h .grp-n { color: var(--verde); }
 .is-full > .grp-h .grp-n::before { content: "✓ "; }
@@ -307,6 +308,19 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .loja-p b { font: italic 800 46px/1 var(--f-disp); }
 .loja-p span { color: var(--ink2); font: 700 15px/1 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; }
 .chave-f { display: grid; margin-top: 14px; }
+.vai { margin-top: 10px; color: var(--ink2); font-size: 14px; text-align: center; }
+.seg { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.seg-t { font: 700 15px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--verde); }
+.seg-l { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 15px; }
+.seg-l li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; }
+.seg-l svg { width: 24px; height: 24px; margin-top: 1px; color: var(--verde); }
+.seg-l b { display: block; font: 700 17px/1.2 var(--f-disp); letter-spacing: .03em; color: #ffffff; }
+.seg-l span { display: block; margin-top: 3px; color: var(--ink2); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.conf { margin-top: 20px; padding: 14px 16px 6px; border: 1px solid var(--linha); border-radius: 16px; background: var(--vidro2); }
+.conf h3 { margin-bottom: 6px; font: 700 14px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.conf a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 9px 0; border-top: 1px solid var(--linha); color: #ffffff; font-size: 15.5px; line-height: 1.3; text-decoration: none; }
+.conf h3 + a { border-top: 0; }
+.conf a svg { flex: none; width: 18px; height: 18px; color: var(--ink3); }
 .chave-f input, .chave-v { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--linha2); border-radius: 14px; background: rgba(255, 255, 255, .06); color: #ffffff; font: 600 17px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .03em; }
 .chave-v { display: grid; align-items: center; padding-block: 14px; margin-top: 14px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .chave-f input:focus { outline: 0; border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(255, 194, 71, .25); }
@@ -462,7 +476,7 @@ const TX = {
     jaDa: 'Já dá para pegar', quase: 'Quase completo', falta1: 'falta 1', faltam: 'faltam {0}', mensagens: 'Mensagens', deGuia: 'Dica do guia', jaSei: 'Já sei 👍',
     quanto: 'Quanto já fiz?', semQuerer: 'Marcou sem querer?', semQuererP: 'Os últimos que você marcou. Toque no ✓ para desmarcar.',
     pede100: 'O que o jogo pede para os 100%', existem: '(existem {0})', esconder: 'Esconder spoilers da história', sim: 'Sim', nao: 'Não',
-    meuJogo: 'Meu jogo está em', pt: 'Português', en: 'Inglês', idioma: 'Idioma do app', salvoConta: 'Seu progresso fica salvo na sua conta Claude e aparece em todos os seus aparelhos.', salvoAqui: 'Seu progresso fica salvo só neste aparelho.',
+    meuJogo: 'Nomes do jogo em', pt: 'Português', en: 'Inglês', idioma: 'Idioma do app', salvoConta: 'Seu progresso fica salvo na sua conta Claude e aparece em todos os seus aparelhos.', salvoAqui: 'Seu progresso fica salvo só neste aparelho.',
     aviso: 'Guia de fã, não oficial. Sem ligação com a Rockstar Games nem com a Take-Two Interactive, donas das marcas Grand Theft Auto e GTA.',
     conferido: 'Dados conferidos em {0}', emFontes: ' em {0} fontes', verFontes: 'Ver as fontes', erroDados: 'Não consegui carregar os dados do guia. Recarregue a página.',
     capitulo: 'Capítulo {0}', prologo: 'Prólogo', voltar: '‹ Início', verHistoria: 'Ver a história ›', dicaDia: 'Dica'
@@ -485,7 +499,7 @@ const TX = {
     jaDa: 'You can grab now', quase: 'Almost complete', falta1: '1 left', faltam: '{0} left', mensagens: 'Messages', deGuia: 'Guide tip', jaSei: 'Got it 👍',
     quanto: 'My progress', semQuerer: 'Marked by mistake?', semQuererP: 'Your latest checks. Tap ✓ to unmark.',
     pede100: 'What the game needs for 100%', existem: '({0} exist)', esconder: 'Hide story spoilers', sim: 'Yes', nao: 'No',
-    meuJogo: 'My game is in', pt: 'Portuguese', en: 'English', idioma: 'App language', salvoConta: 'Your progress is saved to your Claude account and shows on all your devices.', salvoAqui: 'Your progress is saved on this device only.',
+    meuJogo: 'Game names in', pt: 'Portuguese', en: 'English', idioma: 'App language', salvoConta: 'Your progress is saved to your Claude account and shows on all your devices.', salvoAqui: 'Your progress is saved on this device only.',
     aviso: 'Unofficial fan guide. Not affiliated with Rockstar Games or Take-Two Interactive, owners of the Grand Theft Auto and GTA trademarks.',
     conferido: 'Data checked on {0}', emFontes: ' across {0} sources', verFontes: 'See sources', erroDados: "Couldn't load the guide data. Reload the page.",
     capitulo: 'Chapter {0}', prologo: 'Prologue', voltar: '‹ Home', verHistoria: 'See the story ›', dicaDia: 'Tip'
@@ -508,7 +522,7 @@ const TX = {
     jaDa: 'Ya puedes conseguir', quase: 'Casi completo', falta1: 'falta 1', faltam: 'faltan {0}', mensagens: 'Mensajes', deGuia: 'Consejo de la guía', jaSei: 'Ya lo sé 👍',
     quanto: '¿Cuánto llevo?', semQuerer: '¿Marcaste sin querer?', semQuererP: 'Lo último que marcaste. Toca ✓ para desmarcar.',
     pede100: 'Lo que pide el juego para el 100%', existem: '(existen {0})', esconder: 'Ocultar spoilers de la historia', sim: 'Sí', nao: 'No',
-    meuJogo: 'Mi juego está en', pt: 'Portugués', en: 'Inglés', idioma: 'Idioma de la app', salvoConta: 'Tu progreso se guarda en tu cuenta de Claude y aparece en todos tus dispositivos.', salvoAqui: 'Tu progreso se guarda solo en este dispositivo.',
+    meuJogo: 'Nombres del juego en', pt: 'Portugués', en: 'Inglés', idioma: 'Idioma de la app', salvoConta: 'Tu progreso se guarda en tu cuenta de Claude y aparece en todos tus dispositivos.', salvoAqui: 'Tu progreso se guarda solo en este dispositivo.',
     aviso: 'Guía de fans, no oficial. Sin relación con Rockstar Games ni con Take-Two Interactive, dueñas de las marcas Grand Theft Auto y GTA.',
     conferido: 'Datos revisados el {0}', emFontes: ' en {0} fuentes', verFontes: 'Ver las fuentes', erroDados: 'No pude cargar los datos de la guía. Recarga la página.',
     capitulo: 'Capítulo {0}', prologo: 'Prólogo', voltar: '‹ Inicio', verHistoria: 'Ver la historia ›', dicaDia: 'Consejo'
@@ -586,6 +600,49 @@ Object.assign(TX.es, { pular: 'Saltar', proximo: 'Siguiente', voltarP: 'Atrás',
   tut3t: 'El mapa lo muestra todo', tut3p: 'Toca una región para ver las misiones, los secretos y los ítems que hay allí.',
   tut4t: 'Encuentra lo que sea', tut4p: 'Escribe en el buscador el nombre de una misión, un arma o un lugar.',
   tut5t: 'Hasta el 100%', tut5p: 'Marca lo que ya hiciste y toca "Solo lo que falta" para ver lo que queda.' });
+// Compra segura e modo de teste. Cada frase tem fonte em pesquisa/confianca.md; nada de selo ou logo de terceiros.
+Object.assign(TX.pt, {
+  seguroT: 'Compra segura', seg1t: 'Pagamento na Gumroad', seg1p: 'Você paga em gumroad.com, que processa a compra e envia o recibo. Nós não vemos os dados do seu cartão.',
+  seg1gt: 'Pagamento na loja', seg1g: 'Você paga na página segura da loja, que processa a compra e envia o recibo. Nós não vemos os dados do seu cartão.',
+  seg2t: 'Reembolso em 14 dias', seg2p: 'Não gostou? Responda o e-mail do recibo ou escreva para {0}. Devolvemos o valor.',
+  seg3t: 'Chave na hora, sem criar conta', seg3p: 'A chave aparece na tela depois do pagamento e chega no seu e-mail.',
+  seg4t: 'Preço sem surpresa', seg4p: '{0}, uma vez só. Sem assinatura. O total final aparece antes de você confirmar. Compra internacional: seu banco pode cobrar IOF.',
+  seg5t: 'Formas de pagamento', seg5p: 'Cartão (Visa, Mastercard, American Express), PayPal, Apple Pay e Google Pay.',
+  seg6t: 'Quem vende', seg6p: 'AiMLE Tech LLC, empresa registrada na Flórida, EUA. Contato: {0}',
+  confiraT: 'Confira você mesmo', conf1: 'Análise deste site no Norton Safe Web', conf2: 'Como a Gumroad protege a compra', conf3: 'Como funciona o reembolso na Gumroad', conf4: 'Endereço .app só abre com conexão segura',
+  vaiPara: 'O botão abre gumroad.com, onde o pagamento é feito.', perdeuChave: 'Perdeu a chave? Recupere na Gumroad',
+  verCliente: 'Ver como cliente (teste)', verClienteDemo: 'Teste ligado: o app está travado como o cliente vê. A loja ainda não abriu, então "Desbloquear tudo" simula uma compra aprovada. Nada é cobrado.',
+  verClienteReal: 'Teste ligado: o app está travado como o cliente vê. O botão de compra leva à loja de verdade.', verClienteOn: 'Agora você vê como cliente', verClienteOff: 'De volta ao modo dono: tudo liberado',
+  demoPago: 'Teste: compra simulada, nada foi cobrado', demoDica: 'Teste: a chave DEMO-1234 libera o app.', demoVai: 'Teste: aqui o cliente iria para gumroad.com pagar. O botão simula a compra aprovada.'
+});
+Object.assign(TX.en, {
+  seguroT: 'Safe purchase', seg1t: 'Payment on Gumroad', seg1p: 'You pay on gumroad.com, which processes the purchase and sends the receipt. We never see your card details.',
+  seg1gt: 'Payment on the store', seg1g: "You pay on the store's secure page, which processes the purchase and sends the receipt. We never see your card details.",
+  seg2t: '14-day refund', seg2p: 'Not happy? Reply to your receipt email or write to {0}. We refund you.',
+  seg3t: 'Key right away, no account', seg3p: 'Your key shows on screen after payment and arrives by email.',
+  seg4t: 'No surprise price', seg4p: '{0}, once. No subscription. The final total is shown before you confirm.',
+  seg5t: 'Payment methods', seg5p: 'Card (Visa, Mastercard, American Express), PayPal, Apple Pay and Google Pay.',
+  seg6t: 'Who sells it', seg6p: 'AiMLE Tech LLC, a company registered in Florida, USA. Contact: {0}',
+  confiraT: 'Check it yourself', conf1: 'This site on Norton Safe Web', conf2: 'How Gumroad protects your purchase', conf3: 'How refunds work on Gumroad', conf4: '.app addresses only open on a secure connection',
+  vaiPara: 'The button opens gumroad.com, where you pay.', perdeuChave: 'Lost your key? Get it back on Gumroad',
+  verCliente: 'View as customer (test)', verClienteDemo: 'Test on: the app is locked the way a customer sees it. The store is not open yet, so "Unlock everything" simulates an approved purchase. Nothing is charged.',
+  verClienteReal: 'Test on: the app is locked the way a customer sees it. The buy button goes to the real store.', verClienteOn: 'You now see it as a customer', verClienteOff: 'Back to owner mode: everything unlocked',
+  demoPago: 'Test: simulated purchase, nothing was charged', demoDica: 'Test: the key DEMO-1234 unlocks the app.', demoVai: 'Test: here the customer would go to gumroad.com to pay. The button simulates an approved purchase.'
+});
+Object.assign(TX.es, {
+  seguroT: 'Compra segura', seg1t: 'Pago en Gumroad', seg1p: 'Pagas en gumroad.com, que procesa la compra y envía el recibo. Nosotros no vemos los datos de tu tarjeta.',
+  seg1gt: 'Pago en la tienda', seg1g: 'Pagas en la página segura de la tienda, que procesa la compra y envía el recibo. Nosotros no vemos los datos de tu tarjeta.',
+  seg2t: 'Reembolso en 14 días', seg2p: '¿No te gustó? Responde el correo del recibo o escribe a {0}. Te devolvemos el dinero.',
+  seg3t: 'Clave al instante, sin crear cuenta', seg3p: 'La clave aparece en pantalla después del pago y llega a tu correo.',
+  seg4t: 'Precio sin sorpresas', seg4p: '{0}, una sola vez. Sin suscripción. El total final aparece antes de confirmar.',
+  seg5t: 'Formas de pago', seg5p: 'Tarjeta (Visa, Mastercard, American Express), PayPal, Apple Pay y Google Pay.',
+  seg6t: 'Quién vende', seg6p: 'AiMLE Tech LLC, empresa registrada en Florida, EE. UU. Contacto: {0}',
+  confiraT: 'Compruébalo tú mismo', conf1: 'Este sitio en Norton Safe Web', conf2: 'Cómo Gumroad protege tu compra', conf3: 'Cómo funcionan los reembolsos en Gumroad', conf4: 'Las direcciones .app solo abren con conexión segura',
+  vaiPara: 'El botón abre gumroad.com, donde se hace el pago.', perdeuChave: '¿Perdiste la clave? Recupérala en Gumroad',
+  verCliente: 'Ver como cliente (prueba)', verClienteDemo: 'Prueba activa: la app está bloqueada como la ve un cliente. La tienda aún no abrió, así que "Desbloquear todo" simula una compra aprobada. No se cobra nada.',
+  verClienteReal: 'Prueba activa: la app está bloqueada como la ve un cliente. El botón de compra lleva a la tienda real.', verClienteOn: 'Ahora la ves como cliente', verClienteOff: 'De vuelta al modo dueño: todo desbloqueado',
+  demoPago: 'Prueba: compra simulada, no se cobró nada', demoDica: 'Prueba: la clave DEMO-1234 desbloquea la app.', demoVai: 'Prueba: aquí el cliente iría a gumroad.com a pagar. El botón simula la compra aprobada.'
+});
 const t = (k, ...a) => { let s = TX[L][k] ?? TX.pt[k] ?? k; a.forEach((v, i) => { s = s.replace('{' + i + '}', v); }); return s; };
 const num = n => Number(n || 0).toLocaleString(LOCALE);
 
@@ -610,6 +667,14 @@ Object.assign(ICO, {
   info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
   chave: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>')
 });
+Object.assign(ICO, {
+  tranca: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
+  volta: svg('<path d="M4 9h11a5 5 0 010 10H9"/><path d="M8 5L4 9l4 4"/>'),
+  cartao: svg('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/>'),
+  predio: svg('<path d="M5 21V5a1 1 0 011-1h8a1 1 0 011 1v16M15 9h3a1 1 0 011 1v11M3 21h18M9 8h2M9 12h2M9 16h2"/>'),
+  etiqueta: svg('<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/>'),
+  fora: svg('<path d="M14 5h5v5M19 5l-8 8"/><path d="M11 6H6a1 1 0 00-1 1v11a1 1 0 001 1h11a1 1 0 001-1v-5"/>')
+});
 ICO.mapa = svg('<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>');
 const CADEADO = '<svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.2" width="10" height="6.8" rx="1.6"/><path d="M5.3 7V5.2a2.7 2.7 0 015.4 0V7"/></svg>';
 const CHAVE = 'guia-leonida:v1';
@@ -626,6 +691,39 @@ const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set
 const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
 
 const feito = id => (st.done[id] || 0) > 0;
+// Nome das missões em português: vale a escolha da pessoa em Ajustes; sem escolha, segue a língua do app.
+// O nome em português é tradução nossa (campo np); o nome em inglês aparece embaixo, para bater com o jogo e com outros guias.
+const nomePt = () => (st.cfg.nome ? st.cfg.nome === 'pt' : L === 'pt');
+const nomeDe = it => (nomePt() && it.np ? it.np : it.n);
+const tituloCurto = g => (nomePt() && g.tituloPt) || g.titulo;
+const EH_MISSAO = new Set(['missao', 'secundaria', 'secreta']);
+// Nestas listas o nome original (em inglês) aparece embaixo do nome em português: é ele que o jogador acha no jogo e nos outros guias.
+const COM_ORIGINAL = new Set(['missao', 'secundaria', 'secreta', 'aviso', 'trofeu', 'cheat', 'arma']);
+// Texto que cita uma missão, um capítulo ou um troféu: com os nomes em português, a citação vira "Nome em português (Original Name)".
+const CITAVEL = new Set(['missao', 'secundaria', 'secreta', 'trofeu']);
+let CITA = null;
+function prepararCitas() {
+  const m = new Map();
+  const poe = (en, pt) => { if (en && pt && en !== pt && en.length >= 5 && !m.has(en)) m.set(en, pt); };
+  for (const g of G.grupos) {
+    if (g.tipo === 'missao' && g.tituloPt) poe(g.titulo, g.tituloPt);
+    if (!CITAVEL.has(g.tipo)) continue;
+    for (const it of g.itens) {
+      if (!it.np || it.nc) continue;
+      poe(it.n, it.np);
+      const a = it.n.split(' (')[0], b = it.np.split(' (')[0];
+      if (a !== it.n) poe(a, b);
+    }
+  }
+  if (!m.size) return;
+  const nomes = [...m.keys()].sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  CITA = { m, rx: new RegExp('(^|[^A-Za-zÀ-ÿ])(' + nomes.join('|') + ')(?![A-Za-zÀ-ÿ])', 'g') };
+}
+// "it" é o item dono do texto: o nome dele mesmo fica como está (já aparece traduzido no título).
+function citar(s, it) {
+  if (!s || !CITA || !nomePt()) return s || '';
+  return String(s).replace(CITA.rx, (tudo, antes, en) => (it && (en === it.n || it.n.startsWith(en + ' (')) ? tudo : `${antes}${CITA.m.get(en)} (${en})`));
+}
 
 /* ---------- guardar o progresso ---------- */
 function gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) { /* sem armazenamento neste navegador */ } }
@@ -651,7 +749,11 @@ function fundir(outro) {
     if ((st.extra[id].t || 0) > ((oe[id] || {}).t || 0)) (meu.extra = meu.extra || {})[id] = st.extra[id];
   }
   const oc = (outro && typeof outro.cfg === 'object' && outro.cfg) || {};
-  if ((oc.t || 0) > (st.cfg.t || 0)) { st.cfg = { spoiler: oc.spoiler !== false, lang: oc.lang === 'pt' ? 'pt' : 'en', t: oc.t }; mudou = true; }
+  if ((oc.t || 0) > (st.cfg.t || 0)) {
+    st.cfg = { spoiler: oc.spoiler !== false, lang: oc.lang === 'pt' ? 'pt' : 'en', t: oc.t };
+    if (oc.nome === 'pt' || oc.nome === 'en') st.cfg.nome = oc.nome;
+    mudou = true;
+  }
   else if ((st.cfg.t || 0) > (oc.t || 0)) meu.cfg = st.cfg;
   return { mudou, meu: Object.keys(meu).length ? meu : null };
 }
@@ -756,10 +858,10 @@ function alternar(id) {
   st.done[id] = v; ui.ult = id; gravarLocal(); enfileirar({ done: { [id]: v } }); desenhar(true);
   const x = ITEM.get(id);
   if (v < 0) { if (idDesfaz === id) fecharDesfazer(); return; }
-  if (x) oferecerDesfazer(id, st.cfg.lang === 'pt' && x.it.np ? x.it.np : x.it.n);
+  if (x) oferecerDesfazer(id, nomeDe(x.it));
   if (!x || x.g.checavel === false) return;
-  if (x.g.tipo === 'missao') faixa(MISSOES.every(m => feito(m.it.id)) ? t('completa') : t('cumprida'), x.it.n, t('respeito'));
-  else { const c = contagem(x.g); if (c.total > 1 && c.feitos >= c.total) faixa(t('cemc'), x.g.titulo); }
+  if (x.g.tipo === 'missao') faixa(MISSOES.every(m => feito(m.it.id)) ? t('completa') : t('cumprida'), nomeDe(x.it), t('respeito'));
+  else { const c = contagem(x.g); if (c.total > 1 && c.feitos >= c.total) faixa(t('cemc'), tituloCurto(x.g)); }
 }
 function fora(gid, d) {
   const g = GRUPO.get(gid); if (!g) return;
@@ -768,7 +870,9 @@ function fora(gid, d) {
   st.extra[gid] = { n, t: Date.now() }; gravarLocal(); enfileirar({ extra: { [gid]: st.extra[gid] } }); desenhar(true);
 }
 function ajustar(k, v) {
-  st.cfg = { spoiler: st.cfg.spoiler, lang: st.cfg.lang, [k]: v, t: Date.now() };
+  const c = { spoiler: st.cfg.spoiler, lang: st.cfg.lang, t: Date.now() };
+  if (st.cfg.nome) c.nome = st.cfg.nome;
+  c[k] = v; st.cfg = c;
   gravarLocal(); enfileirar({ cfg: st.cfg }); desenhar(true);
 }
 function trocarIdioma(l) {
@@ -807,14 +911,14 @@ function estrelas() {
 }
 const pct = c => (c.total ? Math.round(100 * c.feitos / c.total) : 0);
 const barra = c => `<span class="bar"><i style="width:${pct(c)}%"></i></span>`;
-const nomeCap = n => { const g = G.grupos.find(x => x.tipo === 'missao' && x.cap === n); return g ? g.titulo : (n ? t('capitulo', n) : t('prologo')); };
+const nomeCap = n => { const g = G.grupos.find(x => x.tipo === 'missao' && x.cap === n); return g ? tituloCurto(g) : (n ? t('capitulo', n) : t('prologo')); };
 
 /* ---------- pedaços de tela ---------- */
 function linha(x, o = {}) {
   const { it, g } = x;
   const chk = g.checavel !== false, ok = chk && feito(it.id), tr = !livre(x), ab = !tr && ui.exp.has(it.id);
-  const ptn = st.cfg.lang === 'pt' && it.np;
-  const nome = ptn ? it.np : it.n, outro = ptn ? it.n : it.np;
+  const ptn = nomePt() && it.np;
+  const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) ? (ptn ? it.n : it.np) : '';
   const q = ['jason', 'lucia', 'ambos'].includes(norm(it.quem)) ? norm(it.quem) : '';
   const tags = [];
   if (it.quem) tags.push([q, it.quem]);
@@ -823,7 +927,7 @@ function linha(x, o = {}) {
   if (it.perde) tags.push(['warn', t('perde')]);
   if (it.conf === 'video') tags.push(['rumor', t('fvid')]);
   if (it.conf === 'baixa') tags.push(['rumor', t('fbaixa')]);
-  const meta = [o.grupo ? g.titulo : '', it.onde || ''].filter(Boolean).join(' · ');
+  const meta = [o.grupo ? tituloCurto(g) : '', it.onde || ''].filter(Boolean).join(' · ');
   const mais = !!(it.d || it.local || it.como || it.req || it.rec || typeof it.perde === 'string' || (it.src && it.src.length) || it.link);
   const id = esc(it.id);
   let h = `<div class="row${ok ? ' is-done' : ''}${ui.ult === it.id ? ' is-pop' : ''}${q ? ' q-' + q : ''}">`;
@@ -847,7 +951,7 @@ function detalhe({ it, g }) {
   if (esconde) return `<div class="det"><button class="btn-s" data-a="rev" data-id="${id}">${esc(t('spoiler'))}</button></div>`;
   let h = '<div class="det">';
   for (const [r, v] of [['', it.d], [t('onde'), it.local], [t('como'), it.como], [t('req'), it.req], [t('rec'), it.rec], [t('atencao'), typeof it.perde === 'string' ? it.perde : '']]) {
-    if (v) h += `<p>${r ? `<b>${esc(r)}</b>` : ''}${esc(v)}</p>`;
+    if (v) h += `<p>${r ? `<b>${esc(r)}</b>` : ''}${esc(citar(v, it))}</p>`;
   }
   if (https(it.link)) h += `<a class="btn-s" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(t('video'))}</a>`;
   const src = (it.src || []).filter(https);
@@ -858,7 +962,7 @@ function detalhe({ it, g }) {
 function grupoHTML(g) {
   const c = contagem(g), ab = ui.open.has(g.id), chk = g.checavel !== false;
   let h = `<section class="grp${ab ? ' is-open' : ''}${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" id="g-${esc(g.id)}">`;
-  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(g.titulo)}</span>`;
+  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(tituloCurto(g))}${tituloCurto(g) !== g.titulo ? `<small>${esc(g.tituloOr || g.titulo)}</small>` : ''}</span>`;
   h += `<span class="grp-n">${chk ? t('de', num(c.feitos), num(c.total)) : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
   if (ab) h += corpo(g, c);
   return h + '</section>';
@@ -951,7 +1055,7 @@ function vInicio() {
   const dica = [...ITEM.values()].filter(x => x.g.tipo === 'dica' && !feito(x.it.id) && livre(x) && (x.it.fase === fase || x.it.fase === 'geral' || !x.it.fase))
     .sort((a, b) => (a.it.fase === fase ? 0 : 1) - (b.it.fase === fase ? 0 : 1))[0];
   if (dica) {
-    h += `<section class="bloco"><h2 class="h2">${esc(t('dicaDia'))}</h2><div class="cartao dica"><span class="av" aria-hidden="true">W</span><div class="bolha"><b>${esc(dica.it.n)}</b>${dica.it.d ? `<p>${esc(dica.it.d)}</p>` : ''}<button class="btn-s" data-a="chk" data-id="${esc(dica.it.id)}">${esc(t('jaSei'))}</button></div></div></section>`;
+    h += `<section class="bloco"><h2 class="h2">${esc(t('dicaDia'))}</h2><div class="cartao dica"><span class="av" aria-hidden="true">W</span><div class="bolha"><b>${esc(dica.it.n)}</b>${dica.it.d ? `<p>${esc(citar(dica.it.d, dica.it))}</p>` : ''}<button class="btn-s" data-a="chk" data-id="${esc(dica.it.id)}">${esc(t('jaSei'))}</button></div></div></section>`;
   }
 
   // O resto fica dobrado, para a tela inicial ficar limpa
@@ -981,8 +1085,12 @@ function vInicio() {
     + `<div class="ajuste"><span>${esc(t('idioma'))}</span><span class="idiomas">${IDIOMAS.map(l => `<button class="opc" data-a="idioma" data-id="${l}" aria-pressed="${l === L}">${l.toUpperCase()}</button>`).join('')}</span></div>`
     + `<div class="ajuste"><span>${esc(t('esconder'))}</span><button class="opc${st.cfg.spoiler ? ' is-on' : ''}" data-a="spoiler" aria-pressed="${!!st.cfg.spoiler}">${esc(st.cfg.spoiler ? t('sim') : t('nao'))}</button></div>`;
   if (G.temPt) {
-    const ptAtivo = st.cfg.lang === 'pt';
+    const ptAtivo = nomePt();
     h += `<div class="ajuste"><span>${esc(t('meuJogo'))}</span><button class="opc" data-a="lang" data-id="${ptAtivo ? 'en' : 'pt'}">${esc(ptAtivo ? t('pt') : t('en'))}</button></div>`;
+  }
+  if (dono()) {
+    h += `<div class="ajuste"><span>${esc(t('verCliente'))}</span><button class="opc${comoCliente ? ' is-on' : ''}" data-a="cliente" aria-pressed="${comoCliente}">${esc(comoCliente ? t('sim') : t('nao'))}</button></div>`;
+    if (comoCliente) h += `<p class="mut">${esc(demo() ? t('verClienteDemo') : t('verClienteReal'))}</p>`;
   }
   h += `<p class="mut">${esc(nuvem.modo === 'conta' ? t('salvoConta') : t('salvoAqui'))}</p></div></details></section>`;
 
@@ -1171,11 +1279,15 @@ LOJA.verificar = (chave, ativando) => { const f = CONFERE[LOJA.tipo]; if (!f) th
 const dono = () => !!(window.claude && typeof window.claude.use === 'function');   // página do dono, dentro do Claude
 // ?loja=demo mostra a loja antes de ela abrir. A chave de demonstração não é gravada e deixa de valer com a loja aberta.
 const PEDIU_DEMO = new URLSearchParams(location.search).get('loja') === 'demo';
-const demo = () => !LOJA.url && PEDIU_DEMO;
+// "Ver como cliente": ajuste que só o dono vê (dentro do Claude). Mostra o app travado, como um cliente vê, para testar a compra antes de publicar.
+let comoCliente = false;
+try { comoCliente = localStorage.getItem('wanted:cliente') === '1'; } catch (e) { /* sem armazenamento */ }
+const CHAVE_DEMO = 'DEMO-TESTE-0000';
+const demo = () => !LOJA.url && (PEDIU_DEMO || (comoCliente && dono()));
 const lic = { chave: '', ok: false };
 function lerLicenca() { try { const b = JSON.parse(localStorage.getItem('wanted:licenca') || 'null'); if (b && b.k) { lic.chave = String(b.k); lic.ok = true; } } catch (e) { /* sem armazenamento */ } }
 const lojaAberta = () => !!LOJA.url || demo();
-const pago = () => !lojaAberta() || lic.ok || dono();
+const pago = () => !lojaAberta() || lic.ok || (dono() && !comoCliente);
 function livre(x) {
   if (pago() || !x.g || x.g.tipo === 'info') return true;
   if (x.g.tipo === 'missao') return (x.it.cap || 0) <= LOJA.capGratis;
@@ -1208,19 +1320,50 @@ function fecharFolha() {
   antesDaFolha = null;
 }
 function desenharFolha() {
-  const el = $('#folha'), c = $('#folha-c'), ver = { loja: vLoja, chave: vChave, obrigado: vObrigado, sobre: vSobre }[ui.folha];
+  const el = $('#folha'), c = $('#folha-c'), ver = { loja: vLoja, chave: vChave, obrigado: vObrigado, sobre: vSobre, seguro: vSeguro }[ui.folha];
   if (!ver || !G) { el.hidden = true; c.innerHTML = ''; document.documentElement.classList.remove('com-folha'); return; }
   c.innerHTML = `<button class="folha-x" data-a="fechar" aria-label="${esc(t('fechar'))}">×</button>` + ver();
   el.hidden = false; document.documentElement.classList.add('com-folha');
 }
+/* ---------- compra segura: só o que é verdade e dá para conferir ---------- */
+// Fontes em pesquisa/confianca.md. Os links são de terceiros e foram abertos em 01/12/2026.
+// Antes de pôr outro verificador, abra o link: vários ainda não têm dados de um endereço novo e mostram tela vazia.
+const NA_GUMROAD = () => !LOJA.tipo || LOJA.tipo === 'gumroad';
+const PROVAS = [   // [texto, endereço, só vale para a Gumroad]
+  ['conf1', 'https://safeweb.norton.com/report/show?url=wantedguide.app', false],
+  ['conf2', 'https://gumroad.com/help/article/189-safe-gumroad-buying', true],
+  ['conf3', 'https://gumroad.com/help/article/190-how-do-i-get-a-refund', true],
+  ['conf4', 'https://www.registry.google/domains/app/', false]
+];
+const ACHAR_CHAVE = 'https://gumroad.com/license-key-lookup';
+const LEGAL = () => SITE + (L === 'pt' ? '' : L + '/') + 'legal/';
+function blocoSeguro(comTitulo) {
+  const g = NA_GUMROAD();
+  const itens = [
+    [ICO.tranca, t(g ? 'seg1t' : 'seg1gt'), t(g ? 'seg1p' : 'seg1g')],
+    [ICO.volta, t('seg2t'), t('seg2p', CONTATO)],
+    [ICO.chave, t('seg3t'), t('seg3p')],
+    [ICO.etiqueta, t('seg4t'), t('seg4p', LOJA.preco[L])]
+  ];
+  if (g) itens.push([ICO.cartao, t('seg5t'), t('seg5p')]);
+  itens.push([ICO.predio, t('seg6t'), t('seg6p', CONTATO)]);
+  return `<section class="seg" aria-label="${esc(t('seguroT'))}">${comTitulo ? `<h3 class="seg-t">${esc(t('seguroT'))}</h3>` : ''}<ul class="seg-l">`
+    + itens.map(([ico, a, b]) => `<li>${ico}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('') + '</ul>'
+    + `<div class="conf"><h3>${esc(t('confiraT'))}</h3>`
+    + PROVAS.filter(x => g || !x[2]).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t(k))}${ICO.fora}</a>`).join('')
+    + `<a href="${LEGAL()}" target="_blank" rel="noopener">${esc(t('termos'))}${ICO.fora}</a></div></section>`;
+}
+function vSeguro() { return `<h2 class="folha-t">${esc(t('seguroT'))}</h2>` + blocoSeguro(false) + `<p class="folha-n">${esc(t('aviso'))}</p>`; }
 function vLoja() {
   const n = Math.floor(soma(G.grupos).total / 100) * 100;
   return `<div class="loja-capa"><i class="ph" style="background-image:url(img/tile-colecao.jpg)"></i><p class="loja-selo">${esc(t('completa2'))}</p></div>`
     + `<h2 class="folha-t">${esc(t('lojaT'))}</h2><ul class="loja-l">`
     + [t('loja1', num(MISSOES.length)), t('loja2'), t('loja3', num(n)), t('loja4')].map(s => `<li>${CHECK}<span>${esc(s)}</span></li>`).join('') + '</ul>'
     + `<p class="loja-p"><b>${esc(LOJA.preco[L])}</b><span>${esc(t('umaVez'))}</span></p>`
-    + (LOJA.url ? `<a class="btn-g" href="${esc(LOJA.url)}" target="_blank" rel="noopener">${esc(t('desbloquear'))}</a>` : `<button class="btn-g" data-a="folha" data-id="chave">${esc(t('desbloquear'))}</button>`)
-    + `<button class="btn-t" data-a="folha" data-id="chave">${esc(t('jaComprei'))}</button><p class="folha-n">${esc(t('lojaN'))}</p>`;
+    + (LOJA.url ? `<a class="btn-g" href="${esc(LOJA.url)}" target="_blank" rel="noopener">${esc(t('desbloquear'))}</a>` : `<button class="btn-g" data-a="comprademo">${esc(t('desbloquear'))}</button>`)
+    + `<p class="vai">${esc(LOJA.url ? (NA_GUMROAD() ? t('vaiPara') : t('lojaN')) : t('demoVai'))}</p>`
+    + `<button class="btn-t" data-a="folha" data-id="chave">${esc(t('jaComprei'))}</button>` + blocoSeguro(true)
+    + `<p class="folha-n">${esc(t('aviso'))}</p>`;
 }
 function vChave() {
   const e = ui.chaveEstado || '';
@@ -1228,10 +1371,12 @@ function vChave() {
     + `<form class="chave-f" data-f="chave"><input id="chave-i" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="${esc(t('chavePh'))}" aria-label="${esc(t('chaveT'))}" value="${esc(ui.chaveV || '')}">`
     + `<button class="btn-g" type="submit"${e === 'vendo' ? ' disabled' : ''}>${esc(e === 'vendo' ? t('conferindo') : t('ativar'))}</button></form>`
     + (e === 'erro' ? `<p class="aviso-f" role="alert">${esc(t('chaveErro'))}</p>` : e === 'rede' ? `<p class="aviso-f" role="alert">${esc(t('chaveRede'))}</p>` : '')
-    + `<a class="btn-t" href="mailto:${CONTATO}?subject=Wanted%20Guide">${esc(t('chaveAjuda'))}</a>`;
+    + (demo() ? `<p class="vai">${esc(t('demoDica'))}</p>` : '')
+    + (NA_GUMROAD() ? `<a class="btn-t" href="${ACHAR_CHAVE}" target="_blank" rel="noopener">${esc(t('perdeuChave'))}</a>` : '')
+    + `<a class="btn-t" href="mailto:${CONTATO}?subject=Wanted%20Guide">${esc(t('chaveAjuda'))}</a><p class="folha-n">${esc(CONTATO)}</p>`;
 }
 function vObrigado() {
-  return `<h2 class="folha-t">${esc(t('obrigadoT'))}</h2><p class="mut">${esc(t('obrigadoP'))}</p><p class="chave-v">${esc(lic.chave)}</p>`
+  return `<h2 class="folha-t">${esc(t('obrigadoT'))}</h2>${demo() ? `<p class="vai">${esc(t('demoPago'))}</p>` : ''}<p class="mut">${esc(t('obrigadoP'))}</p><p class="chave-v">${esc(lic.chave)}</p>`
     + `<button class="btn-g" data-a="copiarchave">${esc(t('copiarChave'))}</button><p class="folha-n">${esc(t('obrigadoApp'))}</p>`
     + `<button class="btn-t" data-a="fechar">${esc(t('comecar'))}</button>`;
 }
@@ -1240,11 +1385,12 @@ function vSobre() {
     + `<button class="acao" data-a="partilharapp">${ICO.partilhar}<span>${esc(t('compartilharApp'))}</span></button>`
     + `<a class="acao" href="mailto:${CONTATO}">${ICO.carta}<span>${esc(t('contato'))}</span><small>${CONTATO}</small></a>`
     + `<button class="acao" data-a="tutorial">${ICO.play}<span>${esc(t('comoUsar'))}</span></button>`;
-  if (lojaAberta() && !dono()) {
+  if (lojaAberta() && (!dono() || comoCliente)) {
     h += lic.ok ? `<div class="acao is-ok">${CHECK}<span>${esc(t('completaAtiva'))}</span></div>`
       : `<button class="acao" data-a="folha" data-id="loja">${ICO.chave}<span>${esc(t('desbloquear'))}</span><small>${esc(LOJA.preco[L])}</small></button>`;
   }
-  h += `</div><p class="links"><a href="${SITE}${L === 'pt' ? '' : L + '/'}legal/" target="_blank" rel="noopener">${esc(t('termos'))}</a></p>`;
+  if (lojaAberta()) h += `<button class="acao" data-a="folha" data-id="seguro">${ICO.tranca}<span>${esc(t('seguroT'))}</span></button>`;
+  h += `</div><p class="links"><a href="${LEGAL()}" target="_blank" rel="noopener">${esc(t('termos'))}</a></p>`;
   h += `<div class="aimle"><span>${esc(t('produtoDa'))}</span><img src="img/aimle-tech.png" alt="AiMLE Tech" width="110" height="30"></div>`;
   return h + `<p class="folha-n">© ${ANO} AiMLE Tech LLC. ${esc(t('aviso'))}</p>`;
 }
@@ -1263,7 +1409,7 @@ async function compartilhar(titulo, texto, url) {
 }
 function compartilharItem(id) {
   const x = ITEM.get(id); if (!x) return;
-  const nome = st.cfg.lang === 'pt' && x.it.np ? x.it.np : x.it.n;
+  const nome = nomeDe(x.it);
   compartilhar(nome, t('partilhaItem', nome), SITE + 'app/#i=' + encodeURIComponent(id));
 }
 // Endereço que termina em #i=<id> abre direto naquele item.
@@ -1426,7 +1572,7 @@ document.addEventListener('click', e => {
     case 'mais': fora(id, 1); break;
     case 'menos': fora(id, -1); break;
     case 'spoiler': ajustar('spoiler', !st.cfg.spoiler); break;
-    case 'lang': ajustar('lang', id === 'pt' ? 'pt' : 'en'); break;
+    case 'lang': ajustar('nome', id === 'pt' ? 'pt' : 'en'); break;
     case 'idioma': trocarIdioma(id); break;
     case 'vergrupo': verGrupo(id); break;
     case 'focobusca': { const i = $('#busca'); window.scrollTo(0, 0); i.focus(); break; }
@@ -1438,6 +1584,11 @@ document.addEventListener('click', e => {
     case 'maisreg': ui.mapa.lim += 60; desenhar(true); break;
     case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' && !ui.q ? desenhar(false) : ir('mundo'); } break; }
     case 'fechar': fecharFolha(); break;
+    case 'cliente':
+      comoCliente = !comoCliente; lic.ok = false; lic.chave = ''; lerLicenca();
+      try { if (comoCliente) localStorage.setItem('wanted:cliente', '1'); else localStorage.removeItem('wanted:cliente'); } catch (e) { /* vale só nesta visita */ }
+      desenhar(true); toast(t(comoCliente ? 'verClienteOn' : 'verClienteOff')); break;
+    case 'comprademo': ativar(CHAVE_DEMO).then(() => { desenhar(true); abrirFolha('obrigado'); }); break;
     case 'partilhar': compartilharItem(id); break;
     case 'partilharapp': compartilhar('Wanted Guide', t('partilhaApp'), SITE + (L === 'pt' ? '' : L + '/')); break;
     case 'copiarchave': navigator.clipboard.writeText(lic.chave).then(() => toast(t('chaveCopiada')), () => toast(lic.chave)); break;
@@ -1471,10 +1622,11 @@ function preparar(dados) {
       if (it.cap == null && g.cap != null) it.cap = g.cap;
       if (g.tipo === 'missao') { it.num = ++n; MISSOES.push({ it, g }); }
       if (it.np) G.temPt = true;
-      it._s = norm([it.n, it.np, it.d, it.onde, it.local, it.como, it.rec, it.req, g.titulo].join(' '));
+      it._s = norm([it.n, it.np, it.d, it.onde, it.local, it.como, it.rec, it.req, g.titulo, g.tituloPt].join(' '));
       const x = { it, g }; ITEM.set(it.id, x); porNoMapa(x);
     }
   }
+  prepararCitas();
 }
 
 // textos fixos da página na língua do app

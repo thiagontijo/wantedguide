@@ -184,14 +184,24 @@ section { position: relative; }
 .precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 40px; }
 .plano { padding: 28px 24px; border: 1px solid var(--linha); border-radius: 20px; background: var(--vidro); box-shadow: var(--painel); }
 .plano h3 { font: 700 17px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
-.plano .valor { margin-top: 10px; font: italic 800 58px/1 var(--f-disp); }
-.plano .valor small { margin-left: 8px; font: 700 15px/1 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
+.plano .valor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 10px; font: italic 800 58px/1 var(--f-disp); }
+.plano .valor small { white-space: nowrap; font: 700 15px/1 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
 .plano ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .plano li { display: flex; gap: 10px; font-size: 17px; color: var(--ink2); }
 .plano li::before { content: "✓"; flex: none; color: var(--verde); font: 800 19px/1.25 var(--f-disp); }
 .plano.cheio { border-color: rgba(255, 194, 71, .6); background: linear-gradient(140deg, rgba(255, 194, 71, .16), rgba(255, 61, 139, .12)), var(--vidro); }
 .plano.cheio h3 { color: var(--ouro); }
 .plano .baixar { width: 100%; margin-top: 22px; min-height: 60px; font-size: 24px; }
+.seguro { margin-top: 16px; padding: 28px 24px; border: 1px solid var(--linha); border-radius: 20px; background: var(--vidro); box-shadow: var(--painel); }
+.seguro h3 { font: 700 17px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--verde); }
+.seguro ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px 30px; }
+.seguro li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+.seguro li svg { width: 26px; height: 26px; margin-top: 1px; fill: none; stroke: var(--verde); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.seguro li b { display: block; font: 700 20px/1.2 var(--f-disp); letter-spacing: .02em; color: #ffffff; }
+.seguro li span { display: block; margin-top: 4px; color: var(--ink2); font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.confira { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 15.5px; }
+.confira b { flex-basis: 100%; font: 700 14px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.confira a { color: #ffffff; text-underline-offset: 3px; }
 
 /* como baixar */
 .como { background: radial-gradient(80% 60% at 10% 20%, rgba(92, 200, 255, .12) 0%, transparent 60%); }
@@ -467,11 +477,12 @@ section { position: relative; }
     <nav aria-label="Links">
       <a href="../en/legal/">Terms, privacy and refunds</a>
       <a href="mailto:info@wantedguide.app">info@wantedguide.app</a>
+      <a href="https://safeweb.norton.com/report/show?url=wantedguide.app" target="_blank" rel="noopener">This site on Norton Safe Web</a>
     </nav>
     <p>Unofficial fan guide. Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA and the game's names belong to their owners and appear here only to identify which game this guide covers.</p>
     <p>Data checked on November 29, 2026.</p>
     <div class="aimle"><span>A product by</span><img src="../app/img/aimle-tech.png" alt="AiMLE Tech" width="110" height="30" loading="lazy"></div>
-    <p>© 2026 AiMLE Tech LLC, Orlando, Florida.</p>
+    <p>© 2026 AiMLE Tech LLC, Orlando, Florida. A company registered in the State of Florida, USA.</p>
   </div>
 </footer>
 
