@@ -1,5 +1,5 @@
-// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão 59e977a602.
-const CACHE = 'wanted-59e977a602';
+// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão e9cdf49d8e.
+const CACHE = 'wanted-e9cdf49d8e';
 const FONTES = 'wanted-fontes';
 const GUARDAR = ["./","index.html","guia.json","mapa.json","mapa-base.json","loja.json","guia.en.json","guia.es.json","img/aimle-tech.png","img/amb-colecao.jpg","img/amb-historia.jpg","img/amb-inicio.jpg","img/amb-mundo.jpg","img/amb-segredos.jpg","img/fundo-colecao.jpg","img/fundo-historia.jpg","img/fundo-inicio.jpg","img/fundo-mundo.jpg","img/fundo-segredos.jpg","img/tile-colecao.jpg","img/tile-historia.jpg","img/tile-mundo.jpg","img/tile-segredos.jpg","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 const FONTES_CSS = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap";
