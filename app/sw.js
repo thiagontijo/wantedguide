@@ -1,8 +1,8 @@
-// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão eb517f7bc8.
-const CACHE = 'wanted-eb517f7bc8';
+// Service worker do Wanted Guide, gerado por tools/pwa.js. Versão 5e85da4439.
+const CACHE = 'wanted-5e85da4439';
 const FONTES = 'wanted-fontes';
-const GUARDAR = ["./","index.html","guia.json","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
-const FONTES_CSS = "https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Mr+Dafoe&family=Rammetto+One&display=swap";
+const GUARDAR = ["./","index.html","guia.json","mapa.json","loja.json","guia.en.json","guia.es.json","img/aimle-tech.png","img/amb-colecao.jpg","img/amb-historia.jpg","img/amb-inicio.jpg","img/amb-mundo.jpg","img/amb-segredos.jpg","img/fundo-colecao.jpg","img/fundo-historia.jpg","img/fundo-inicio.jpg","img/fundo-mundo.jpg","img/fundo-segredos.jpg","img/tile-colecao.jpg","img/tile-historia.jpg","img/tile-mundo.jpg","img/tile-segredos.jpg","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
+const FONTES_CSS = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap";
 
 // guarda as fontes do tema já na instalação, para a primeira abertura sem internet sair com o visual certo
 async function guardarFontes() {

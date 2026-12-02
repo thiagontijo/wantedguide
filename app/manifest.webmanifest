@@ -8,8 +8,8 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0a12",
-  "theme_color": "#0b0a12",
+  "background_color": "#08070f",
+  "theme_color": "#08070f",
   "categories": [
     "games",
     "entertainment"

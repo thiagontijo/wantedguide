@@ -1,0 +1,12 @@
+{
+  "aberta": false,
+  "nome": "Gumroad",
+  "tipo": "gumroad",
+  "url": "",
+  "produto": "",
+  "preco": {
+    "pt": "US$ 4,99",
+    "en": "$4.99",
+    "es": "US$ 4.99"
+  }
+}

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wanted Guide: o guia completo de GTA VI no seu celular</title>
-<meta name="description" content="154 missões em ordem, o que fazer, o que não fazer, o que dá para pular, missões escondidas, cheats e easter eggs. Grátis, funciona sem internet.">
-<meta name="theme-color" content="#0b0a12">
+<title>Wanted Guide: guia de fã para GTA VI, com mapa e checklist</title>
+<meta name="description" content="154 missões em ordem, o mapa com tudo por região, missões escondidas, cheats e easter eggs. Baixe grátis, funciona sem internet.">
+<meta name="theme-color" content="#08070f">
 <link rel="canonical" href="https://wantedguide.app/">
 <link rel="alternate" hreflang="pt" href="https://wantedguide.app/">
 <link rel="alternate" hreflang="en" href="https://wantedguide.app/en/">
@@ -16,10 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://wantedguide.app/">
-<meta property="og:title" content="Wanted Guide: tudo que o GTA VI não te conta">
-<meta property="og:description" content="154 missões em ordem, o que evitar, o que pular, missões escondidas e truques. Grátis, no seu celular.">
-<meta property="og:image" content="https://wantedguide.app/app/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Wanted Guide: tudo que o jogo não te conta">
+<meta property="og:description" content="154 missões em ordem, o mapa de Leonida, o que evitar, o que pular e os segredos. No seu celular.">
+<meta property="og:image" content="https://wantedguide.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 // Quem chega na página em português com o navegador em inglês ou espanhol vai para a versão da sua língua.
 // Robôs de busca e quem já escolheu a língua ficam onde estão.
@@ -31,18 +33,18 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Mr+Dafoe&family=Rammetto+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="app/img/fundo-inicio.jpg">
 <style>
+/* Página de vendas no mesmo visual do app ("Costa neon"): fotos nossas, vidro escuro, letras grossas em itálico. */
 :root {
-  --bg: #0b0a12; --black: #000; --p1: #15131f; --p2: #211e30; --line: #2e2a42;
-  --ink: #f6f4fb; --ink2: #c1bcd8; --ink3: #9993b5;
-  --pink: #ff3d9a; --orange: #ff9a3c; --gold: #f0c850; --green: #72cc72; --blue: #5db6e5; --red: #ff4b4b; --cop-blue: #3d7bff;
-  --f-logo: "Rammetto One", "Arial Black", Impact, sans-serif;
-  --f-disp: "Anton", "Arial Narrow", Impact, sans-serif;
-  --f-lab: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --bg: #08070f; --vidro: rgba(18, 16, 31, .78); --linha: rgba(255, 255, 255, .12); --linha2: rgba(255, 255, 255, .24);
+  --ink: #ffffff; --ink2: rgba(255, 255, 255, .8); --ink3: rgba(255, 255, 255, .58); --tinta: #0b0a12;
+  --rosa: #ff3d8b; --laranja: #ff8a3d; --ouro: #ffc247; --lima: #c5f53b; --agua: #49f2c8; --ceu: #5cc8ff; --roxo: #b98cff; --verde: #3ee08f; --verm: #ff5a6a;
+  --f-disp: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
   --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-neon: "Mr Dafoe", "Brush Script MT", cursive;
-  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut: max(18px, env(safe-area-inset-left, 0px));
+  --painel: inset 0 1px 0 rgba(255, 255, 255, .1), 0 18px 40px rgba(0, 0, 0, .45);
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,187 +52,199 @@ html { background: var(--bg); overflow-x: clip; scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); font: 400 17px/1.5 var(--f-body); background: var(--bg); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gut); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ceu); outline-offset: 3px; }
 
 /* ---------- barra do topo ---------- */
-.barra { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: rgba(0,0,0,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--pink), var(--orange), var(--gold)) 1; }
-.barra .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.marca img { width: 34px; height: 34px; border-radius: 8px; }
-.marca span { font: 400 15px/1 var(--f-logo); letter-spacing: .08em; text-transform: uppercase; }
-.marca em { font: 400 26px/1 var(--f-neon); color: var(--ink); text-shadow: 0 0 6px var(--pink), 0 0 14px var(--pink); margin-left: -4px; }
-.barra-dir { display: flex; align-items: center; gap: 10px; }
-.idiomas { display: flex; border: 2px solid var(--line); }
-.idiomas a { display: grid; place-items: center; min-width: 34px; min-height: 36px; padding: 0 6px; color: var(--ink2); text-decoration: none; font: 800 14px/1 var(--f-lab); letter-spacing: .08em; }
-.idiomas a:hover { color: var(--ink); }
-.idiomas a[aria-current="page"] { background: var(--gold); color: #000; }
-.mini { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; background: var(--pink); color: #000; text-decoration: none; font: 800 15px/1 var(--f-lab); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 18px rgba(255,61,154,.55); }
+.barra { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: rgba(8, 7, 15, .72); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid var(--linha); }
+.barra .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 60px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: italic 800 23px/1 var(--f-disp); letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; }
+.marca img { width: 34px; height: 34px; border-radius: 9px; }
+.marca em { font-style: inherit; color: var(--agua); }
+.barra-dir { display: flex; align-items: center; gap: 8px; }
+.idiomas { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--linha); border-radius: 999px; }
+.idiomas a { display: grid; place-items: center; min-width: 34px; min-height: 32px; padding: 0 7px; border-radius: 999px; color: var(--ink2); text-decoration: none; font: 700 14px/1 var(--f-disp); letter-spacing: .08em; }
+.idiomas a[aria-current="page"] { background: #ffffff; color: var(--tinta); }
+.mini { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: linear-gradient(100deg, var(--ouro), var(--laranja)); color: var(--tinta); text-decoration: none; font: 800 16px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
 
-/* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(96px + env(safe-area-inset-top, 0px)) 0 0; overflow: hidden; isolation: isolate;
-  background: linear-gradient(180deg, #07060d 0%, #1a0b2e 30%, #4a1259 52%, #b8287a 68%, #ff6a5c 80%, #ff9a3c 88%); }
-.sirene { position: absolute; top: -120px; width: 70vw; height: 360px; border-radius: 50%; filter: blur(70px); z-index: -1; mix-blend-mode: screen; }
-.sirene.v { left: -20vw; background: var(--red); animation: sirene 1.1s steps(1) infinite; }
-.sirene.a { right: -20vw; background: var(--cop-blue); animation: sirene 1.1s steps(1) infinite .55s; }
-@keyframes sirene { 0% { opacity: .75 } 50% { opacity: .08 } }
-.sol { position: absolute; z-index: -1; left: 50%; bottom: 24%; width: min(70vw, 500px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
-  background: linear-gradient(180deg, #fff3a6 0%, #ffd25c 30%, #ff8f4a 60%, #ff3d9a 100%);
-  -webkit-mask: linear-gradient(#000 0 52%, transparent 0), repeating-linear-gradient(180deg, #000 0 18px, transparent 18px 26px);
-  mask: linear-gradient(#000 0 52%, transparent 0), repeating-linear-gradient(180deg, #000 0 18px, transparent 18px 26px);
-  -webkit-mask-size: 100% 100%, 100% 52px; mask-size: 100% 100%, 100% 52px;
-  animation: faixas 2.4s linear infinite; box-shadow: 0 0 120px rgba(255,150,80,.35); }
-@keyframes faixas { to { -webkit-mask-position: 0 0, 0 52px; mask-position: 0 0, 0 52px; } }
-.chao { position: absolute; z-index: -1; left: -50%; right: -50%; bottom: 0; height: 26%; background: #0b0a12;
-  background-image: linear-gradient(rgba(255,61,154,.75) 2px, transparent 2px), linear-gradient(90deg, rgba(255,61,154,.6) 2px, transparent 2px);
-  background-size: 64px 40px; transform: perspective(300px) rotateX(58deg); transform-origin: top; animation: grade 1.2s linear infinite; }
-@keyframes grade { to { background-position: 0 40px, 0 0; } }
-.skyline { position: absolute; z-index: -1; left: 0; right: 0; bottom: 25.5%; height: 22%; min-height: 120px; }
-.skyline svg { position: absolute; bottom: 0; width: 100%; height: 100%; }
-.hero-in { text-align: center; padding-bottom: 32vh; }
-.procurado { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 18px; }
-.estrelas { display: flex; gap: 6px; }
-.estrelas svg { width: 30px; height: 30px; fill: var(--gold); filter: drop-shadow(2px 2px 0 #000); animation: pisca 1.5s infinite; }
-.estrelas svg:nth-child(2) { animation-delay: .15s } .estrelas svg:nth-child(3) { animation-delay: .3s } .estrelas svg:nth-child(4) { animation-delay: .45s } .estrelas svg:nth-child(5) { animation-delay: .6s }
-@keyframes pisca { 0%, 60%, 100% { opacity: 1; transform: scale(1) } 30% { opacity: .25; transform: scale(.85) } }
-.procurado small { font: 700 13px/1 var(--f-lab); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
-.logo { margin: 0 auto 14px; line-height: .9; }
-.logo span { display: block; font: 400 clamp(30px, 6vw, 56px)/1 var(--f-logo); letter-spacing: .12em; text-transform: uppercase; text-shadow: 3px 3px 0 #000; }
-.logo b { display: block; font: 400 clamp(84px, 15vw, 170px)/.85 var(--f-neon); color: #fff; transform: rotate(-6deg); margin: 2px 0 0;
-  text-shadow: 0 0 6px #fff, 0 0 18px var(--pink), 0 0 42px var(--pink), 0 0 80px var(--pink); animation: neon 6s infinite; }
-@keyframes neon { 0%, 91%, 95%, 100% { opacity: 1 } 92%, 94% { opacity: .55 } 93% { opacity: .9 } }
-.chamada { margin: 44px auto 0; max-width: 15ch; font: 400 clamp(44px, 8.4vw, 92px)/.95 var(--f-disp); text-transform: uppercase; letter-spacing: .01em; text-shadow: 4px 4px 0 #000, 0 0 30px rgba(0,0,0,.5); }
-.chamada mark { background: none; color: var(--gold); }
-.sub { margin: 20px auto 0; max-width: 40ch; font-size: clamp(18px, 2.4vw, 22px); font-weight: 500; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
-
-/* botão gigante */
-.baixar { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin-top: 34px; min-height: 84px; padding: 0 44px; width: min(100%, 520px);
-  background: linear-gradient(180deg, #ff5aab, #ff2f8e); color: #000; text-decoration: none; border: 3px solid #000;
-  font: 400 clamp(30px, 5.4vw, 44px)/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase;
-  box-shadow: 6px 6px 0 #000, 0 0 0 3px var(--gold), 0 0 50px rgba(255,61,154,.9); animation: pulsa 1.6s ease-in-out infinite; overflow: hidden; }
-.baixar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.65) 48%, transparent 66%); transform: translateX(-120%); animation: brilho 2.6s ease-in-out infinite; }
-.baixar svg { width: 38px; height: 38px; flex: none; }
-.baixar:hover { background: linear-gradient(180deg, #ffd25c, #ff9a3c); }
-.baixar:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 #000, 0 0 0 3px var(--gold), 0 0 40px rgba(255,61,154,.9); }
-@keyframes pulsa { 50% { box-shadow: 6px 6px 0 #000, 0 0 0 3px var(--gold), 0 0 90px rgba(255,61,154,1); transform: scale(1.03); } }
-@keyframes brilho { 60%, 100% { transform: translateX(120%); } }
-.plataformas { margin: 16px 0 0; font: 700 15px/1.4 var(--f-lab); letter-spacing: .12em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px #000; }
-.plataformas b { color: var(--gold); }
+/* ---------- capa ---------- */
+.hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: end; padding: calc(110px + env(safe-area-inset-top, 0px)) 0 64px; overflow: hidden; }
+.foto { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; }
+.hero .foto { background-position: 50% 62%; animation: zoom 2s cubic-bezier(.2, .7, .2, 1) both; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 7, 15, .62) 0%, rgba(8, 7, 15, .12) 30%, rgba(8, 7, 15, .5) 62%, var(--bg) 100%); }
+@keyframes zoom { from { transform: scale(1.1); } }
+.hero .wrap { display: grid; gap: 40px; align-items: end; }
+.procurado { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 8px 14px 8px 12px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: rgba(8, 7, 15, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.estrelas { display: flex; gap: 3px; }
+.estrelas svg { width: 18px; height: 18px; fill: var(--ouro); filter: drop-shadow(0 0 6px rgba(255, 194, 71, .7)); }
+.procurado small { font: 700 14px/1.2 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; }
+.logo { margin-top: 18px; font: italic 800 clamp(64px, 17vw, 132px)/.84 var(--f-disp); letter-spacing: -.01em; text-transform: uppercase; }
+.logo span, .logo b { display: block; font: inherit; }
+.logo span { text-shadow: 1px 1px 0 #cfcadd, 2px 2px 0 #aaa4be, 3px 3px 0 #89839e, 0 14px 30px rgba(0, 0, 0, .55); }
+.logo b { color: var(--agua); text-shadow: 1px 1px 0 #2fbf9c, 2px 2px 0 #249a7e, 3px 3px 0 #1a7761, 0 14px 30px rgba(0, 0, 0, .55), 0 0 38px rgba(73, 242, 200, .4); }
+.chamada { margin-top: 22px; max-width: 16ch; font: italic 800 clamp(34px, 6.4vw, 60px)/.98 var(--f-disp); text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .7); text-wrap: balance; }
+.chamada mark { background: none; color: var(--ouro); }
+.sub { margin-top: 14px; max-width: 44ch; font-size: clamp(17px, 2.1vw, 20px); font-weight: 500; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.baixar { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 26px; min-height: 68px; padding: 0 34px; width: min(100%, 440px); border-radius: 18px;
+  background: linear-gradient(100deg, var(--ouro), var(--laranja)); color: var(--tinta); text-decoration: none; font: 800 clamp(24px, 4.6vw, 30px)/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 40px rgba(255, 138, 61, .45); transition: transform .15s; }
+.baixar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, .55) 48%, transparent 64%); transform: translateX(-120%); animation: brilho 3.2s ease-in-out infinite; }
+.baixar svg { width: 28px; height: 28px; flex: none; }
+.baixar:hover { transform: translateY(-2px); }
+.baixar:active { transform: scale(.98); }
+@keyframes brilho { 55%, 100% { transform: translateX(120%); } }
+.preco-nota { margin-top: 12px; font-size: 15.5px; color: var(--ink2); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.preco-nota b { color: #ffffff; }
+.plataformas { margin-top: 10px; font: 700 14.5px/1.4 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); text-shadow: 0 1px 6px #000; }
+.plataformas b { color: var(--agua); }
+/* celular com a tela do app */
+.fone { position: relative; flex: none; width: 270px; max-width: 100%; aspect-ratio: 390 / 844; border-radius: 40px; overflow: hidden; background: #05040b; border: 2px solid rgba(255, 255, 255, .26);
+  box-shadow: 0 0 0 7px #05040b, 0 30px 70px rgba(0, 0, 0, .7), 0 0 90px rgba(73, 242, 200, .18); }
+.fone img { width: 100%; height: 100%; object-fit: cover; }
+.hero .fone { display: none; justify-self: center; transform: rotate(3deg); }
+@media (min-width: 900px) {
+  .hero { align-items: center; padding-bottom: 40px; }
+  .hero .wrap { grid-template-columns: 1.15fr .85fr; align-items: center; }
+  .hero .fone { display: block; width: 310px; }
+}
 
 /* ---------- letreiro ---------- */
-.letreiro { position: relative; z-index: 2; background: var(--gold); color: #000; border-block: 3px solid #000; overflow: hidden; transform: rotate(-1.6deg); margin: -26px -10px 0; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
-.letreiro div { display: flex; width: max-content; animation: roda 26s linear infinite; }
-.letreiro span { padding: 14px 0; font: 400 26px/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-.letreiro span::after { content: "★"; margin: 0 22px; color: var(--pink); }
+.letreiro { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid var(--linha); background: rgba(255, 255, 255, .04); }
+.letreiro div { display: flex; width: max-content; animation: roda 34s linear infinite; }
+.letreiro span { padding: 14px 0; font: italic 800 20px/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--ink2); }
+.letreiro span::after { content: "★"; margin: 0 20px; color: var(--ouro); font-style: normal; }
 @keyframes roda { to { transform: translateX(-50%); } }
 
 /* ---------- seções ---------- */
 section { position: relative; }
-.bloco { padding: 96px 0; }
-.kick { display: inline-block; margin: 0 0 14px; padding: 6px 12px; background: var(--pink); color: #000; font: 800 14px/1 var(--f-lab); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-2deg); }
-.titulo { margin: 0; font: 400 clamp(40px, 7vw, 76px)/.98 var(--f-disp); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
-.titulo em { font-style: normal; color: var(--pink); text-shadow: 0 0 24px rgba(255,61,154,.6); }
-.lead { margin: 18px 0 0; max-width: 56ch; color: var(--ink2); font-size: 19px; }
+.bloco { padding: 92px 0; }
+.kick { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; color: var(--agua); font: 700 15px/1 var(--f-disp); letter-spacing: .16em; text-transform: uppercase; }
+.kick::before { content: ""; width: 6px; height: 18px; border-radius: 2px; background: linear-gradient(180deg, var(--agua), var(--rosa)); transform: skewX(-12deg); box-shadow: 0 0 12px var(--agua); }
+.titulo { font: italic 800 clamp(38px, 6.6vw, 68px)/.98 var(--f-disp); text-transform: uppercase; text-wrap: balance; }
+.titulo em { font-style: inherit; color: var(--rosa); text-shadow: 0 0 26px rgba(255, 61, 139, .5); }
+.lead { margin-top: 16px; max-width: 58ch; color: var(--ink2); font-size: 18.5px; }
+.vidro { background: var(--vidro); border: 1px solid var(--linha); border-radius: 20px; box-shadow: var(--painel); }
 
 /* números */
-.nums { background: radial-gradient(120% 80% at 50% 0%, #2a1240 0%, var(--bg) 60%); }
-.grade-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 3px; margin-top: 44px; background: #000; border: 3px solid #000; }
-.n { padding: 26px 18px 22px; background: var(--p1); }
-.n b { display: block; font: 400 clamp(52px, 7vw, 72px)/1 var(--f-disp); color: var(--gold); text-shadow: 3px 3px 0 #000; font-variant-numeric: tabular-nums; }
-.n:nth-child(2) b { color: var(--pink) } .n:nth-child(3) b { color: var(--red) } .n:nth-child(4) b { color: var(--blue) } .n:nth-child(5) b { color: var(--green) } .n:nth-child(6) b { color: var(--orange) }
-.n span { display: block; margin-top: 8px; font: 700 16px/1.25 var(--f-lab); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.nums { background: radial-gradient(90% 70% at 20% 0%, rgba(255, 61, 139, .16) 0%, transparent 60%), radial-gradient(80% 60% at 100% 30%, rgba(73, 242, 200, .12) 0%, transparent 60%); }
+.grade-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 12px; margin-top: 40px; }
+.n { padding: 22px 18px 20px; background: var(--vidro); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--painel); }
+.n b { display: block; font: italic 800 clamp(48px, 6.4vw, 66px)/1 var(--f-disp); color: var(--ouro); font-variant-numeric: tabular-nums; }
+.n:nth-child(2) b { color: var(--rosa); } .n:nth-child(3) b { color: var(--verm); } .n:nth-child(4) b { color: var(--ceu); } .n:nth-child(5) b { color: var(--verde); } .n:nth-child(6) b { color: var(--laranja); }
+.n span { display: block; margin-top: 8px; font: 700 16px/1.25 var(--f-disp); letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); }
 
-/* cartazes */
-.cartazes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 48px; }
-.cartaz { position: relative; padding: 30px 26px 28px; background: var(--p1); border: 3px solid #000; box-shadow: 8px 8px 0 #000; overflow: hidden; transition: transform .2s, box-shadow .2s; }
-.cartaz:hover { transform: translate(-3px, -3px) rotate(-.4deg); box-shadow: 11px 11px 0 #000; }
-.cartaz::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--c, var(--pink)); }
-.cartaz .ico { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: 18px; background: var(--c, var(--pink)); color: #000; transform: rotate(-4deg); box-shadow: 4px 4px 0 #000; }
-.cartaz .ico svg { width: 30px; height: 30px; }
-.cartaz h3 { margin: 0; font: 400 34px/1 var(--f-disp); text-transform: uppercase; letter-spacing: .01em; }
-.cartaz p { margin: 12px 0 0; color: var(--ink2); }
+/* o que tem dentro */
+.cartazes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 44px; }
+.cartaz { position: relative; padding: 26px 24px 24px; background: var(--vidro); border: 1px solid var(--linha); border-radius: 20px; box-shadow: var(--painel); overflow: hidden; transition: transform .2s, border-color .2s; }
+.cartaz:hover { transform: translateY(-4px); border-color: var(--c, var(--rosa)); }
+.cartaz .ico { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 15px; background: var(--c, var(--rosa)); color: var(--tinta); transform: rotate(-4deg); box-shadow: 0 0 26px color-mix(in srgb, var(--c, var(--rosa)) 50%, transparent); }
+.cartaz .ico svg { width: 28px; height: 28px; }
+.cartaz h3 { font: italic 800 29px/1.02 var(--f-disp); text-transform: uppercase; }
+.cartaz p { margin-top: 10px; color: var(--ink2); }
 .cartaz strong { color: var(--ink); }
-.cartaz .selo { position: absolute; top: 28px; right: -46px; width: 180px; padding: 5px 0; text-align: center; transform: rotate(35deg); background: var(--c, var(--pink)); color: #000; font: 800 12px/1 var(--f-lab); letter-spacing: .14em; text-transform: uppercase; }
-.c-ouro { --c: var(--gold) } .c-verde { --c: var(--green) } .c-verm { --c: var(--red) } .c-azul { --c: var(--blue) } .c-laranja { --c: var(--orange) } .c-roxo { --c: #b89cff }
+.cartaz .selo { position: absolute; top: 20px; right: 20px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--linha2); color: var(--c, var(--rosa)); font: 700 12.5px/1 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; }
+.c-ouro { --c: var(--ouro); } .c-verde { --c: var(--verde); } .c-verm { --c: var(--verm); } .c-azul { --c: var(--ceu); } .c-laranja { --c: var(--laranja); } .c-roxo { --c: var(--roxo); } .c-agua { --c: var(--agua); } .c-lima { --c: var(--lima); }
 
-/* faça / não faça */
-.versus { background: #000; overflow: hidden; }
-.duelo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 44px; }
-.lado { padding: 30px 26px; border: 3px solid var(--line); background: var(--p1); }
-.lado h3 { margin: 0 0 16px; font: 400 clamp(54px, 9vw, 84px)/.9 var(--f-disp); text-transform: uppercase; }
-.lado.sem h3 { color: var(--red); font-family: var(--f-neon); text-transform: none; font-size: clamp(64px, 11vw, 104px); text-shadow: 0 0 20px rgba(255,75,75,.5); }
-.lado.com { border-color: var(--green); box-shadow: 0 0 40px rgba(114,204,114,.18); }
-.lado.com h3 { color: var(--gold); text-shadow: 3px 3px 0 #000; }
+/* telas do app */
+.telas { background: radial-gradient(80% 60% at 80% 10%, rgba(185, 140, 255, .14) 0%, transparent 60%); overflow: hidden; }
+.galeria { display: flex; gap: 22px; margin: 44px calc(-1 * var(--gut)) 0; padding: 12px var(--gut) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galeria::-webkit-scrollbar { display: none; }
+.galeria figure { flex: none; margin: 0; scroll-snap-align: center; display: grid; gap: 18px; justify-items: center; }
+.galeria figcaption { max-width: 270px; text-align: center; color: var(--ink2); font-size: 16px; }
+.galeria figcaption b { display: block; margin-bottom: 4px; color: #ffffff; font: italic 800 24px/1 var(--f-disp); text-transform: uppercase; }
+@media (min-width: 980px) { .galeria { justify-content: center; overflow: visible; } .galeria figure:nth-child(2) { transform: translateY(-26px); } }
+
+/* com e sem o guia */
+.versus { background: #05040b; }
+.duelo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 40px; }
+.lado { padding: 28px 24px; border: 1px solid var(--linha); border-radius: 20px; background: var(--vidro); }
+.lado h3 { margin-bottom: 14px; font: italic 800 clamp(44px, 7.6vw, 68px)/.92 var(--f-disp); text-transform: uppercase; }
+.lado.sem h3 { color: var(--verm); }
+.lado.com { border-color: rgba(62, 224, 143, .55); box-shadow: 0 0 50px rgba(62, 224, 143, .14); }
+.lado.com h3 { color: var(--verde); }
 .lado ul { list-style: none; margin: 0; padding: 0; }
-.lado li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 18px; }
-.lado li::before { flex: none; width: 26px; font: 400 22px/1.1 var(--f-disp); }
-.lado.sem li::before { content: "✕"; color: var(--red); }
-.lado.com li::before { content: "✓"; color: var(--green); }
+.lado li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 17.5px; }
+.lado li::before { flex: none; width: 24px; font: 800 21px/1.15 var(--f-disp); }
+.lado.sem li::before { content: "✕"; color: var(--verm); }
+.lado.com li::before { content: "✓"; color: var(--verde); }
 
 /* demonstração */
 .demo .wrap { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
 @media (min-width: 900px) { .demo .wrap { grid-template-columns: 1.05fr .95fr; } }
-.celular { position: relative; justify-self: center; width: 330px; max-width: 100%; aspect-ratio: 330 / 680; padding: 14px; background: #111; border-radius: 46px; border: 2px solid #2b2b33;
-  box-shadow: 0 0 0 6px #000, 0 30px 80px rgba(255,61,154,.35), 0 0 120px rgba(93,182,229,.18); }
-.celular::before { content: ""; position: absolute; top: 22px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 2; }
+.celular { position: relative; justify-self: center; width: 330px; max-width: 100%; aspect-ratio: 330 / 680; padding: 12px; background: #05040b; border-radius: 46px; border: 2px solid rgba(255, 255, 255, .24);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 110px rgba(255, 61, 139, .22); }
 .tela { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #000; }
-.tela iframe { position: absolute; top: 40px; left: 0; width: 375px; height: calc((100% - 40px) / .8053); border: 0; transform: scale(.8053); transform-origin: 0 0; }
-.dicas-demo { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
-.dicas-demo li { display: flex; gap: 14px; align-items: flex-start; font-size: 18px; color: var(--ink2); }
-.dicas-demo b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: var(--gold); color: #000; font: 400 20px/1 var(--f-disp); box-shadow: 3px 3px 0 #000; }
+.tela iframe { position: absolute; top: 0; left: 0; width: 375px; height: calc(100% / .8107); border: 0; transform: scale(.8107); transform-origin: 0 0; }
+.dicas-demo { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+.dicas-demo li { display: flex; gap: 14px; align-items: flex-start; font-size: 17.5px; color: var(--ink2); }
+.dicas-demo b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--agua); color: var(--tinta); font: 800 19px/1 var(--f-disp); }
+
+/* preço */
+.precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 40px; }
+.plano { padding: 28px 24px; border: 1px solid var(--linha); border-radius: 20px; background: var(--vidro); box-shadow: var(--painel); }
+.plano h3 { font: 700 17px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.plano .valor { margin-top: 10px; font: italic 800 58px/1 var(--f-disp); }
+.plano .valor small { margin-left: 8px; font: 700 15px/1 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
+.plano ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.plano li { display: flex; gap: 10px; font-size: 17px; color: var(--ink2); }
+.plano li::before { content: "✓"; flex: none; color: var(--verde); font: 800 19px/1.25 var(--f-disp); }
+.plano.cheio { border-color: rgba(255, 194, 71, .6); background: linear-gradient(140deg, rgba(255, 194, 71, .16), rgba(255, 61, 139, .12)), var(--vidro); }
+.plano.cheio h3 { color: var(--ouro); }
+.plano .baixar { width: 100%; margin-top: 22px; min-height: 60px; font-size: 24px; }
 
 /* como baixar */
-.como { background: linear-gradient(180deg, var(--bg), #1b0d2c 60%, var(--bg)); }
-.abas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
-.abas button { min-height: 48px; padding: 0 20px; border: 3px solid #000; background: var(--p2); color: var(--ink); font: 800 17px/1 var(--f-lab); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 #000; }
-.abas button[aria-selected="true"] { background: var(--gold); color: #000; }
-.passos { list-style: none; counter-reset: p; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
-.passos li { counter-increment: p; position: relative; padding: 26px 22px 22px 22px; background: var(--p1); border: 3px solid #000; box-shadow: 6px 6px 0 #000; font-size: 18px; }
-.passos li::before { content: counter(p); display: block; margin-bottom: 10px; font: 400 54px/1 var(--f-disp); color: var(--pink); text-shadow: 3px 3px 0 #000; }
-.passos strong { color: var(--gold); }
+.como { background: radial-gradient(80% 60% at 10% 20%, rgba(92, 200, 255, .12) 0%, transparent 60%); }
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.abas button { min-height: 46px; padding: 0 20px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(15, 13, 27, .62); color: var(--ink2); font: 700 17px/1 var(--f-disp); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.abas button[aria-selected="true"] { background: #ffffff; border-color: #ffffff; color: var(--tinta); }
+.passos { list-style: none; counter-reset: p; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.passos li { counter-increment: p; padding: 22px 22px 22px; background: var(--vidro); border: 1px solid var(--linha); border-radius: 18px; font-size: 17.5px; color: var(--ink2); }
+.passos li::before { content: counter(p); display: block; margin-bottom: 8px; font: italic 800 50px/1 var(--f-disp); color: var(--agua); }
+.passos strong { color: #ffffff; }
 
 /* perguntas */
-.faq details { border-top: 2px solid var(--line); }
-.faq details:last-child { border-bottom: 2px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; font: 400 26px/1.1 var(--f-disp); text-transform: uppercase; letter-spacing: .01em; }
+.faq details { border-top: 1px solid var(--linha); }
+.faq details:last-child { border-bottom: 1px solid var(--linha); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; font: 700 23px/1.15 var(--f-disp); letter-spacing: .02em; text-transform: uppercase; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--pink); font-size: 32px; line-height: .8; transition: transform .2s; }
+.faq summary::after { content: "+"; color: var(--agua); font-size: 30px; line-height: .8; transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin: 0 0 22px; max-width: 68ch; color: var(--ink2); font-size: 18px; }
-.faq-lista { margin-top: 36px; }
+.faq details p { margin: 0 0 20px; max-width: 68ch; color: var(--ink2); font-size: 17.5px; }
+.faq-lista { margin-top: 32px; }
 
 /* final */
-.final { padding: 110px 0 120px; text-align: center; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, var(--bg) 0%, #3a0f4f 50%, #b8287a 100%); }
-.final .sirene { top: auto; bottom: -200px; }
-.final .titulo { max-width: 16ch; margin: 0 auto; font-size: clamp(48px, 9vw, 104px); }
-.final .lead { margin-inline: auto; color: #fff; }
+.final { isolation: isolate; padding: 120px 0 130px; text-align: center; overflow: hidden; }
+.final .foto { background-position: 50% 60%; }
+.final::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 7, 15, .5) 40%, rgba(8, 7, 15, .72) 100%); }
+.final .titulo { max-width: 16ch; margin: 0 auto; font-size: clamp(44px, 8.4vw, 92px); text-shadow: 0 6px 30px rgba(0, 0, 0, .7); }
+.final .lead { margin-inline: auto; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 
 /* rodapé */
-.rodape { padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px)); background: #000; color: var(--ink3); font-size: 14px; }
+.rodape { padding: 44px 0 calc(44px + env(safe-area-inset-bottom, 0px)); background: #05040b; border-top: 1px solid var(--linha); color: var(--ink3); font-size: 14.5px; }
 .rodape .wrap { display: grid; gap: 14px; }
-.rodape p { margin: 0; max-width: 80ch; }
-.rodape .marca { margin-bottom: 6px; }
+.rodape p { max-width: 82ch; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 700 15px/1.4 var(--f-disp); letter-spacing: .08em; text-transform: uppercase; }
+.rodape nav a { color: var(--ink2); text-underline-offset: 3px; }
+.aimle { display: flex; align-items: center; gap: 12px; font: 700 13px/1 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; }
+.aimle img { height: 30px; width: auto; }
 
 /* aparecer ao rolar */
-.sobe { opacity: 0; transform: translateY(40px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.sobe { opacity: 0; transform: translateY(34px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
 .sobe.foi { opacity: 1; transform: none; }
 
 @media (max-width: 600px) {
-  .bloco { padding: 72px 0; }
-  .barra .mini { padding: 0 11px; }
-  .barra .mini span { display: none; }
-  .idiomas a { min-width: 30px; padding: 0 4px; }
-  .baixar { padding: 0 20px; min-height: 76px; }
-  .hero-in { padding-bottom: 30vh; }
-  .sol { bottom: 25%; }
+  .bloco { padding: 68px 0; }
+  .marca span, .marca em { display: none; }
+  .barra .mini { padding: 0 13px; }
+  .idiomas a { min-width: 31px; padding: 0 5px; }
+  .hero { padding-bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .sobe { opacity: 1; transform: none; }
 }
 </style>
-
 </head>
 <body>
 
@@ -243,49 +257,37 @@ section { position: relative; }
         <a href="en/" hreflang="en" lang="en" data-idioma="en" >EN</a>
         <a href="es/" hreflang="es" lang="es" data-idioma="es" >ES</a>
       </nav>
-      <a class="mini" href="app/?instalar&amp;lang=pt" aria-label="Baixar grátis"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg><span>Baixar grátis</span></a>
+      <a class="mini" href="app/?instalar&amp;lang=pt"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg><span>Baixar</span></a>
     </div>
   </div>
 </header>
 
 <main id="topo">
 <section class="hero">
-  <div class="sirene v" aria-hidden="true"></div>
-  <div class="sirene a" aria-hidden="true"></div>
-  <div class="sol" aria-hidden="true"></div>
-  <div class="skyline" aria-hidden="true">
-    <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
-      <defs><symbol id="palma" viewBox="0 0 120 170"><path d="M55 170c1-44 4-78 11-112l5 1c-6 36-8 68-7 111z"/><path d="M68 58C50 34 26 30 6 44c20-6 42-2 58 16zM68 58C56 26 34 10 12 12c20 6 38 22 52 48zM68 58c0-28 12-46 30-54-12 14-20 32-24 56zM68 58c16-22 36-28 50-22-16 0-32 8-46 26zM68 58c20-6 38 2 48 20-14-12-30-16-48-14zM68 58c-14 2-28 14-34 32 8-14 20-24 36-26z"/></symbol></defs>
-      <g fill="#0b0a12">
-        <path d="M0 220V150h40v-30h30v40h24V96h36v30h20V70h44v80h18v-46h30v116h30v-60h26V80l20-20 20 20v76h24v-36h40v100h22v-88h34v-34h40v122h20V110h30v-40h12V40h10v30h14v150h28v-70h34v-26h30v96h20V90h40v130h24v-64h30v-46h44v110h18v-80h36v80h24V120h30v-30h40v130h20v-76h36v76h30v-104h44v104h22V140h40v80z"/>
-        <use href="#palma" x="60" y="40" width="130" height="184"/>
-        <use href="#palma" x="170" y="100" width="80" height="120"/>
-        <use href="#palma" x="930" y="20" width="150" height="210"/>
-        <use href="#palma" x="1060" y="90" width="90" height="130"/>
-      </g>
-    </svg>
-  </div>
-  <div class="chao" aria-hidden="true"></div>
-
-  <div class="wrap hero-in">
-    <div class="procurado" role="img" aria-label="Nível de procurado: cinco estrelas">
-      <div class="estrelas" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+  <div class="foto" style="background-image:url(app/img/fundo-inicio.jpg)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="procurado">
+        <div class="estrelas" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>
+        </div>
+        <small>Guia de fã para GTA VI · não oficial</small>
       </div>
-      <small>O guia completo de GTA VI</small>
+      <h1 class="logo"><span>Wanted</span><b>Guide</b></h1>
+      <p class="chamada">Tudo que o jogo <mark>não te conta.</mark></p>
+      <p class="sub">154 missões em ordem. O que fazer, o que <strong>nunca</strong> fazer, o que dá para pular, as missões escondidas e os truques. Tudo num app só, no seu bolso.</p>
+      <a class="baixar" href="app/?instalar&amp;lang=pt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>
+        Baixar grátis
+      </a>
+      
+      <p class="plataformas">iPhone · iPad · Android · Computador · <b>funciona sem internet</b></p>
     </div>
-    <h1 class="logo"><span>Wanted</span><b>Guide</b></h1>
-    <p class="chamada">Tudo que o jogo <mark>não te conta.</mark></p>
-    <p class="sub">154 missões em ordem. O que fazer, o que <strong>nunca</strong> fazer, o que dá para pular, as missões escondidas e os truques. Tudo num app só, no seu bolso.</p>
-    <a class="baixar" href="app/?instalar&amp;lang=pt">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>
-      Baixar grátis
-    </a>
-    <p class="plataformas">iPhone · Android · Computador · <b>funciona sem internet</b></p>
+    <div class="fone" aria-hidden="true"><img src="telas/pt/inicio.jpg" alt="" width="390" height="844"></div>
   </div>
 </section>
 
@@ -310,6 +312,18 @@ section { position: relative; }
   </div>
 </section>
 
+<section class="bloco telas" aria-labelledby="t-telas">
+  <div class="wrap">
+    <p class="kick sobe">Por dentro</p>
+    <h2 class="titulo sobe" id="t-telas">Feito para usar <em>com o controle na mão.</em></h2>
+    <div class="galeria sobe">
+      <figure><div class="fone"><img src="telas/pt/historia.jpg" alt="Tela da história, com as missões em ordem" width="390" height="844" loading="lazy"></div><figcaption><b>História em ordem</b>Cada missão com o passo a passo e o aviso antes do ponto sem volta.</figcaption></figure>
+      <figure><div class="fone"><img src="telas/pt/mapa.jpg" alt="Tela do mapa, com as regiões de Leonida" width="390" height="844" loading="lazy"></div><figcaption><b>Mapa de Leonida</b>Toque numa região e veja tudo o que tem lá.</figcaption></figure>
+      <figure><div class="fone"><img src="telas/pt/colecao.jpg" alt="Tela da coleção, com o checklist" width="390" height="844" loading="lazy"></div><figcaption><b>Checklist até os 100%</b>Marque o que já fez e veja quanto falta.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="bloco" aria-labelledby="t-tem">
   <div class="wrap">
     <p class="kick sobe">O que tem dentro</p>
@@ -317,25 +331,31 @@ section { position: relative; }
     <div class="cartazes">
       <article class="cartaz sobe">
         <span class="selo">Antes de jogar</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h6M14 4v5h6"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h6M14 4v5h6"/></svg></div>
         <h3>Leia a missão antes de entrar</h3>
         <p>Cada uma das <strong>154 missões</strong> com resumo, onde começa, quem joga (Jason, Lucia ou os dois) e como passar sem sofrer.</p>
       </article>
       <article class="cartaz c-verde sobe">
         <span class="selo">Faça isso</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
         <h3>O que fazer agora</h3>
         <p>Abriu o app, ele já diz <strong>qual é a próxima missão</strong> e o que dá para pegar no capítulo em que você está. Sem pensar, só jogar.</p>
       </article>
+      <article class="cartaz c-agua sobe">
+        <span class="selo">Mapa</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div>
+        <h3>Tudo por região</h3>
+        <p>O <strong>mapa de Leonida</strong> mostra, em cada região, as missões, os segredos e os itens que ficam lá. Um toque e a lista aparece.</p>
+      </article>
       <article class="cartaz c-verm sobe">
         <span class="selo">Não faça</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></div>
         <h3>O que não fazer</h3>
         <p><strong>95 coisas somem para sempre</strong> se você avançar a história. O app avisa antes, no capítulo certo, para você não perder nada.</p>
       </article>
       <article class="cartaz c-azul sobe">
         <span class="selo">Pode pular</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 5l8 7-8 7zM15 5v14M19 5v14"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l8 7-8 7zM15 5v14M19 5v14"/></svg></div>
         <h3>O que dá para pular</h3>
         <p>Missão opcional vem com selo. Você vê <strong>o que é obrigatório para zerar</strong> e o que é só para quem quer os 100%.</p>
       </article>
@@ -347,19 +367,19 @@ section { position: relative; }
       </article>
       <article class="cartaz c-ouro sobe">
         <span class="selo">Truques</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg></div>
         <h3>Truques aleatórios</h3>
         <p><strong>61 cheats</strong>, <strong>68 easter eggs</strong>, <strong>17 jeitos de fazer dinheiro</strong> e <strong>71 dicas</strong> que ninguém te conta no tutorial.</p>
       </article>
       <article class="cartaz c-laranja sobe">
         <span class="selo">100%</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div>
         <h3>Checklist de tudo</h3>
         <p>Missões, 397 manobras, 777 colecionáveis, 118 armas e 55 troféus. <strong>Marque o que fez</strong> e veja na hora quanto falta.</p>
       </article>
-      <article class="cartaz sobe">
+      <article class="cartaz c-lima sobe">
         <span class="selo">Sem spoiler</span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.7 0 3.2-.5 4.5-1.2"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.7 0 3.2-.5 4.5-1.2"/></svg></div>
         <h3>Zero spoiler</h3>
         <p>O que vem depois do seu capítulo <strong>fica escondido</strong> até você chegar lá. Quer ver mesmo assim? Um toque e pronto.</p>
       </article>
@@ -373,7 +393,7 @@ section { position: relative; }
     <h2 class="titulo sobe" id="t-vs">Jogar no escuro <em>ou jogar sabendo?</em></h2>
     <div class="duelo">
       <div class="lado sem sobe">
-        <h3>Wasted</h3>
+        <h3>No escuro</h3>
         <ul><li>Avança a história e perde um item para sempre</li><li>Leva spoiler procurando dica no YouTube</li><li>Passa horas numa missão que era opcional</li><li>Nem sabe que a missão secreta existia</li></ul>
       </div>
       <div class="lado com sobe">
@@ -393,15 +413,18 @@ section { position: relative; }
       <ul class="dicas-demo sobe">
         <li><b>1</b>No Início, ele mostra a próxima missão e o que você não pode perder agora.</li>
         <li><b>2</b>Em História, as 154 missões por capítulo, com o passo a passo.</li>
-        <li><b>3</b>Em Segredos, cheats, easter eggs e as escondidas.</li>
+        <li><b>3</b>No Mapa, toque numa região para ver tudo o que fica lá.</li>
+        <li><b>4</b>Em Segredos, cheats, easter eggs e as escondidas.</li>
       </ul>
-      <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Quero o meu</a>
+      <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Quero o meu</a>
     </div>
     <div class="celular sobe">
-      <div class="tela"><iframe src="app/" title="Wanted Guide funcionando" loading="lazy"></iframe></div>
+      <div class="tela"><iframe src="app/?lang=pt" title="Wanted Guide funcionando" loading="lazy"></iframe></div>
     </div>
   </div>
 </section>
+
+
 
 <section class="bloco como" id="como" aria-labelledby="t-como">
   <div class="wrap">
@@ -409,7 +432,7 @@ section { position: relative; }
     <h2 class="titulo sobe" id="t-como">Como baixar</h2>
     <p class="lead sobe">Instala direto do navegador, sem loja e sem cadastro. Fica na tela inicial com ícone, igual a qualquer app.</p>
     <div class="abas sobe" role="tablist" aria-label="Escolha o seu aparelho">
-      <button role="tab" id="ab-ios" aria-selected="true" aria-controls="p-ios" data-p="ios">iPhone</button>
+      <button role="tab" id="ab-ios" aria-selected="true" aria-controls="p-ios" data-p="ios">iPhone e iPad</button>
       <button role="tab" id="ab-and" aria-selected="false" aria-controls="p-and" data-p="and" tabindex="-1">Android</button>
       <button role="tab" id="ab-pc" aria-selected="false" aria-controls="p-pc" data-p="pc" tabindex="-1">Computador</button>
     </div>
@@ -423,18 +446,17 @@ section { position: relative; }
   <div class="wrap">
     <p class="kick sobe">Perguntas</p>
     <h2 class="titulo sobe" id="t-faq">Antes que você pergunte</h2>
-    <div class="faq-lista sobe"><details><summary>Quanto custa?</summary><p>Nada. Esta versão é grátis.</p></details><details><summary>Funciona sem internet?</summary><p>Sim. Depois de instalado, o guia inteiro fica no aparelho. Dá para usar no sofá, no ônibus, onde for.</p></details><details><summary>Precisa criar conta?</summary><p>Não. Seu progresso fica salvo no próprio aparelho.</p></details><details><summary>Vai me dar spoiler?</summary><p>Só se você quiser. O que vem depois do seu capítulo fica escondido até você liberar.</p></details><details><summary>As informações são confiáveis?</summary><p>Cada item mostra de onde veio. Quando uma dica só apareceu em um vídeo, ou quando as fontes discordam, o app avisa com um selo. O guia é atualizado conforme a comunidade descobre coisas novas.</p></details><details><summary>É oficial?</summary><p>Não. O Wanted Guide é um guia feito por fãs, sem ligação com a Rockstar Games ou com a Take-Two Interactive.</p></details></div>
+    <div class="faq-lista sobe"><details><summary>Quanto custa?</summary><p>Nada. Esta versão é grátis.</p></details><details><summary>Funciona no iPad?</summary><p>Sim. O Wanted Guide abre em iPhone, iPad, Android e computador.</p></details><details><summary>Funciona sem internet?</summary><p>Sim. Depois de instalado, o guia inteiro fica no aparelho. Dá para usar no sofá, no ônibus, onde for.</p></details><details><summary>Precisa criar conta?</summary><p>Não. Seu progresso fica salvo no próprio aparelho.</p></details><details><summary>Vai me dar spoiler?</summary><p>Só se você quiser. O que vem depois do seu capítulo fica escondido até você liberar.</p></details><details><summary>As informações são confiáveis?</summary><p>Cada item mostra de onde veio. Quando uma dica só apareceu em um vídeo, ou quando as fontes discordam, o app avisa com um selo. O guia é atualizado conforme a comunidade descobre coisas novas.</p></details><details><summary>É oficial?</summary><p>Não. O Wanted Guide é um guia feito por fãs, sem ligação com a Rockstar Games ou com a Take-Two Interactive.</p></details></div>
   </div>
 </section>
 
 <section class="final" aria-labelledby="t-final">
-  <div class="sirene v" aria-hidden="true"></div>
-  <div class="sirene a" aria-hidden="true"></div>
+  <div class="foto" style="background-image:url(app/img/fundo-historia.jpg)" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="titulo sobe" id="t-final">Cinco estrelas. <em>Zero vacilo.</em></h2>
     <p class="lead sobe">Instale agora e jogue sabendo o que fazer, o que evitar e onde está cada segredo.</p>
-    <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Baixar grátis</a>
-    <p class="plataformas">iPhone · Android · Computador · <b>funciona sem internet</b></p>
+    <a class="baixar sobe" href="app/?instalar&amp;lang=pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Baixar grátis</a>
+    <p class="plataformas">iPhone · iPad · Android · Computador · <b>funciona sem internet</b></p>
   </div>
 </section>
 </main>
@@ -442,8 +464,14 @@ section { position: relative; }
 <footer class="rodape">
   <div class="wrap">
     <a class="marca" href="#topo"><img src="app/icons/icon-192.png" alt=""><span>Wanted</span><em>Guide</em></a>
+    <nav aria-label="Links">
+      <a href="legal/">Termos, privacidade e reembolso</a>
+      <a href="mailto:info@wantedguide.app">info@wantedguide.app</a>
+    </nav>
     <p>Guia de fã, não oficial. Sem ligação com a Rockstar Games nem com a Take-Two Interactive. Grand Theft Auto, GTA e os nomes do jogo pertencem aos seus donos e aparecem aqui só para identificar de qual jogo o guia trata.</p>
-    <p>Dados conferidos em 29 de novembro de 2026. © 2026 Wanted Guide.</p>
+    <p>Dados conferidos em 29 de novembro de 2026.</p>
+    <div class="aimle"><span>Um produto</span><img src="app/img/aimle-tech.png" alt="AiMLE Tech" width="110" height="30" loading="lazy"></div>
+    <p>© 2026 AiMLE Tech LLC, Orlando, Florida.</p>
   </div>
 </footer>
 
