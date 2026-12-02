@@ -20,6 +20,7 @@ body[data-aba="mundo"] { --cor: var(--ouro); --cor2: var(--agua); }
 body[data-aba="colecao"] { --cor: var(--lima); --cor2: var(--roxo); }
 body[data-aba="segredos"] { --cor: var(--agua); --cor2: var(--laranja); }
 body[data-aba="busca"] { --cor: var(--ceu); --cor2: var(--rosa); }
+body[data-aba="cem"] { --cor: var(--ouro); --cor2: var(--laranja); }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--f-body); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
@@ -120,6 +121,7 @@ body[data-aba="historia"] .banner .ph { --py: 62%; }
 body[data-aba="mundo"] .banner .ph { --py: 22%; }
 body[data-aba="colecao"] .banner .ph { --py: 66%; }
 body[data-aba="segredos"] .banner .ph { --py: 42%; }
+body[data-aba="cem"] .banner .ph { --py: 58%; }
 .banner h1 { font: italic 800 clamp(50px, 15.5vw, 66px)/.9 var(--f-disp); text-transform: uppercase; color: #ffffff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .4), 2px 2px 0 rgba(0, 0, 0, .3), 0 10px 26px rgba(0, 0, 0, .6); overflow-wrap: anywhere; }
 .banner .aba-p { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .banner .bar { flex: 1; background: rgba(255, 255, 255, .24); }
@@ -136,6 +138,25 @@ body[data-aba="segredos"] .banner .ph { --py: 42%; }
 .prog-l .bar { grid-column: 1 / -1; height: 10px; }
 .prog-l.h .bar i { background: linear-gradient(90deg, var(--rosa), var(--laranja)); box-shadow: 0 0 14px rgba(255, 61, 139, .6); }
 .prog-l.g .bar i { background: linear-gradient(90deg, var(--agua), var(--ceu)); box-shadow: 0 0 14px rgba(73, 242, 200, .55); }
+.cem-b { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; width: 100%; margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(255, 194, 71, .55); border-radius: var(--r); background: linear-gradient(120deg, rgba(255, 194, 71, .2), rgba(255, 138, 61, .08)), var(--vidro); box-shadow: var(--painel); color: #ffffff; text-align: left; }
+.cem-n { font: italic 800 42px/1 var(--f-disp); color: var(--ouro); text-shadow: 0 0 18px rgba(255, 194, 71, .45); }
+.cem-t { display: grid; gap: 4px; min-width: 0; }
+.cem-t b { font: italic 800 21px/1.05 var(--f-disp); text-transform: uppercase; }
+.cem-t small { color: var(--ink2); font-size: 14.5px; line-height: 1.3; }
+.cem-b > svg { width: 22px; height: 22px; color: var(--ouro); }
+.cem-b .bar { grid-column: 1 / -1; height: 8px; }
+.cem-b .bar i { background: linear-gradient(90deg, var(--ouro), var(--laranja)); box-shadow: 0 0 12px rgba(255, 194, 71, .5); }
+.cem-r { display: grid; gap: 6px; margin-top: 14px; }
+.cem-r b { font: italic 800 23px/1.1 var(--f-disp); text-transform: uppercase; }
+.cem-o { list-style: none; counter-reset: passo; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.cem-o li { counter-increment: passo; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--vidro2); font-size: 15.5px; line-height: 1.4; }
+.cem-o li::before { content: counter(passo); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ouro); color: var(--tinta); font: 800 17px/1 var(--f-disp); }
+.cem-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cem-q { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 700 15px/1.1 var(--f-disp); letter-spacing: .06em; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.cem-q small { font: 500 13.5px/1.1 var(--f-body); letter-spacing: 0; color: var(--ink3); }
+.cem .row-b .bar { height: 5px; margin-top: 5px; }
+.cem .det .fora { margin: 0; }
+.cem .det .step output { min-width: 62px; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; perspective: 900px; }
 .tile { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: 150px; aspect-ratio: 1 / .92; border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--r); padding: 12px 12px 14px; text-align: left; color: #ffffff; background: #14121f;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 16px 30px rgba(0, 0, 0, .5); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; }
@@ -600,6 +621,58 @@ Object.assign(TX.es, { pular: 'Saltar', proximo: 'Siguiente', voltarP: 'Atrás',
   tut3t: 'El mapa lo muestra todo', tut3p: 'Toca una región para ver las misiones, los secretos y los ítems que hay allí.',
   tut4t: 'Encuentra lo que sea', tut4p: 'Escribe en el buscador el nombre de una misión, un arma o un lugar.',
   tut5t: 'Hasta el 100%', tut5p: 'Marca lo que ya hiciste y toca "Solo lo que falta" para ver lo que queda.' });
+// Checklist dos 100%. Os passos citam as missões pelo nome em inglês: com os nomes em português ligados, citar() põe o nome do jogo na frente.
+Object.assign(TX.pt, {
+  cemBotT: 'Checklist dos 100%', cemBotP: '{0} requisitos do jogo · você está em {1}%', cemResumo: 'Você fechou {0} de {1} requisitos.',
+  cemPelo: 'A conta usa o que você marcou neste app. O jogo só mostra a lista dele depois da história.',
+  cemOrdemT: 'A ordem que poupa tempo',
+  cemP1: 'Desde o começo, escaneie com o WAiNK cada veículo novo e estude com o binóculo cada animal que aparecer. Isso fecha dois requisitos quase sozinho.',
+  cemP2: 'Faça as tarefas opcionais quando surgirem. Elas contam para as 100 que o jogo pede.',
+  cemP3: 'No capítulo 1, faça Meditate with Lucia antes de avançar: ela some. Depois de Island Dreams, fique de olho no Kenton.',
+  cemP4: 'No capítulo 2, depois de Coffee Break você joga com os dois, e cada meditação conta duas vezes. Aparecem também as casas de penhores, a venda de veículos e o Bret.',
+  cemP5: 'No capítulo 3, Credit Check libera os bancos, os empréstimos rápidos e as cédulas marcadas.',
+  cemP6: "No capítulo 4, That's Where the Money Is… libera as 8 caixas-fortes de banco.",
+  cemP7: 'Termine a história. Só então a lista dos 100% aparece no jogo, e tudo o que você fez antes já conta.',
+  cemP8: 'Depois, feche roubos, vendas e colecionáveis. Deixe os desafios e as manobras para o fim.',
+  cemB0: 'História e tarefas', cemB1: 'Exploração e atividades', cemB2: 'Descoberta', cemVale: 'vale {0}%', cemMeta: 'meta: {0}', cemFeito: 'feito',
+  cemAbrir: 'Abrir a lista', cemAuto: 'Conta sozinho conforme você marca a lista. Já fechou no jogo? Marque o círculo.',
+  cemMao: 'Este não tem lista no app. Conte aqui, ou marque o círculo quando o jogo mostrar completo.', cemQuantos: 'Quanto você já fez', cemMenos: 'Diminuir', cemMais: 'Aumentar', cemReqOk: 'Requisito fechado!', cemComoT: 'Como o jogo conta os 100%',
+  cemTudo: 'Tudo fechado. É 100%!', cemVazio: 'Nada faltando aqui.', cemReq: 'requisito'
+});
+Object.assign(TX.en, {
+  cemBotT: '100% checklist', cemBotP: '{0} game requirements · you are at {1}%', cemResumo: 'You closed {0} of {1} requirements.',
+  cemPelo: 'The math uses what you ticked in this app. The game only shows its own list after the story.',
+  cemOrdemT: 'The order that saves time',
+  cemP1: 'From the start, scan every new vehicle with WAiNK and study every animal you see with the binoculars. That closes two requirements almost by itself.',
+  cemP2: 'Do optional tasks when they show up. They count toward the 100 the game asks for.',
+  cemP3: 'In chapter 1, do Meditate with Lucia before moving on: it disappears. After Island Dreams, keep an eye on Kenton.',
+  cemP4: 'In chapter 2, after Coffee Break you play as both, and each meditation counts twice. Pawn shops, vehicle sales and Bret also show up.',
+  cemP5: 'In chapter 3, Credit Check unlocks banks, payday loans and marked bills.',
+  cemP6: "In chapter 4, That's Where the Money Is… unlocks the 8 bank vaults.",
+  cemP7: 'Finish the story. Only then the 100% list shows in the game, and everything you did before already counts.',
+  cemP8: 'Then close robberies, sales and collectibles. Leave challenges and stunts for last.',
+  cemB0: 'Story and tasks', cemB1: 'Exploration and activities', cemB2: 'Discovery', cemVale: 'worth {0}%', cemMeta: 'goal: {0}', cemFeito: 'done',
+  cemAbrir: 'Open the list', cemAuto: 'Counts by itself as you tick the list. Already closed it in the game? Tick the circle.',
+  cemMao: 'This one has no list in the app. Count it here, or tick the circle when the game shows it complete.', cemQuantos: 'How much you have done', cemMenos: 'Decrease', cemMais: 'Increase', cemReqOk: 'Requirement closed!', cemComoT: 'How the game counts 100%',
+  cemTudo: 'All closed. That is 100%!', cemVazio: 'Nothing left here.', cemReq: 'requirement'
+});
+Object.assign(TX.es, {
+  cemBotT: 'Checklist del 100%', cemBotP: '{0} requisitos del juego · vas en {1}%', cemResumo: 'Cerraste {0} de {1} requisitos.',
+  cemPelo: 'La cuenta usa lo que marcaste en esta app. El juego solo muestra su lista después de la historia.',
+  cemOrdemT: 'El orden que ahorra tiempo',
+  cemP1: 'Desde el principio, escanea con WAiNK cada vehículo nuevo y estudia con los prismáticos cada animal que veas. Eso cierra dos requisitos casi solo.',
+  cemP2: 'Haz las tareas opcionales cuando aparezcan. Cuentan para las 100 que pide el juego.',
+  cemP3: 'En el capítulo 1, haz Meditate with Lucia antes de avanzar: desaparece. Después de Island Dreams, no pierdas de vista a Kenton.',
+  cemP4: 'En el capítulo 2, después de Coffee Break juegas con los dos, y cada meditación cuenta dos veces. También aparecen las casas de empeño, la venta de vehículos y Bret.',
+  cemP5: 'En el capítulo 3, Credit Check desbloquea los bancos, los préstamos rápidos y los billetes marcados.',
+  cemP6: "En el capítulo 4, That's Where the Money Is… desbloquea las 8 cámaras acorazadas.",
+  cemP7: 'Termina la historia. Solo entonces aparece la lista del 100% en el juego, y todo lo que hiciste antes ya cuenta.',
+  cemP8: 'Después, cierra robos, ventas y coleccionables. Deja los desafíos y las acrobacias para el final.',
+  cemB0: 'Historia y tareas', cemB1: 'Exploración y actividades', cemB2: 'Descubrimiento', cemVale: 'vale {0}%', cemMeta: 'meta: {0}', cemFeito: 'hecho',
+  cemAbrir: 'Abrir la lista', cemAuto: 'Cuenta solo a medida que marcas la lista. ¿Ya lo cerraste en el juego? Marca el círculo.',
+  cemMao: 'Este no tiene lista en la app. Cuéntalo aquí, o marca el círculo cuando el juego lo muestre completo.', cemQuantos: 'Cuánto llevas', cemMenos: 'Disminuir', cemMais: 'Aumentar', cemReqOk: '¡Requisito cerrado!', cemComoT: 'Cómo cuenta el juego el 100%',
+  cemTudo: 'Todo cerrado. ¡Es el 100%!', cemVazio: 'Aquí no falta nada.', cemReq: 'requisito'
+});
 // Compra segura e modo de teste. Cada frase tem fonte em pesquisa/confianca.md; nada de selo ou logo de terceiros.
 Object.assign(TX.pt, {
   nomesNota: 'Missões principais e troféus aparecem com o nome que o jogo mostra em português. O resto é tradução nossa. O nome em inglês fica sempre embaixo.',
@@ -674,6 +747,7 @@ Object.assign(ICO, {
   cartao: svg('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/>'),
   predio: svg('<path d="M5 21V5a1 1 0 011-1h8a1 1 0 011 1v16M15 9h3a1 1 0 011 1v11M3 21h18M9 8h2M9 12h2M9 16h2"/>'),
   etiqueta: svg('<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/>'),
+  seta: svg('<path d="M9 5l7 7-7 7"/>'),
   fora: svg('<path d="M14 5h5v5M19 5l-8 8"/><path d="M11 6H6a1 1 0 00-1 1v11a1 1 0 001 1h11a1 1 0 001-1v-5"/>')
 });
 ICO.mapa = svg('<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>');
@@ -688,7 +762,7 @@ let F = null;                 // onde o jogador está (recalculado a cada desenh
 
 // Progresso. done[id] = +hora (feito) ou -hora (desmarcado); vale sempre o registro mais novo.
 const st = { done: {}, extra: {}, cfg: { spoiler: true, lang: 'en', t: 0 } };
-const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40 } };
+const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40 } };
 const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
 
 const feito = id => (st.done[id] || 0) > 0;
@@ -1019,6 +1093,81 @@ function vAba(aba) {
   if (!vis.length) h += `<p class="vazio">${esc(t('nadaAqui'))}</p>`;
   return h;
 }
+/* ---------- 100%: a lista do jogo, com a conta do que falta ---------- */
+// Cada requisito vem de regra100 (id, nome, precisa, total, grupos, peso, nota). Os que têm lista no app contam sozinhos.
+// Os outros o jogador marca à mão quando o jogo mostrar completo; a marca fica no progresso com o id "cem:<id>".
+// A lista do jogo tem 3 partes, nesta ordem: 12 de história e tarefas, 20 de exploração e atividades, 3 de descoberta.
+const CEM_PARTES = [12, 32, 35];
+const cemId = q => 'cem:' + q.id;
+const cemTem = () => !!(G && G.regra100 && G.regra100.itens && G.regra100.itens.length);
+function cemConta(q) {
+  const mao = feito(cemId(q));
+  let precisa = q.precisa || q.total || 0, feitos = 0, lista = '';
+  if (q.id === 'story') {                       // só as missões principais contam, não as opcionais
+    const p = MISSOES.filter(x => !x.it.opc);
+    precisa = p.length; feitos = p.filter(x => feito(x.it.id)).length; lista = 'historia';
+  } else {
+    const gs = (q.grupos || []).map(id => GRUPO.get(id)).filter(Boolean);
+    if (gs.length && precisa) { feitos = Math.min(soma(gs).feitos, precisa); lista = gs[0].id; }
+    else feitos = Math.min((st.extra[cemId(q)] || {}).n || 0, precisa);   // sem lista no app: contado à mão
+  }
+  const frac = mao ? 1 : (precisa ? Math.min(1, feitos / precisa) : 0);
+  return { precisa, feitos, lista, mao, frac, pronto: frac >= 1 };
+}
+function cemTotal() {
+  const itens = G.regra100.itens, pesos = itens.reduce((n, q) => n + (q.peso || 0), 0);
+  let pts = 0, prontos = 0;
+  for (const q of itens) { const c = cemConta(q); pts += (pesos ? (q.peso || 0) : 100 / itens.length) * c.frac; if (c.pronto) prontos++; }
+  return { pct: Math.floor(pts * (pesos ? 100 / pesos : 1) + 1e-6), prontos, total: itens.length };
+}
+const cemDinheiro = q => (q.precisa || 0) >= 1000 && !q.total && !(q.grupos || []).length && q.id !== 'story';
+const cemValor = n => (L === 'en' ? '$' : 'US$ ') + num(n);
+// Contador à mão: anda de 1 em 1, de 5 em 5 nas metas grandes, e de um décimo da meta nas metas em dinheiro.
+const cemPasso = q => (cemDinheiro(q) ? Math.max(1, Math.round((q.precisa || 0) / 10)) : (q.precisa || 0) >= 50 ? 5 : 1);
+function cemSomar(id, d) {
+  const q = cemTem() && G.regra100.itens.find(x => x.id === id); if (!q) return;
+  const k = cemId(q), max = q.precisa || q.total || 0, antes = (st.extra[k] || {}).n || 0;
+  const n = Math.max(0, Math.min(max, antes + d * cemPasso(q)));
+  if (n === antes) return;
+  st.extra[k] = { n, t: Date.now() }; gravarLocal(); enfileirar({ extra: { [k]: st.extra[k] } }); desenhar(true);
+  if (n >= max && antes < max) faixa(cemTotal().pct >= 100 ? t('cemTudo') : t('cemReqOk'), q.nome);
+}
+function cemLinha(q) {
+  const c = cemConta(q), id = esc(q.id), ab = ui.cem.has(q.id);
+  const din = cemDinheiro(q), tem = c.mao ? c.precisa : c.feitos;
+  const quanto = din ? t('de', cemValor(tem), cemValor(c.precisa)) : t('de', num(tem), num(c.precisa));
+  let h = `<div class="row${c.pronto ? ' is-done' : ''}"><button class="row-b" data-a="cemexp" data-id="${id}" aria-expanded="${ab}">`
+    + `<span class="row-t">${esc(q.nome)}</span><span class="cem-q"><span>${esc(quanto)}</span>${q.peso ? `<small>${esc(t('cemVale', num(q.peso)))}</small>` : ''}</span>`
+    + barra({ feitos: tem, total: c.precisa }) + '</button>'
+    + `<button class="chk" data-a="cemchk" data-id="${id}" aria-pressed="${c.pronto}" aria-label="${c.pronto ? t('desmarcar') : t('marcar')}: ${esc(q.nome)}"><i>${CHECK}</i></button></div>`;
+  if (ab) {
+    h += `<div class="det">${q.nota ? `<p>${esc(citar(q.nota))}</p>` : ''}<p class="mut">${esc(t(c.lista ? 'cemAuto' : 'cemMao'))}</p>`
+      + (!c.lista && !c.mao ? `<div class="fora"><span>${esc(t('cemQuantos'))}</span><span class="step">`
+        + `<button data-a="cemmenos" data-id="${id}" aria-label="${esc(t('cemMenos'))}">−</button><output>${esc(din ? num(c.feitos / 1000) + (L === 'en' ? 'k' : ' mil') : num(c.feitos))}</output>`
+        + `<button data-a="cemmais" data-id="${id}" aria-label="${esc(t('cemMais'))}">+</button></span></div>` : '')
+      + (c.lista ? `<div class="det-a"><button class="btn-l" data-a="${c.lista === 'historia' ? 'aba' : 'vergrupo'}" data-id="${esc(c.lista)}">${esc(t('cemAbrir'))}${ICO.seta}</button></div>` : '') + '</div>';
+  }
+  return `<div class="item${ab ? ' is-ab' : ''}" id="cem-${id}">${h}</div>`;
+}
+function vCem() {
+  const r = G.regra100, tt = cemTotal();
+  let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-inicio.jpg)"></i></div><div class="banner-t"><h1>${esc(t('cem'))}</h1>`
+    + `<div class="aba-p">${barra({ feitos: tt.pct, total: 100 })}<span class="grana">${tt.pct}%</span></div></div></header>`;
+  h += `<div class="ferr"><button class="chip chip-f${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">${esc(t('soFalta'))}</button></div>`;
+  h += `<section class="cartao cem-r"><b>${esc(tt.prontos >= tt.total ? t('cemTudo') : t('cemResumo', tt.prontos, tt.total))}</b><p class="mut">${esc(t('cemPelo'))}</p></section>`;
+  h += `<details class="dobra" id="b-cemordem"${ui.dobra.has('cemordem') ? ' open' : ''} data-dobra="cemordem"><summary>${esc(t('cemOrdemT'))}</summary><ol class="cem-o">`
+    + [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<li><span>${esc(citar(t('cemP' + n)))}</span></li>`).join('') + '</ol></details>';
+  let de = 0;
+  CEM_PARTES.forEach((ate, b) => {
+    const parte = r.itens.slice(de, ate); de = ate;
+    if (!parte.length) return;
+    const prontos = parte.filter(q => cemConta(q).pronto).length, vis = parte.filter(q => !ui.falta || !cemConta(q).pronto);
+    h += `<section class="bloco cem"><div class="cem-h"><h2 class="h2">${esc(t('cemB' + b))}</h2><span class="grana">${esc(t('de', prontos, parte.length))}</span></div>`
+      + (vis.length ? `<div class="lista">${vis.map(cemLinha).join('')}</div>` : `<p class="mut">${esc(t('cemVazio'))}</p>`) + '</section>';
+  });
+  if (r.texto) h += `<details class="dobra" id="b-cemcomo"${ui.dobra.has('cemcomo') ? ' open' : ''} data-dobra="cemcomo"><summary>${esc(t('cemComoT'))}</summary><p class="mut" style="max-width:68ch">${esc(citar(r.texto))}</p></details>`;
+  return h;
+}
 function vBusca() {
   const termos = norm(ui.q).split(/\s+/).filter(Boolean), ach = [];
   for (const x of ITEM.values()) { if (termos.every(s => x.it._s.includes(s))) { ach.push(x); if (ach.length >= 80) break; } }
@@ -1038,6 +1187,12 @@ function vInicio() {
 
   // Só aparece com a loja aberta e antes da compra
   if (!pago()) h += `<button class="oferta" data-a="folha" data-id="loja"><b>${esc(t('completa2'))}</b><small>${esc(t('ofertaP'))}</small><span class="preco">${esc(LOJA.preco[L])}</span></button>`;
+
+  // O botão dos 100%: abre o checklist do jogo
+  if (cemTem()) {
+    const c = cemTotal();
+    h += `<button class="cem-b" data-a="aba" data-id="cem"><span class="cem-n">${esc(t('cem'))}</span><span class="cem-t"><b>${esc(t('cemBotT'))}</b><small>${esc(t('cemBotP', c.total, c.pct))}</small></span>${ICO.seta}${barra({ feitos: c.pct, total: 100 })}</button>`;
+  }
 
   // As quatro seções, cada uma com a sua foto
   h += '<nav class="tiles">' + ['historia', 'mundo', 'colecao', 'segredos'].map(a => {
@@ -1068,21 +1223,6 @@ function vInicio() {
   if (ultimos.length) {
     h += `<details class="dobra"${ui.dobra.has('ultimos') ? ' open' : ''} data-dobra="ultimos"><summary>${esc(t('semQuerer'))}</summary><p class="mut">${esc(t('semQuererP'))}</p>`
       + `<div class="lista">${ultimos.map(x => linha(x, { grupo: true })).join('')}</div></details>`;
-  }
-  const r = G.regra100;
-  if (r && r.itens && r.itens.length) {
-    h += `<details class="dobra" id="b-cem"${ui.dobra.has('cem') ? ' open' : ''} data-dobra="cem"><summary>${esc(t('pede100'))}</summary>${r.texto ? `<p class="mut" style="max-width:68ch">${esc(r.texto)}</p>` : ''}<div class="lista">`;
-    for (const q of r.itens) {
-      const gs = (q.grupos || []).map(id => GRUPO.get(id)).filter(Boolean);
-      const precisa = q.precisa || q.total || 0;
-      if (gs.length && precisa) {
-        const c = soma(gs), c2 = { feitos: Math.min(c.feitos, precisa), total: precisa };
-        h += `<button class="area" data-a="vergrupo" data-id="${esc(gs[0].id)}"><b>${esc(q.nome)}</b><span>${esc(t('de', num(c2.feitos), num(precisa)))}</span>${barra(c2)}</button>`;
-      } else {
-        h += `<div class="area"><b>${esc(q.nome)}</b><span>${precisa ? num(precisa) : ''}</span>${q.nota ? `<p class="mut">${esc(q.nota)}</p>` : ''}</div>`;
-      }
-    }
-    h += '</div></details>';
   }
   h += `<details class="dobra" id="b-ajustes"${ui.dobra.has('ajustes') ? ' open' : ''} data-dobra="ajustes"><summary>${esc(t('ajustes'))}</summary><div class="lista">`
     + `<div class="ajuste"><span>${esc(t('idioma'))}</span><span class="idiomas">${IDIOMAS.map(l => `<button class="opc" data-a="idioma" data-id="${l}" aria-pressed="${l === L}">${l.toUpperCase()}</button>`).join('')}</span></div>`
@@ -1527,12 +1667,12 @@ function desenhar(manter) {
   F = frente();
   const y = window.scrollY, busca = !!ui.q.trim(), fx = manter ? ($('.ferr') || {}).scrollLeft || 0 : 0;
   document.body.dataset.aba = busca ? 'busca' : ui.aba;
-  ambiente(ui.aba);
-  $('#conteudo').innerHTML = busca ? vBusca() : ui.aba === 'inicio' ? vInicio() : vAba(ui.aba);
+  ambiente(ui.aba === 'cem' ? 'inicio' : ui.aba);
+  $('#conteudo').innerHTML = busca ? vBusca() : ui.aba === 'inicio' ? vInicio() : ui.aba === 'cem' ? vCem() : vAba(ui.aba);
   if (fx) { const f = $('.ferr'); if (f) f.scrollLeft = fx; }
   ui.ult = null;
   for (const b of document.querySelectorAll('.tab')) {
-    if (b.dataset.id === ui.aba && !busca) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    if (b.dataset.id === (ui.aba === 'cem' ? 'inicio' : ui.aba) && !busca) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
   barraStatus();
   $('#limpa').hidden = !ui.q;
@@ -1545,8 +1685,10 @@ function abrirAtual() {
   if (ui.aba !== 'historia' || !F || !F.proxima) return;
   if (!G.grupos.some(g => g.tipo === 'missao' && ui.open.has(g.id))) ui.open.add(F.proxima.g.id);
 }
+// Telas com endereço próprio: as cinco abas e o checklist dos 100% (#cem), que abre pelo botão da tela inicial.
+const ehTela = a => ABAS.some(x => x.id === a) || (a === 'cem' && cemTem());
 function ir(aba) {
-  if (!ABAS.some(a => a.id === aba)) aba = 'inicio';
+  if (!ehTela(aba)) aba = 'inicio';
   ui.q = ''; $('#busca').value = '';
   if (location.hash.slice(1) !== aba) { location.hash = aba; return; }
   ui.aba = aba; F = frente(); abrirAtual(); desenhar(false);
@@ -1579,6 +1721,16 @@ document.addEventListener('click', e => {
     case 'lang': ajustar('nome', id === 'pt' ? 'pt' : 'en'); break;
     case 'idioma': trocarIdioma(id); break;
     case 'vergrupo': verGrupo(id); break;
+    case 'cemexp': vira(ui.cem, id); desenhar(true); break;
+    case 'cemchk': {
+      const q = cemTem() && G.regra100.itens.find(x => x.id === id); if (!q) break;
+      const antes = cemTotal().pct;
+      alternar(cemId(q));
+      if (feito(cemId(q))) { const d = cemTotal(); faixa(d.pct >= 100 && antes < 100 ? t('cemTudo') : t('cemReqOk'), q.nome); }
+      break;
+    }
+    case 'cemmais': cemSomar(id, 1); break;
+    case 'cemmenos': cemSomar(id, -1); break;
     case 'focobusca': { const i = $('#busca'); window.scrollTo(0, 0); i.focus(); break; }
     case 'rolar': { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); break; }
     case 'limpar': ui.q = ''; $('#busca').value = ''; desenhar(false); break;
@@ -1613,7 +1765,7 @@ $('#tut').addEventListener('pointerup', e => { if (tut.x0 == null) return; const
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.dobra) { if (d.open) ui.dobra.add(d.dataset.dobra); else ui.dobra.delete(d.dataset.dobra); } }, true);
 let tBusca = 0;
 $('#busca').addEventListener('input', e => { clearTimeout(tBusca); const v = e.target.value; tBusca = setTimeout(() => { ui.q = v; desenhar(false); }, 140); });
-window.addEventListener('hashchange', () => { if (itemDoEndereco()) return; const a = location.hash.slice(1); ui.aba = ABAS.some(x => x.id === a) ? a : 'inicio'; ui.q = ''; $('#busca').value = ''; F = frente(); abrirAtual(); desenhar(false); });
+window.addEventListener('hashchange', () => { if (itemDoEndereco()) return; const a = location.hash.slice(1); ui.aba = ehTela(a) ? a : 'inicio'; ui.q = ''; $('#busca').value = ''; F = frente(); abrirAtual(); desenhar(false); });
 
 function preparar(dados) {
   G = dados; G.grupos = G.grupos || [];
@@ -1648,7 +1800,7 @@ Promise.all([L === 'pt' ? carregar('guia.json') : carregar(`guia.${L}.json`).cat
   prepararMapa(mapa);
   preparar(dados);
   const a = location.hash.slice(1);
-  ui.aba = ABAS.some(x => x.id === a) ? a : 'inicio';
+  ui.aba = ehTela(a) ? a : 'inicio';
   F = frente(); abrirAtual(); desenhar(false);
   ligarNuvem();
   chegada();
