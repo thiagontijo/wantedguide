@@ -602,6 +602,7 @@ Object.assign(TX.es, { pular: 'Saltar', proximo: 'Siguiente', voltarP: 'Atrás',
   tut5t: 'Hasta el 100%', tut5p: 'Marca lo que ya hiciste y toca "Solo lo que falta" para ver lo que queda.' });
 // Compra segura e modo de teste. Cada frase tem fonte em pesquisa/confianca.md; nada de selo ou logo de terceiros.
 Object.assign(TX.pt, {
+  nomesNota: 'Missões principais e troféus aparecem com o nome que o jogo mostra em português. O resto é tradução nossa. O nome em inglês fica sempre embaixo.',
   seguroT: 'Compra segura', seg1t: 'Pagamento na Gumroad', seg1p: 'Você paga em gumroad.com, que processa a compra e envia o recibo. Nós não vemos os dados do seu cartão.',
   seg1gt: 'Pagamento na loja', seg1g: 'Você paga na página segura da loja, que processa a compra e envia o recibo. Nós não vemos os dados do seu cartão.',
   seg2t: 'Reembolso em 14 dias', seg2p: 'Não gostou? Responda o e-mail do recibo ou escreva para {0}. Devolvemos o valor.',
@@ -697,6 +698,8 @@ const nomePt = () => (st.cfg.nome ? st.cfg.nome === 'pt' : L === 'pt');
 const nomeDe = it => (nomePt() && it.np ? it.np : it.n);
 const tituloCurto = g => (nomePt() && g.tituloPt) || g.titulo;
 const EH_MISSAO = new Set(['missao', 'secundaria', 'secreta']);
+// Dois nomes que só mudam em maiúscula, espaço ou pontuação (Buck Me e BuckMe) contam como o mesmo: não precisa mostrar os dois.
+const quaseIgual = (a, b) => String(a || '').replace(/[^a-z0-9à-ÿ]/gi, '').toLowerCase() === String(b || '').replace(/[^a-z0-9à-ÿ]/gi, '').toLowerCase();
 // Nestas listas o nome original (em inglês) aparece embaixo do nome em português: é ele que o jogador acha no jogo e nos outros guias.
 const COM_ORIGINAL = new Set(['missao', 'secundaria', 'secreta', 'aviso', 'trofeu', 'cheat', 'arma']);
 // Texto que cita uma missão, um capítulo ou um troféu: com os nomes em português, a citação vira "Nome em português (Original Name)".
@@ -704,7 +707,7 @@ const CITAVEL = new Set(['missao', 'secundaria', 'secreta', 'trofeu']);
 let CITA = null;
 function prepararCitas() {
   const m = new Map();
-  const poe = (en, pt) => { if (en && pt && en !== pt && en.length >= 5 && !m.has(en)) m.set(en, pt); };
+  const poe = (en, pt) => { if (en && pt && !quaseIgual(en, pt) && en.length >= 5 && !m.has(en)) m.set(en, pt); };
   for (const g of G.grupos) {
     if (g.tipo === 'missao' && g.tituloPt) poe(g.titulo, g.tituloPt);
     if (!CITAVEL.has(g.tipo)) continue;
@@ -918,7 +921,7 @@ function linha(x, o = {}) {
   const { it, g } = x;
   const chk = g.checavel !== false, ok = chk && feito(it.id), tr = !livre(x), ab = !tr && ui.exp.has(it.id);
   const ptn = nomePt() && it.np;
-  const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) ? (ptn ? it.n : it.np) : '';
+  const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) && !quaseIgual(it.n, it.np) ? (ptn ? it.n : it.np) : '';
   const q = ['jason', 'lucia', 'ambos'].includes(norm(it.quem)) ? norm(it.quem) : '';
   const tags = [];
   if (it.quem) tags.push([q, it.quem]);
@@ -962,7 +965,7 @@ function detalhe({ it, g }) {
 function grupoHTML(g) {
   const c = contagem(g), ab = ui.open.has(g.id), chk = g.checavel !== false;
   let h = `<section class="grp${ab ? ' is-open' : ''}${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" id="g-${esc(g.id)}">`;
-  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(tituloCurto(g))}${tituloCurto(g) !== g.titulo ? `<small>${esc(g.tituloOr || g.titulo)}</small>` : ''}</span>`;
+  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(tituloCurto(g))}${nomePt() && g.tituloPt && !quaseIgual(g.tituloPt, g.tituloOr || g.titulo) ? `<small>${esc(g.tituloOr || g.titulo)}</small>` : ''}</span>`;
   h += `<span class="grp-n">${chk ? t('de', num(c.feitos), num(c.total)) : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
   if (ab) h += corpo(g, c);
   return h + '</section>';
@@ -1087,6 +1090,7 @@ function vInicio() {
   if (G.temPt) {
     const ptAtivo = nomePt();
     h += `<div class="ajuste"><span>${esc(t('meuJogo'))}</span><button class="opc" data-a="lang" data-id="${ptAtivo ? 'en' : 'pt'}">${esc(ptAtivo ? t('pt') : t('en'))}</button></div>`;
+    if (ptAtivo) h += `<p class="mut">${esc(t('nomesNota'))}</p>`;
   }
   if (dono()) {
     h += `<div class="ajuste"><span>${esc(t('verCliente'))}</span><button class="opc${comoCliente ? ' is-on' : ''}" data-a="cliente" aria-pressed="${comoCliente}">${esc(comoCliente ? t('sim') : t('nao'))}</button></div>`;
