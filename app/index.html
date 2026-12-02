@@ -1337,7 +1337,7 @@ function vInicio() {
 // Forma (só os condados usam): território aproximado, terra e mar em volta, para o toque de longe.
 let MAPA = null;
 const REG = new Map();
-let vbAtual = null, animMapa = 0;
+let vbAtual = null, animMapa = 0, irAoLugar = false;   // irAoLugar: o botão "Ver no mapa" pediu para o mapa ir até o lugar
 function prepararMapa(m) {
   if (!m || !Array.isArray(m.regioes)) return;
   for (const r of m.regioes) { r.al = [r.n].concat(r.a || []).map(norm).filter(Boolean); r.filhos = []; r.itens = []; REG.set(r.id, r); }
@@ -1373,7 +1373,7 @@ function porNoMapa(x) {
   for (let q = r; q; q = REG.get(q.p)) q.itens.push(x);
 }
 function contaReg(lista) { let f = 0, tt = 0; for (const x of lista) { if (!conta(x.g)) continue; tt++; if (feito(x.it.id)) f++; } return { feitos: f, total: tt }; }
-const focoDe = sel => (sel ? (sel.b ? sel : REG.get(sel.p) || null) : null);   // a região que enquadra o desenho
+const focoDe = sel => { for (let q = sel; q; q = REG.get(q.p)) if (q.b) return q; return null; };   // a região que enquadra o desenho: o próprio lugar ou o primeiro acima dele que tem zoom
 function caixaDe(r) {
   const b = (r && r.b) || MAPA.b || [0, 0, MAPA.w, MAPA.h];
   const w = b[2] - b[0], h = b[3] - b[1], px = w * .07, pt = h * .17, pb = h * .1;
@@ -1713,6 +1713,9 @@ function mapaDepois() {
   // busca nova, sem lugar escolhido: a vista que mostra todos os achados de uma vez
   if (lupa && !sel) { enquadrar(lupa.caixa || caixaDe(null)); return; }
   // lugar sem zoom próprio que já aparece na tela: só ganha o destaque, a vista fica onde está
+  const ir = irAoLugar; irAoLugar = false;
+  // "Ver no mapa" num lugar pequeno, sem zoom próprio: o mapa chega perto dele, com o lugar no meio
+  if (ir && sel && !sel.b && sel.x != null) { enquadrar([sel.x - 62, sel.y - 80, 124, 140]); return; }
   if (vbAtual && sel && !sel.b) { const v = vistaMapa(), x = (sel.x - v.x) * v.s, y = (sel.y - v.y) * v.s; if (x > v.W * .12 && x < v.W * .88 && y > 80 && y < v.H * .82) { pintarMapa(vbAtual); return; } }
   enquadrar(caixaDe(focoDe(sel)));
 }
@@ -2168,7 +2171,7 @@ document.addEventListener('click', e => {
     case 'mlista': { telaCheiaMapa(false); desenhar(true); const el = $('.mapa-t'); if (el) el.scrollIntoView({ block: 'start', behavior: semMov ? 'auto' : 'smooth' }); break; }
     case 'mchip': ui.mapa.aba = id; ui.mapa.lim = 40; desenhar(true); break;
     case 'maisreg': ui.mapa.lim += 60; desenhar(true); break;
-    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' ? desenhar(false) : ir('mundo'); } break; }
+    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; irAoLugar = true; mapaVisto = null; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' ? desenhar(false) : ir('mundo'); } break; }
     case 'fechar': fecharFolha(); break;
     case 'cliente':
       comoCliente = !comoCliente; lic.ok = false; lic.chave = ''; lerLicenca();
