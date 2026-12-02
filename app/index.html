@@ -364,35 +364,40 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .btn-l { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #ffffff; font: 700 15px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
 .btn-l svg { width: 17px; height: 17px; }
 
-/* Mapa de Leonida: desenho nosso, esquemático. Terra em relevo, mar com grade, pontos que pulsam. */
-.mapa-h { position: relative; isolation: isolate; height: 440px; height: clamp(350px, 60svh, 640px); margin: calc(-1 * (var(--topo) + env(safe-area-inset-top, 0px))) calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 38%, #12294a 0%, #0a1329 55%, #08070f 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%); }
-.mapa { display: block; width: 100%; height: 100%; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-.mapa path, .mapa circle { vector-effect: non-scaling-stroke; }
-.mapa .lat { fill: #04030a; }
-.mapa .reg { fill: #1b1830; fill: color-mix(in srgb, var(--k) 20%, #141226); stroke: var(--k); stroke-width: 1.6; stroke-linejoin: round; cursor: pointer; transition: fill .25s, opacity .25s; }
-.mapa .reg.is-cid { fill: color-mix(in srgb, var(--k) 38%, #141226); stroke-width: 1.2; }
-.mapa .reg.is-fora { fill: #100f1b; stroke: rgba(255, 255, 255, .16); }
-.mapa .reg.is-sel { fill: #2a2646; fill: color-mix(in srgb, var(--k) 30%, #141226); stroke-width: 2.6; }
-.mapa .agua { fill: #173a6b; stroke: rgba(140, 200, 255, .55); stroke-width: 1; pointer-events: none; }
-.mapa .via { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1.3; stroke-dasharray: 5 6; pointer-events: none; }
-.mapa text { font-family: var(--f-disp); font-weight: 700; fill: #ffffff; paint-order: stroke; stroke: rgba(8, 7, 15, .9); stroke-linejoin: round; pointer-events: none; text-transform: uppercase; letter-spacing: .04em; }
-.mapa text.cont { fill: var(--k); font-style: italic; font-weight: 800; }
-.mapa text.is-fora { opacity: .35; }
-.mapa .no { fill: #ffffff; stroke: var(--k); stroke-width: 2.5; pointer-events: none; }
-.mapa .no.is-sel { fill: var(--k); stroke: #ffffff; }
-.mapa .alvo { fill: transparent; stroke: none; cursor: pointer; }
-.mapa .pulso { fill: none; stroke: var(--k); stroke-width: 2; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: pulso 1.8s ease-out infinite; }
-@keyframes pulso { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+/* Mapa de Leonida: a geografia de verdade (costa, ilhas, ruas, bairros) pintada num canvas, no estilo de um atlas de estrada:
+   mar turquesa, terra verde, cidade cinza, ruas brancas. Nomes e marcadores também saem no canvas; os botões são da página. */
+.mapa-h { position: relative; isolation: isolate; height: 460px; height: clamp(360px, 62svh, 680px); margin: calc(-1 * (var(--topo) + env(safe-area-inset-top, 0px))) calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); overflow: hidden;
+  background: linear-gradient(180deg, #2cb4cd 0%, #1e9fc0 100%); border-radius: 0 0 26px 26px; box-shadow: 0 1px 0 rgba(255, 255, 255, .18), 0 18px 40px rgba(0, 0, 0, .45); }
+.mapa-h::after { content: ""; position: absolute; inset: 0 0 auto; height: 96px; pointer-events: none; background: linear-gradient(180deg, rgba(8, 7, 15, .38), rgba(8, 7, 15, 0)); }
+.mapa-c { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.mapa-c:active { cursor: grabbing; }
+.mapa-ctl { position: absolute; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: 16px; z-index: 3; display: grid; gap: 8px; }
+.mapa-ctl button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 14px; background: rgba(15, 13, 27, .9); color: #ffffff; box-shadow: 0 6px 16px rgba(0, 0, 0, .32); }
+.mapa-ctl svg { width: 21px; height: 21px; }
+.mapa-ctl .par { display: grid; border-radius: 14px; box-shadow: 0 6px 16px rgba(0, 0, 0, .32); }
+.mapa-ctl .par button { box-shadow: none; }
+.mapa-ctl .par button:first-child { border-radius: 14px 14px 0 0; border-bottom-color: rgba(255, 255, 255, .12); }
+.mapa-ctl .par button:last-child { border-radius: 0 0 14px 14px; border-top: 0; }
+/* tela cheia: o mapa cobre tudo; embaixo, um cartão com o lugar escolhido */
+.mapa-h.is-cheio { position: fixed; inset: 0; z-index: 55; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+.mapa-h.is-cheio::after { height: calc(92px + env(safe-area-inset-top, 0px)); }
+.mapa-h.is-cheio .mapa-ctl { bottom: calc(168px + env(safe-area-inset-bottom, 0px)); }
+.mapa-x { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px 8px 14px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; background: rgba(15, 13, 27, .9); color: #ffffff; font: 700 16px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(0, 0, 0, .32); }
+.mapa-cartao { position: absolute; z-index: 3; left: calc(12px + env(safe-area-inset-left, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; padding: 16px; border: 1px solid var(--linha2); border-radius: 22px; background: rgba(15, 13, 27, .94); box-shadow: 0 14px 34px rgba(0, 0, 0, .5); }
+.mapa-cartao b { min-width: 0; font: italic 800 28px/1 var(--f-disp); text-transform: uppercase; color: #ffffff; overflow-wrap: anywhere; }
+.mapa-cartao .bar, .mapa-cartao .btn-l, .mapa-cartao p { grid-column: 1 / -1; }
+.mapa-cartao .btn-l { justify-content: center; min-height: 46px; border: 0; background: #ffffff; color: var(--tinta); }
+.mapa-cartao p { margin: 0; color: var(--ink2); }
+html.sem-rolar, html.sem-rolar body { overflow: hidden; }
 .k-rosa { --k: var(--rosa); } .k-agua { --k: var(--agua); } .k-ouro { --k: var(--ouro); } .k-roxo { --k: var(--roxo); } .k-lima { --k: var(--lima); } .k-ceu { --k: var(--ceu); } .k-laranja { --k: var(--laranja); }
-.mapa-t { position: relative; z-index: 2; margin-top: -34px; padding-bottom: 14px; }
+.mapa-t { position: relative; z-index: 2; margin-top: 20px; padding-bottom: 14px; }
 .mapa-t h1 { font: italic 800 clamp(40px, 12.5vw, 58px)/.92 var(--f-disp); text-transform: uppercase; color: #ffffff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .4), 0 8px 22px rgba(0, 0, 0, .6); overflow-wrap: anywhere; }
 .mapa-t .aba-p { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .mapa-t .bar { flex: 1; }
 .mapa-v { display: inline-flex; align-items: center; min-height: 38px; margin: 0 0 8px -4px; padding: 6px 14px 6px 10px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(15, 13, 27, .78); color: #ffffff; font: 700 15px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
 .mapa-d { margin: 0 2px 12px; }
-.cred { margin: 22px 4px 0; color: var(--ink3); font-size: 13px; }
+.cred { margin: 22px 4px 0; color: var(--ink3); font-size: 13px; line-height: 1.45; }
+.cred a { color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; }
 .area[class*="k-"] .bar i { background: var(--k); }
 .area[class*="k-"] b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 50%; background: var(--k); box-shadow: 0 0 10px var(--k); }
 
@@ -599,26 +604,26 @@ Object.assign(TX.es, {
   termos: 'Términos, privacidad y reembolsos', produtoDa: 'Un producto de', fechar: 'Cerrar', ofertaP: 'Todo desbloqueado con un solo pago', maisCoisas: 'Más'
 });
 // textos do mapa (a aba "mundo" passa a se chamar Mapa)
-Object.assign(TX.pt, { mapaCredito: 'Mapa aproximado, com desenho próprio. Posições dos lugares: {0}.', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Toque numa região para ver tudo o que tem lá.', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
-Object.assign(TX.en, { mapaCredito: 'Approximate map, our own drawing. Place positions: {0}.', mundo: 'Map', noMundo: 'World', mapaDica: 'Tap a region to see everything in it.', mundoLista: 'Missions and activities', verNoMapa: 'See on map', mostrarMais: 'Show more ({0})', nadaRegiao: 'Nothing here with that filter.', todaLeonida: 'Leonida' });
-Object.assign(TX.es, { mapaCredito: 'Mapa aproximado, con dibujo propio. Posiciones de los lugares: {0}.', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Toca una región para ver todo lo que hay.', mundoLista: 'Misiones y actividades', verNoMapa: 'Ver en el mapa', mostrarMais: 'Mostrar más ({0})', nadaRegiao: 'Nada aquí con ese filtro.', todaLeonida: 'Leonida' });
+Object.assign(TX.pt, { mapaCredito: 'Desenho próprio, não oficial: as cores e o traço são do app, não do jogo. As divisas de condados e cidades são aproximadas.', mapaGeo: 'Geografia:', mapaMudou: ', simplificada e redesenhada.', mapaLugares: 'Posição dos lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arraste e aproxime o mapa. Toque num lugar para ver tudo o que tem lá.', mapaMais: 'Aproximar', mapaMenos: 'Afastar', mapaTudo: 'Ver Leonida inteira', mapaCheio: 'Mapa em tela cheia', mapaSair: 'Voltar', mapaLista: 'Ver a lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
+Object.assign(TX.en, { mapaCredito: 'Our own drawing, unofficial: the colours and line work are the app\'s, not the game\'s. County and city borders are approximate.', mapaGeo: 'Geography:', mapaMudou: ', simplified and redrawn.', mapaLugares: 'Place positions:', mundo: 'Map', noMundo: 'World', mapaDica: 'Drag and zoom the map. Tap a place to see everything in it.', mapaMais: 'Zoom in', mapaMenos: 'Zoom out', mapaTudo: 'See all of Leonida', mapaCheio: 'Full-screen map', mapaSair: 'Back', mapaLista: 'See the list', mapaRotulo: 'Map of Leonida', mundoLista: 'Missions and activities', verNoMapa: 'See on map', mostrarMais: 'Show more ({0})', nadaRegiao: 'Nothing here with that filter.', todaLeonida: 'Leonida' });
+Object.assign(TX.es, { mapaCredito: 'Dibujo propio, no oficial: los colores y el trazo son de la app, no del juego. Los límites de condados y ciudades son aproximados.', mapaGeo: 'Geografía:', mapaMudou: ', simplificada y redibujada.', mapaLugares: 'Posición de los lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arrastra y acerca el mapa. Toca un lugar para ver todo lo que hay.', mapaMais: 'Acercar', mapaMenos: 'Alejar', mapaTudo: 'Ver toda Leonida', mapaCheio: 'Mapa a pantalla completa', mapaSair: 'Volver', mapaLista: 'Ver la lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Misiones y actividades', verNoMapa: 'Ver en el mapa', mostrarMais: 'Mostrar más ({0})', nadaRegiao: 'Nada aquí con ese filtro.', todaLeonida: 'Leonida' });
 // textos do tutorial
 Object.assign(TX.pt, { pular: 'Pular', proximo: 'Próximo', voltarP: 'Voltar', tutRot: 'Como usar o Wanted Guide',
   tut1t: 'Tudo num lugar só', tut1p: 'A tela inicial mostra o seu progresso, a próxima missão e as seções do guia.',
   tut2t: 'A história em ordem', tut2p: 'Abra uma missão para ver o passo a passo. Terminou? Toque no círculo para marcar.',
-  tut3t: 'O mapa mostra tudo', tut3p: 'Toque numa região para ver as missões, os segredos e os itens que ficam lá.',
+  tut3t: 'O mapa mostra tudo', tut3p: 'Arraste e aproxime o mapa. Toque num lugar para ver as missões, os segredos e os itens que ficam lá.',
   tut4t: 'Ache qualquer coisa', tut4p: 'Digite na busca o nome de uma missão, de uma arma ou de um lugar.',
   tut5t: 'Até os 100%', tut5p: 'Marque o que já fez e toque em "Só o que falta" para ver o que sobrou.' });
 Object.assign(TX.en, { pular: 'Skip', proximo: 'Next', voltarP: 'Back', tutRot: 'How to use Wanted Guide',
   tut1t: 'Everything in one place', tut1p: 'The home screen shows your progress, your next mission and the guide sections.',
   tut2t: 'The story in order', tut2p: 'Open a mission to see the walkthrough. Done? Tap the circle to check it off.',
-  tut3t: 'The map shows it all', tut3p: 'Tap a region to see the missions, secrets and items found there.',
+  tut3t: 'The map shows it all', tut3p: 'Drag and zoom the map. Tap a place to see the missions, secrets and items found there.',
   tut4t: 'Find anything', tut4p: 'Type the name of a mission, a weapon or a place in the search bar.',
   tut5t: 'All the way to 100%', tut5p: 'Check off what you did and tap "Only what\'s left" to see what remains.' });
 Object.assign(TX.es, { pular: 'Saltar', proximo: 'Siguiente', voltarP: 'Atrás', tutRot: 'Cómo usar Wanted Guide',
   tut1t: 'Todo en un solo lugar', tut1p: 'La pantalla de inicio muestra tu progreso, tu próxima misión y las secciones de la guía.',
   tut2t: 'La historia en orden', tut2p: 'Abre una misión para ver el paso a paso. ¿Terminaste? Toca el círculo para marcarla.',
-  tut3t: 'El mapa lo muestra todo', tut3p: 'Toca una región para ver las misiones, los secretos y los ítems que hay allí.',
+  tut3t: 'El mapa lo muestra todo', tut3p: 'Arrastra y acerca el mapa. Toca un lugar para ver las misiones, los secretos y los ítems que hay allí.',
   tut4t: 'Encuentra lo que sea', tut4p: 'Escribe en el buscador el nombre de una misión, un arma o un lugar.',
   tut5t: 'Hasta el 100%', tut5p: 'Marca lo que ya hiciste y toca "Solo lo que falta" para ver lo que queda.' });
 // Checklist dos 100%. Os passos citam as missões pelo nome em inglês: com os nomes em português ligados, citar() põe o nome do jogo na frente.
@@ -751,6 +756,9 @@ Object.assign(ICO, {
   fora: svg('<path d="M14 5h5v5M19 5l-8 8"/><path d="M11 6H6a1 1 0 00-1 1v11a1 1 0 001 1h11a1 1 0 001-1v-5"/>')
 });
 ICO.mapa = svg('<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>');
+ICO.mais = svg('<path d="M12 5v14M5 12h14"/>'); ICO.menos = svg('<path d="M5 12h14"/>');
+ICO.tudo = svg('<path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/>');
+ICO.cheio = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
 const CADEADO = '<svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.2" width="10" height="6.8" rx="1.6"/><path d="M5.3 7V5.2a2.7 2.7 0 015.4 0V7"/></svg>';
 const CHAVE = 'guia-leonida:v1';
 
@@ -762,7 +770,7 @@ let F = null;                 // onde o jogador está (recalculado a cada desenh
 
 // Progresso. done[id] = +hora (feito) ou -hora (desmarcado); vale sempre o registro mais novo.
 const st = { done: {}, extra: {}, cfg: { spoiler: true, lang: 'en', t: 0 } };
-const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40 } };
+const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40, cheio: false } };
 const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
 
 const feito = id => (st.done[id] || 0) > 0;
@@ -1256,8 +1264,11 @@ function vInicio() {
 }
 
 /* ---------- mapa de Leonida ---------- */
-// Desenho nosso e esquemático: as formas são próprias; só a posição relativa dos lugares segue o jogo.
-// mapa.json: { w, h, regioes: [{ id, n (nome), s (nome curto), p (pai), k (cor), x, y, b (caixa), d (forma), a (apelidos) }], aguas, vias }
+// Tudo num canvas: a geografia de verdade, os nomes e os marcadores (ver "o mapa", mais abaixo). O desenho é do app.
+// Nada da arte do mapa do jogo entra aqui.
+// mapa.json: { w, h, b, regioes: [{ id, n (nome), s (nome curto), t (tipo), p (pai), k (cor), x, y, b (caixa de zoom), d (forma), a (apelidos) }] }
+// Tipos: c condado, d cidade, v vila, a área, b bairro, i ilha, m marco, p parque.
+// Forma (só os condados usam): território aproximado, terra e mar em volta, para o toque de longe.
 let MAPA = null;
 const REG = new Map();
 let vbAtual = null, animMapa = 0;
@@ -1267,6 +1278,7 @@ function prepararMapa(m) {
   for (const r of m.regioes) { const p = REG.get(r.p); if (p) p.filhos.push(r); }
   for (const r of m.regioes) { r.nivel = 0; for (let q = r; q; q = REG.get(q.p)) r.nivel++; if (!r.k) { for (let q = r; q && !r.k; q = REG.get(q.p)) r.k = q.k; } }
   m.busca = m.regioes.flatMap(r => r.al.map(a => ({ a, r }))).sort((x, y) => y.r.nivel - x.r.nivel || y.a.length - x.a.length);
+  for (const r of m.regioes) if (r.nivel === 1 && r.d) { const v = r.d.match(/-?\d+(\.\d+)?/g).map(Number); r.pol = []; for (let i = 0; i + 1 < v.length; i += 2) r.pol.push([v[i], v[i + 1]]); }
   m.todos = [];
   MAPA = m;
 }
@@ -1285,7 +1297,6 @@ function porNoMapa(x) {
   x.it._r = r.id; MAPA.todos.push(x);
   for (let q = r; q; q = REG.get(q.p)) q.itens.push(x);
 }
-const dentro = (r, alvo) => { for (let q = r && REG.get(r.p); q; q = REG.get(q.p)) if (q === alvo) return true; return false; };
 function contaReg(lista) { let f = 0, tt = 0; for (const x of lista) { if (!conta(x.g)) continue; tt++; if (feito(x.it.id)) f++; } return { feitos: f, total: tt }; }
 const focoDe = sel => (sel ? (sel.b ? sel : REG.get(sel.p) || null) : null);   // a região que enquadra o desenho
 function caixaDe(r) {
@@ -1293,67 +1304,332 @@ function caixaDe(r) {
   const w = b[2] - b[0], h = b[3] - b[1], px = w * .07, pt = h * .17, pb = h * .1;
   return [b[0] - px, b[1] - pt, w + 2 * px, h + pt + pb];
 }
+/* ---------- o mapa: geografia de verdade, nomes e marcadores num canvas ---------- */
+// mapa-base.json (feito por tools/mapa.js): { q, terra, lagos, terra0, lagos0, camadas: { raso, areia, parque, urbano, piso, predio, via0 a via3, trem }, rotas, aguas }.
+// A geografia é do Open GTA 6 Map (CC BY 4.0), simplificada. O desenho é do app, no estilo de um atlas de estrada.
+// O traço vem em letras: cada número é a diferença para o anterior, 5 bits por letra (o sexto bit diz que o número continua).
+let BASE = null, cvMapa = null, alvosMapa = [], mapaVisto = null, quadroMapa = 0, contasMapa = new Map(), fotoMapa = null, tRodaMapa = 0, ctxTerra = null;
+const INV64 = new Int8Array(128);
+'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => { INV64[c.charCodeAt(0)] = i; });
+function lerTraco(s, q, fechado, p) {
+  p = p || new Path2D(); let i = 0, x = 0, y = 0; const fim = s.length;
+  const prox = () => { let u = 0, k = 1, c; do { c = INV64[s.charCodeAt(i++)]; u += (c & 31) * k; k *= 32; } while (c & 32); return u % 2 ? -(u + 1) / 2 : u / 2; };
+  while (i < fim) {
+    const n = prox(); x += prox(); y += prox(); p.moveTo(x / q, y / q);
+    for (let j = 1; j < n; j++) { x += prox(); y += prox(); p.lineTo(x / q, y / q); }
+    if (fechado) p.closePath();
+  }
+  return p;
+}
+function prepararBase(b) {
+  if (!b || !b.terra || !b.camadas || typeof Path2D !== 'function') return;
+  // de perto, o traço fino; de longe, um mais leve. Em cada um: a costa, os lagos e os dois juntos (para encher a terra)
+  const jogo = (t, l) => ({ costa: lerTraco(t, b.q, true), lagos: lerTraco(l || '', b.q, true), tudo: lerTraco(l || '', b.q, true, lerTraco(t, b.q, true)) });
+  b.perto = jogo(b.terra, b.lagos); b.longe = b.terra0 ? jogo(b.terra0, b.lagos0) : b.perto;
+  BASE = b;
+}
+const corK = k => getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim() || '#ffffff';
+// Cores do mapa: as de um atlas de estrada. Valores escolhidos por nós.
+const COR_MAPA = { raso: 'rgba(124, 219, 226, .8)', halo: 'rgba(170, 236, 240, .4)', sombra: 'rgba(6, 66, 84, .42)', lago: '#62cddb', terra: '#3a9569', parque: '#2b7f56', urbano: '#a6b1bd', piso: '#e6eaf0',
+  areia: '#d3bc84', predio: '#8792a0', costa: 'rgba(12, 78, 88, .62)', grade: 'rgba(255, 255, 255, .12)', trilho: 'rgba(112, 44, 52, .82)', casca: '52, 70, 82' };
+const FONTE_MAPA = { cond: '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif', corpo: 'Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', agua: 'Georgia, "Times New Roman", serif' };
+// Como sai o nome de cada tipo de lugar: condado e cidade em caixa alta branca; área, bairro e ilha em creme; marco em letra pequena
+const NOME_MAPA = {
+  c: { f: '700', tam: 16, fam: 'cond', alta: true, cor: '#ffffff', esp: 1.2, halo: 'rgba(10, 50, 44, .8)' },
+  d: { f: '700', tam: 15, fam: 'cond', alta: true, cor: '#ffffff', esp: .8, halo: 'rgba(22, 34, 46, .8)' },
+  v: { f: '700', tam: 13.5, fam: 'corpo', cor: '#ffffff', esp: 0, halo: 'rgba(22, 34, 46, .8)' },
+  a: { f: '700', tam: 11.5, fam: 'cond', alta: true, cor: '#fdf3b4', esp: .7, halo: 'rgba(12, 44, 38, .82)' },
+  m: { f: '600', tam: 11, fam: 'corpo', cor: '#ffffff', esp: 0, halo: 'rgba(16, 40, 42, .82)' }
+};
+NOME_MAPA.b = NOME_MAPA.i = NOME_MAPA.a; NOME_MAPA.p = NOME_MAPA.m;
+// a escala em que uma caixa do desenho cabe inteira na tela (com a mesma folga de caixaDe)
+const encaixe = (b, W, H) => Math.min(W / ((b[2] - b[0]) * 1.14), H / ((b[3] - b[1]) * 1.27));
+const espaco = (g, v) => { if ('letterSpacing' in g) g.letterSpacing = v + 'px'; };
+function contaMapa(r) { let c = contasMapa.get(r.id); if (!c) { c = contaReg(r.itens); contasMapa.set(r.id, c); } return c; }
+// a vista de agora, já no formato da tela: s = pontos de tela para cada ponto do desenho; x, y = canto de cima à esquerda
+function vistaMapa() {
+  const W = cvMapa.clientWidth, H = cvMapa.clientHeight, vb = vbAtual, s = Math.min(W / vb[2], H / vb[3]);
+  return { W, H, s, x: vb[0] - (W - vb[2] * s) / 2 / s, y: vb[1] - (H - vb[3] * s) / 2 / s };
+}
+// Pinta a tela. A geografia é desenhada numa "foto" maior que a tela (com margem em volta); enquanto o dedo arrasta
+// ou o zoom anda (rapido), a mesma foto é só deslocada e esticada, o que é instantâneo. Parou, o desenho é refeito nítido.
+function pintarMapa(vb, rapido) {
+  const cv = cvMapa; if (!cv || !MAPA || !vb) return;
+  const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  const dpr = Math.min(3, window.devicePixelRatio || 1), lw = Math.round(W * dpr), lh = Math.round(H * dpr);
+  if (cv.width !== lw || cv.height !== lh) { cv.width = lw; cv.height = lh; }
+  const g = cv.getContext('2d');
+  // a mesma conta de um viewBox que cabe inteiro e fica no meio
+  const s = Math.min(W / vb[2], H / vb[3]), tx = (W - vb[2] * s) / 2 - vb[0] * s, ty = (H - vb[3] * s) / 2 - vb[1] * s;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lw, lh);
+  const sel = REG.get(ui.mapa.sel) || null;
+  if (BASE) {
+    const x = -tx / s, y = -ty / s, f = fotoMapa, k = f ? s / f.s : 0;
+    // a foto ainda serve se é da mesma tela, cobre o que aparece e não ficou esticada demais
+    const serve = rapido && f && f.W === W && f.H === H && k > .6 && k < 1.6
+      && (x - f.x) * f.s >= -f.m && (y - f.y) * f.s >= -f.m && (x + W / s - f.x) * f.s <= W + f.m && (y + H / s - f.y) * f.s <= H + f.m;
+    if (!serve) {
+      const m = Math.round(Math.min(W, H) * .28), area = (W + 2 * m) * (H + 2 * m), d = Math.min(dpr, Math.sqrt(8e6 / area));
+      const fc = (f && f.cv) || document.createElement('canvas'), fw = Math.round((W + 2 * m) * d), fh = Math.round((H + 2 * m) * d);
+      if (fc.width !== fw || fc.height !== fh) { fc.width = fw; fc.height = fh; }
+      const fg = fc.getContext('2d'); fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, fw, fh);
+      pintarGeografia(fg, s, tx + m, ty + m, W + 2 * m, H + 2 * m, d);
+      fotoMapa = { cv: fc, s, x, y, W, H, m, d };
+    }
+    const q = fotoMapa, kk = s / q.s;
+    g.imageSmoothingEnabled = true;
+    g.drawImage(q.cv, ((q.x - x) * s - q.m * kk) * dpr, ((q.y - y) * s - q.m * kk) * dpr, (W + 2 * q.m) * kk * dpr, (H + 2 * q.m) * kk * dpr);
+  }
+  pintarNomes(g, s, tx, ty, W, H, dpr, sel);
+}
+function pintarGeografia(g, s, tx, ty, W, H, dpr) {
+  const C = COR_MAPA, px = n => n / s;                              // px(n) = n pontos de tela, na escala do desenho
+  const v = [-tx / s, -ty / s, (W - tx) / s, (H - ty) / s];         // o pedaço do desenho que cabe na tela
+  const rampa = (de, ate) => Math.max(0, Math.min(1, (s - de) / (ate - de)));
+  const quadros = (nome, fechado, f) => { for (const c of BASE.camadas[nome] || []) { if (c.b[2] < v[0] || c.b[0] > v[2] || c.b[3] < v[1] || c.b[1] > v[3]) continue; f(c.p || (c.p = lerTraco(c.d, BASE.q, fechado))); } };
+  const encher = (nome, cor) => { g.fillStyle = cor; quadros(nome, true, p => g.fill(p, 'evenodd')); };
+  const riscar = (nome, cor, larg) => { g.strokeStyle = cor; g.lineWidth = larg; quadros(nome, false, p => g.stroke(p)); };
+  const alfa = (cor, a) => `rgba(${cor}, ${a.toFixed(3)})`;
+  g.setTransform(s * dpr, 0, 0, s * dpr, tx * dpr, ty * dpr);
+  g.lineJoin = g.lineCap = 'round';
+  // mar: águas rasas e a grade fina
+  encher('raso', C.raso);
+  g.strokeStyle = C.grade; g.lineWidth = px(1); g.beginPath();
+  for (let x = Math.floor(v[0] / 100) * 100; x <= v[2]; x += 100) { g.moveTo(x, v[1]); g.lineTo(x, v[3]); }
+  for (let y = Math.floor(v[1] / 100) * 100; y <= v[3]; y += 100) { g.moveTo(v[0], y); g.lineTo(v[2], y); }
+  g.stroke();
+  const T = s * dpr < 2.4 ? BASE.longe : BASE.perto;
+  // faixa clara em volta da costa, sombra curta da terra, lagos e rios, e a terra
+  g.strokeStyle = C.halo; g.lineWidth = px(7); g.stroke(T.costa);
+  g.save(); g.translate(0, px(1.8)); g.fillStyle = C.sombra; g.fill(T.tudo, 'evenodd'); g.restore();
+  g.fillStyle = C.lago; g.fill(T.lagos);
+  g.fillStyle = C.terra; g.fill(T.tudo, 'evenodd');
+  encher('parque', C.parque); encher('urbano', C.urbano); encher('areia', C.areia); encher('piso', C.piso);
+  g.strokeStyle = C.costa; g.lineWidth = px(.9); g.stroke(T.costa);
+  g.strokeStyle = 'rgba(12, 78, 88, .4)'; g.lineWidth = px(.7); g.stroke(T.lagos);
+  // prédios, de perto
+  const aPre = rampa(1.1, 1.9);
+  if (aPre) encher('predio', alfa('135, 146, 160', aPre));
+  // estradas, todas brancas: caminhos finos, ruas, avenidas e rodovias. De perto ganham contorno e a largura de verdade.
+  const aMen = rampa(.5, 1), aRua = rampa(.14, .32), casca = rampa(.8, 1.7), z = rampa(.3, .85);   // z: 0 no mapa inteiro, 1 no zoom de condado
+  if (aMen) riscar('via3', alfa('255, 255, 255', .62 * aMen), Math.max(px(.7), .42));
+  if (casca) riscar('via2', alfa(C.casca, .36 * casca), Math.max(px(2.3), 1.15));
+  if (aRua) riscar('via2', alfa('255, 255, 255', .95 * aRua), Math.max(px(.55 + .6 * z), .8));
+  riscar('via1', alfa(C.casca, .3 + .14 * z), Math.max(px(1.8 + .9 * z), 1.75));
+  riscar('via0', alfa(C.casca, .34 + .18 * z), Math.max(px(2.1 + 1.3 * z), 2.4));
+  riscar('via1', '#ffffff', Math.max(px(.9 + .6 * z), 1.25));
+  riscar('via0', '#ffffff', Math.max(px(1.15 + .95 * z), 1.85));
+  if (s >= .3) riscar('trem', C.trilho, px(1));
+
+}
+// placa de rodovia: desenho simples, só com o número
+function placaMapa(g, r, x, y, l) {
+  const num = r.r.replace(/^[A-Z]+-/, ''), h = 16, x0 = x - l / 2, y0 = y - h / 2;
+  const caixa = raio => { g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, l, h, raio); else g.rect(x0, y0, l, h); };
+  const faixa = (cor, alt) => { g.save(); g.clip(); g.fillStyle = cor; g.fillRect(x0, y0, l, alt); g.restore(); };
+  g.lineWidth = 1.2;
+  if (r.t === 'i') { caixa([4, 4, 8, 8]); g.fillStyle = '#2757a8'; g.fill(); faixa('#cf3a34', 5); caixa([4, 4, 8, 8]); g.strokeStyle = '#ffffff'; g.stroke(); g.fillStyle = '#ffffff'; g.fillText(num, x, y + 2.5); }
+  else if (r.t === 'c') { caixa(4); g.fillStyle = '#f2c84b'; g.fill(); g.strokeStyle = '#1d3a6b'; g.stroke(); g.fillStyle = '#1d3a6b'; g.fillText(num, x, y + .5); }
+  else {
+    caixa(r.t === 'u' ? [4, 4, 8, 8] : 5); g.fillStyle = '#ffffff'; g.fill(); if (r.t === 't') { faixa('#f2c84b', 4.5); caixa(5); }
+    g.strokeStyle = '#1b1b22'; g.stroke(); g.fillStyle = '#1b1b22'; g.fillText(num, x, y + (r.t === 't' ? 2.2 : .5));
+  }
+}
+// Nomes e marcadores, em pontos de tela (não crescem com o zoom). Quem aparece em cada zoom: os condados de longe;
+// os lugares de um condado quando o zoom chega nele; os bairros quando chega na cidade. O número é quanto o guia tem ali.
+function pintarNomes(g, s, tx, ty, W, H, dpr, sel) {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineJoin = 'round';
+  const cheio = ui.mapa.cheio, F = FONTE_MAPA;
+  // lugares da tela que já têm dono: a busca em cima, os botões à direita e, na tela cheia, o cartão de baixo
+  const postos = cheio ? [[0, 0, 150, 70], [W - 68, H - 400, W, H - 150], [0, H - 150, W, H]] : [[0, 0, W, 66], [W - 68, H - 232, W, H]];
+  const livre = c => c[0] >= 3 && c[2] <= W - 3 && c[1] >= 3 && c[3] <= H - 3 && postos.every(p => c[0] >= p[2] || c[2] <= p[0] || c[1] >= p[3] || c[3] <= p[1]);
+  const caixaPai = r => { for (let q = REG.get(r.p); q; q = REG.get(q.p)) if (q.b) return q.b; return MAPA.b; };
+  const sTudo = encaixe(MAPA.b, W, H), alvos = [], cand = [];
+  for (const r of MAPA.regioes) {
+    if (r.x == null) continue;
+    const x = r.x * s + tx, y = r.y * s + ty;
+    if (x < -40 || x > W + 40 || y < -24 || y > H + 24) continue;
+    const ativo = r.nivel === 1 ? s < encaixe(r.b, W, H) * 1.45 : s >= encaixe(caixaPai(r), W, H) * .8;   // na faixa de zoom dele: nome e número
+    if (r !== sel && !ativo && !(r.t === 'd' || (r.t === 'v' && s >= sTudo * 1.5))) continue;                // cidade tem o nome em qualquer zoom; vila, um pouco mais de perto
+    cand.push({ r, x, y, n: contaMapa(r), ativo: ativo || r === sel });
+  }
+  const ordem = c => (c.r === sel ? 0 : c.r.nivel === 1 ? 1 : !c.ativo ? 5 : c.r.t === 'd' ? 2 : c.r.t === 'v' ? 3 : 4);
+  cand.sort((a, b) => ordem(a) - ordem(b) || b.n.total - a.n.total);
+  const pilula = (x, y, n, cor, escolhido) => {
+    const pronto = n.total > 0 && n.feitos >= n.total, txt = pronto ? '✓' : num(n.total), h = escolhido ? 22 : 19;
+    g.font = `700 ${escolhido ? 12.5 : 11.5}px ${F.corpo}`; espaco(g, 0);
+    const l = g.measureText(txt).width + 23, x0 = x - l / 2, y0 = y - h / 2;
+    g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, l, h, h / 2); else g.rect(x0, y0, l, h);
+    g.fillStyle = pronto ? '#1f9d63' : escolhido ? '#ffffff' : 'rgba(17, 15, 30, .94)'; g.fill();
+    g.lineWidth = escolhido ? 2 : 1; g.strokeStyle = escolhido ? cor : 'rgba(255, 255, 255, .34)'; g.stroke();
+    g.beginPath(); g.arc(x0 + 9.5, y, 3.6, 0, 6.2832); g.fillStyle = cor; g.fill();
+    g.fillStyle = escolhido && !pronto ? '#14121f' : '#ffffff'; g.fillText(txt, x + 5.5, y + .5);
+  };
+  const largPilula = n => { g.font = `700 11.5px ${F.corpo}`; espaco(g, 0); return g.measureText(n.total > 0 && n.feitos >= n.total ? '✓' : num(n.total)).width + 23; };
+  const escrever = (txt, x, y, e, alinha) => {
+    g.font = `${e.f} ${e.tam}px ${F[e.fam]}`; espaco(g, e.esp); g.textAlign = alinha || 'center';
+    g.lineWidth = 3.6; g.strokeStyle = e.halo; g.strokeText(txt, x, y); g.fillStyle = e.cor; g.fillText(txt, x, y); g.textAlign = 'center';
+  };
+  for (const c of cand) {
+    const { r, x, y, n } = c, e = NOME_MAPA[r.t] || NOME_MAPA.m, escolhido = r === sel, cor = corK(r.k || 'agua');
+    const nome = r.nivel === 1 ? r.n : r.s || r.n, txt = e.alta ? nome.toUpperCase() : nome;
+    const tem = n.total > 0 && c.ativo, lp = tem ? largPilula(n) : 0;
+    g.font = `${e.f} ${e.tam}px ${F[e.fam]}`; espaco(g, e.esp);
+    const lt = g.measureText(txt).width, alt = e.tam * .62;
+    if (r.nivel === 1 || r.t === 'd' || r.t === 'v') {
+      // lugar grande: o nome no meio e o número embaixo
+      const yn = tem ? y - 9 : y, l = Math.max(lt, lp) / 2 + 4, cx = [x - l, yn - alt - 1, x + l, tem ? y + 23 : yn + alt + 1];
+      if (!escolhido && !livre(cx)) continue;
+      postos.push(cx); escrever(txt, x, yn, e);
+      if (tem) pilula(x, y + 12, n, cor, escolhido);
+      if (n.total > 0) alvos.push({ c: [cx[0] - 6, cx[1] - 6, cx[2] + 6, cx[3] + 6], id: r.id });
+    } else if (tem) {
+      // lugar pequeno: o número no ponto e o nome ao lado (do lado que couber)
+      const cp = [x - lp / 2 - 2, y - 11, x + lp / 2 + 2, y + 11];
+      if (!escolhido && !livre(cp)) continue;
+      const dir = [x + lp / 2 + 5, y - alt - 1, x + lp / 2 + 7 + lt, y + alt + 1], esq = [x - lp / 2 - 7 - lt, y - alt - 1, x - lp / 2 - 5, y + alt + 1];
+      const cima = [x - lt / 2 - 3, y - 14 - 2 * alt, x + lt / 2 + 3, y - 12], baixo = [x - lt / 2 - 3, y + 12, x + lt / 2 + 3, y + 14 + 2 * alt];
+      const lados = x > W * .64 ? [esq, dir, cima, baixo] : [dir, esq, cima, baixo], cn = lados.find(livre) || (escolhido ? lados[0] : null);
+      if (!cn) continue;
+      postos.push(cp, cn);
+      if (escolhido) { g.beginPath(); g.arc(x, y, 17, 0, 6.2832); g.fillStyle = 'rgba(255, 255, 255, .34)'; g.fill(); }
+      if (cn === dir) escrever(txt, dir[0], y, e, 'left'); else if (cn === esq) escrever(txt, esq[2], y, e, 'right'); else escrever(txt, x, (cn[1] + cn[3]) / 2, e);
+      pilula(x, y, n, cor, escolhido);
+      alvos.push({ c: [Math.min(cp[0], cn[0]) - 6, Math.min(cp[1], cn[1]) - 7, Math.max(cp[2], cn[2]) + 6, Math.max(cp[3], cn[3]) + 7], id: r.id });
+    } else {
+      // lugar sem nada no guia, ou fora da faixa de zoom: só o nome, como em qualquer mapa
+      const cx = [x - lt / 2 - 3, y - alt - 1, x + lt / 2 + 3, y + alt + 1];
+      if (!livre(cx)) continue;
+      postos.push(cx); escrever(txt, x, y, e);
+      if (n.total > 0) alvos.push({ c: [cx[0] - 6, cx[1] - 8, cx[2] + 6, cx[3] + 8], id: r.id });
+    }
+  }
+  alvosMapa = alvos;
+  if (!BASE) return;
+  // placas das rodovias e nomes das águas, onde sobrar lugar
+  if (s >= .42) {
+    g.font = `700 10.5px ${F.corpo}`; espaco(g, 0);
+    for (const r of BASE.rotas || []) {
+      const x = r.x * s + tx, y = r.y * s + ty, l = Math.max(20, g.measureText(r.r.replace(/^[A-Z]+-/, '')).width + 10), c = [x - l / 2 - 2, y - 10, x + l / 2 + 2, y + 10];
+      if (!livre(c)) continue; postos.push(c); placaMapa(g, r, x, y, l);
+    }
+  }
+  for (const a of BASE.aguas || []) {
+    if (s < (a.t === 'm' ? 0 : a.t === 'b' ? .5 : .75)) continue;
+    const x = a.x * s + tx, y = a.y * s + ty, tam = a.t === 'm' ? 13 : 11.5;
+    g.font = `italic 500 ${tam}px ${F.agua}`; espaco(g, a.t === 'm' ? 1.5 : .3);
+    const l = g.measureText(a.n).width + 8;
+    const xa = a.t === 'm' && x > -120 && x < W + 120 ? Math.max(l / 2 + 8, Math.min(W - l / 2 - 8, x)) : x, c = [xa - l / 2, y - tam * .7, xa + l / 2, y + tam * .7];
+    if (!livre(c)) continue; postos.push(c);
+    g.lineWidth = 2.6; g.strokeStyle = 'rgba(190, 240, 244, .5)'; g.strokeText(a.n, xa, y); g.fillStyle = 'rgba(6, 74, 104, .9)'; g.fillText(a.n, xa, y);
+  }
+  espaco(g, 0);
+}
+/* ---------- o mapa: mexer com o dedo, com o mouse e com os botões ---------- */
+const limiteZoom = (s, W, H) => Math.max(encaixe(MAPA.b, W, H) * .8, Math.min(9, s));
+// põe a vista (canto x, y e escala s), sem deixar o mapa sair da tela, e pinta no próximo quadro
+function porVista(x, y, s, W, H) {
+  const b = MAPA.b, cx = Math.max(b[0], Math.min(b[2], x + W / s / 2)), cy = Math.max(b[1], Math.min(b[3], y + H / s / 2));
+  vbAtual = [cx - W / s / 2, cy - H / s / 2, W / s, H / s];
+  if (!quadroMapa) quadroMapa = requestAnimationFrame(() => { quadroMapa = 0; pintarMapa(vbAtual, true); });
+}
+// zoom em volta de um ponto da tela (sem ponto: o meio)
+function zoomMapa(k, fx, fy, anima) {
+  if (!cvMapa || !vbAtual) return;
+  const v = vistaMapa(), s1 = limiteZoom(v.s * k, v.W, v.H);
+  if (fx == null) { fx = v.W / 2; fy = v.H / 2; }
+  const mx = v.x + fx / v.s, my = v.y + fy / v.s, alvo = [mx - fx / s1, my - fy / s1, v.W / s1, v.H / s1];
+  if (anima) enquadrar(alvo); else { cancelAnimationFrame(animMapa); porVista(alvo[0], alvo[1], s1, v.W, v.H); }
+}
+const dentroPol = (pol, x, y) => { let d = false; for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) { const [xi, yi] = pol[i], [xj, yj] = pol[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
+// toque: no nome ou no número de um lugar; de longe, em qualquer ponto de um condado
+function tocarMapa(x, y) {
+  const a = alvosMapa.find(q => x >= q.c[0] && x <= q.c[2] && y >= q.c[1] && y <= q.c[3]);
+  let id = a ? a.id : '';
+  if (!id) {
+    const v = vistaMapa();
+    const mx = v.x + x / v.s, my = v.y + y / v.s;
+    // só vale em cima da terra: tocar no mar aberto não escolhe nada
+    // (a conta é feita numa escala minúscula, para o ponto cair sempre dentro do canvas de apoio, em qualquer navegador)
+    if (!ctxTerra) { ctxTerra = document.createElement('canvas').getContext('2d'); ctxTerra.setTransform(.01, 0, 0, .01, 0, 0); }
+    const naTerra = !BASE || ctxTerra.isPointInPath(BASE.longe.tudo, mx * .01, my * .01, 'evenodd');
+    if (naTerra && v.s < encaixe(MAPA.b, v.W, v.H) * 2.3) { const c = MAPA.regioes.find(r => r.pol && dentroPol(r.pol, mx, my)); if (c && c.id !== ui.mapa.sel) id = c.id; }
+  }
+  if (!id) return;
+  irRegiao(id); desenhar(true);
+}
+function ligarMapa(cv) {
+  // apoio para as ferramentas de gravação e de teste: onde está cada marcador na tela e qual é a vista
+  cv.mapa = { alvos: () => alvosMapa, vista: vistaMapa, sel: () => ui.mapa.sel };
+  const dedos = new Map(); let g0 = null;
+  const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const comeca = moveu => { cancelAnimationFrame(animMapa); g0 = { v: vistaMapa(), p: [...dedos.values()].map(q => q.slice()), moveu, t: performance.now() }; };
+  cv.addEventListener('pointerdown', e => {
+    if (!vbAtual || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (erro) { /* segue sem captura */ }
+    dedos.set(e.pointerId, local(e)); comeca(dedos.size > 1);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!g0 || !dedos.has(e.pointerId)) return;
+    dedos.set(e.pointerId, local(e));
+    const p = [...dedos.values()], v = g0.v;
+    if (p.length === 1) {
+      const dx = p[0][0] - g0.p[0][0], dy = p[0][1] - g0.p[0][1];
+      if (!g0.moveu && Math.hypot(dx, dy) < 7) return;
+      g0.moveu = true; porVista(v.x - dx / v.s, v.y - dy / v.s, v.s, v.W, v.H);
+    } else {
+      const d0 = Math.hypot(g0.p[1][0] - g0.p[0][0], g0.p[1][1] - g0.p[0][1]) || 1, d1 = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]);
+      const c0 = [(g0.p[0][0] + g0.p[1][0]) / 2, (g0.p[0][1] + g0.p[1][1]) / 2], c1 = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2];
+      const s1 = limiteZoom(v.s * d1 / d0, v.W, v.H);
+      porVista(v.x + c0[0] / v.s - c1[0] / s1, v.y + c0[1] / v.s - c1[1] / s1, s1, v.W, v.H);
+    }
+  });
+  const solta = e => {
+    const p = dedos.get(e.pointerId); if (!p) return;
+    dedos.delete(e.pointerId);
+    if (dedos.size) { comeca(true); return; }
+    const toque = g0 && !g0.moveu && e.type === 'pointerup' && performance.now() - g0.t < 600, moveu = g0 && g0.moveu;
+    g0 = null; if (toque) tocarMapa(p[0], p[1]); else if (moveu) requestAnimationFrame(() => pintarMapa(vbAtual));   // parou: desenho nítido
+  };
+  cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
+  cv.addEventListener('wheel', e => { if (!vbAtual) return; e.preventDefault(); const [fx, fy] = local(e); zoomMapa(Math.exp(-e.deltaY * .0016), fx, fy, false); clearTimeout(tRodaMapa); tRodaMapa = setTimeout(() => pintarMapa(vbAtual), 160); }, { passive: false });
+}
+function telaCheiaMapa(liga) { ui.mapa.cheio = liga; document.documentElement.classList.toggle('sem-rolar', liga); }
+// Depois de cada desenho da página: o canvas é sempre o mesmo (não pisca) e a vista só muda quando o lugar escolhido muda.
+function mapaDepois() {
+  const novo = $('#mapa-c'); if (!novo) return;
+  if (!cvMapa) { cvMapa = novo; ligarMapa(novo); } else if (novo !== cvMapa) novo.replaceWith(cvMapa);
+  contasMapa = new Map();
+  const sel = REG.get(ui.mapa.sel) || null;
+  if (vbAtual && mapaVisto === ui.mapa.sel) { pintarMapa(vbAtual); return; }
+  mapaVisto = ui.mapa.sel;
+  // lugar sem zoom próprio que já aparece na tela: só ganha o destaque, a vista fica onde está
+  if (vbAtual && sel && !sel.b) { const v = vistaMapa(), x = (sel.x - v.x) * v.s, y = (sel.y - v.y) * v.s; if (x > v.W * .12 && x < v.W * .88 && y > 80 && y < v.H * .82) { pintarMapa(vbAtual); return; } }
+  enquadrar(caixaDe(focoDe(sel)));
+}
+window.addEventListener('resize', () => { if (vbAtual && cvMapa && ui.aba === 'mundo') pintarMapa(vbAtual); });
 function enquadrar(alvo) {
-  const el = $('#mapa'); if (!el) return;
+  if (!cvMapa) return;
   const de = vbAtual || alvo; cancelAnimationFrame(animMapa);
-  const por = v => { vbAtual = v; const m = $('#mapa'); if (m) m.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); };
+  const por = (v, rapido) => { vbAtual = v; pintarMapa(v, rapido); };
   if (semMov || de.every((v, i) => Math.abs(v - alvo[i]) < .5)) { por(alvo); return; }
+  por(de);
   const t0 = performance.now();
-  const passo = agora => { const k = Math.min(1, (agora - t0) / 560), e = 1 - Math.pow(1 - k, 3); por(de.map((v, i) => v + (alvo[i] - v) * e)); if (k < 1) animMapa = requestAnimationFrame(passo); };
+  const passo = agora => { const k = Math.min(1, (agora - t0) / 520), e = 1 - Math.pow(1 - k, 3); por(de.map((v, i) => v + (alvo[i] - v) * e), k < 1); if (k < 1) animMapa = requestAnimationFrame(passo); };
   animMapa = requestAnimationFrame(passo);
 }
-function svgMapa(sel, foco) {
-  const alvo = caixaDe(foco), vb = vbAtual || alvo, n2 = n => Math.round(n * 100) / 100;
-  // u = quanto vale 1 ponto de tela na escala do desenho, para letras e pontos saírem do mesmo tamanho em qualquer zoom
-  const larg = Math.min(window.innerWidth, 760), alt = Math.max(350, Math.min(640, window.innerHeight * .6)), u = Math.max(alvo[2] / larg, alvo[3] / alt);
-  const aceso = r => !foco || r === foco || dentro(r, foco) || dentro(foco, r);
-  let s = `<svg class="mapa" id="mapa" viewBox="${vb.map(n2).join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`
-    + '<defs><pattern id="mgrade" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(120,180,255,.1)" stroke-width="1"/></pattern></defs>'
-    + `<rect x="${-MAPA.w}" y="${-MAPA.h}" width="${MAPA.w * 3}" height="${MAPA.h * 3}" fill="url(#mgrade)"/>`;
-  const formas = MAPA.regioes.filter(r => r.d);
-  for (const r of formas) if (r.nivel === 1) s += `<path class="lat" d="${r.d}" transform="translate(0 ${n2(9 * u)})"/>`;
-  for (const r of formas) s += `<path class="reg k-${r.k}${r.nivel > 1 ? ' is-cid' : ''}${aceso(r) ? '' : ' is-fora'}${sel === r ? ' is-sel' : ''}" d="${r.d}" data-a="reg" data-id="${esc(r.id)}"/>`;
-  for (const a of MAPA.aguas || []) s += `<path class="agua" d="${a.d}"/>`;
-  for (const v of MAPA.vias || []) s += `<path class="via" d="${v.d}"/>`;
-  // nomes das regiões com forma: no mapa inteiro, os condados; com foco, só o que está dentro dele
-  const postos = [];   // caixas já ocupadas por nome ou por ponto
-  const livreAqui = c => postos.every(p => c[0] >= p[2] || c[2] <= p[0] || c[1] >= p[3] || c[3] <= p[1]);
-  for (const r of formas) {
-    if (r.x == null || (foco ? r.p !== foco.id : r.nivel !== 1)) continue;
-    const tam = (foco ? 12.5 : 14) * u, nome = r.s || r.n, n = contaReg(r.itens).total, lg = nome.length * tam * .27;
-    postos.push([r.x - lg, r.y - tam, r.x + lg, r.y + tam * (n ? 1.5 : .3)]);
-    s += `<text class="k-${r.k}" x="${r.x}" y="${r.y}" font-size="${n2(tam)}" stroke-width="${n2(3.2 * u)}" text-anchor="middle">${esc(nome)}</text>`;
-    if (n) s += `<text class="cont k-${r.k}" x="${r.x}" y="${n2(r.y + tam * 1.25)}" font-size="${n2(tam * 1.15)}" stroke-width="${n2(3.2 * u)}" text-anchor="middle">${num(n)}</text>`;
-  }
-  // pontos: os lugares sem forma dentro do foco
-  const nos = (foco ? foco.filhos : []).filter(r => !r.d && r.x != null && r.itens.length);
-  const raioDe = r => (4.5 + Math.min(6.5, Math.sqrt(r.itens.length))) * u;
-  for (const r of nos) { const ra = raioDe(r); postos.push([r.x - ra, r.y - ra, r.x + ra, r.y + ra]); }
-  let nomes = '', alvos = '';
-  // primeiro o escolhido, depois os que têm mais coisa: quem chega antes fica com o lugar do nome
-  for (const r of [...nos].sort((a, b) => (b === sel) - (a === sel) || b.itens.length - a.itens.length)) {
-    const raio = raioDe(r), tam = (r === sel ? 13 : 11) * u, nome = r.s || r.n, lg = nome.length * tam * .54, gap = raio + 5 * u;
-    const lados = r.x > alvo[0] + alvo[2] * .66 ? [-1, 1] : [1, -1];
-    for (const lado of lados) {
-      const c = lado > 0 ? [r.x + gap, r.y - tam * .7, r.x + gap + lg, r.y + tam * .6] : [r.x - gap - lg, r.y - tam * .7, r.x - gap, r.y + tam * .6];
-      const dentroDoQuadro = c[0] >= alvo[0] + 4 * u && c[2] <= alvo[0] + alvo[2] - 4 * u;
-      if (!dentroDoQuadro && lado === lados[0]) continue;
-      if (r !== sel && (!dentroDoQuadro || !livreAqui(c))) continue;
-      postos.push(c);
-      nomes += `<text x="${n2(r.x + lado * gap)}" y="${n2(r.y + 4 * u)}" font-size="${n2(tam)}" stroke-width="${n2(3 * u)}" text-anchor="${lado > 0 ? 'start' : 'end'}">${esc(nome)}</text>`;
-      break;
-    }
-    if (r === sel) s += `<circle class="pulso k-${r.k}" cx="${r.x}" cy="${r.y}" r="${n2(raio)}"/>`;
-    alvos += `<circle class="alvo" cx="${r.x}" cy="${r.y}" r="${n2(Math.max(raio, 15 * u))}" data-a="reg" data-id="${esc(r.id)}"/>`;
-  }
-  for (const r of nos.filter(r => r !== sel).concat(nos.filter(r => r === sel))) s += `<circle class="no k-${r.k}${r === sel ? ' is-sel' : ''}" cx="${r.x}" cy="${r.y}" r="${n2(raioDe(r))}"/>`;
-  s += nomes + alvos;
-  return s + '</svg>';
-}
+// o cartão de baixo da tela cheia: o lugar escolhido e o caminho para a lista
+const cartaoMapa = (sel, c) => '<div class="mapa-cartao">' + (sel
+  ? `<b>${esc(sel.n)}</b>${c.total ? `<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span>${barra(c)}` : ''}<button class="btn-l" data-a="mlista">${esc(t('mapaLista'))}</button>`
+  : `<p>${esc(t('mapaDica'))}</p>`) + '</div>';
 function vMapa() {
-  const sel = REG.get(ui.mapa.sel) || null, foco = focoDe(sel);
+  const sel = REG.get(ui.mapa.sel) || null, cheio = ui.mapa.cheio;
   const c = contaReg(sel ? sel.itens : MAPA.todos);
-  let h = `<header class="mapa-h">${svgMapa(sel, foco)}</header><div class="mapa-t">`;
+  let h = `<header class="mapa-h${cheio ? ' is-cheio' : ''}"><canvas class="mapa-c" id="mapa-c" role="img" aria-label="${esc(t('mapaRotulo'))}"></canvas>`
+    + (cheio ? `<button class="mapa-x" data-a="mcheio">‹ ${esc(t('mapaSair'))}</button>` : '')
+    + `<div class="mapa-ctl"><div class="par"><button data-a="mzoom" data-id="1" aria-label="${esc(t('mapaMais'))}">${ICO.mais}</button><button data-a="mzoom" data-id="-1" aria-label="${esc(t('mapaMenos'))}">${ICO.menos}</button></div>`
+    + `<button data-a="mtudo" aria-label="${esc(t('mapaTudo'))}">${ICO.tudo}</button>${cheio ? '' : `<button data-a="mcheio" aria-label="${esc(t('mapaCheio'))}">${ICO.cheio}</button>`}</div>`
+    + (cheio ? cartaoMapa(sel, c) : '') + '</header><div class="mapa-t">';
   if (sel) { const p = REG.get(sel.p); h += `<button class="mapa-v" data-a="reg" data-id="${p ? esc(p.id) : ''}">‹ ${esc(p ? p.n : t('todaLeonida'))}</button>`; }
   h += `<h1>${esc(sel ? sel.n : t('mundo'))}</h1>`;
   if (c.total) h += `<div class="aba-p">${barra(c)}<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span></div>`;
@@ -1382,7 +1658,9 @@ function vMapa() {
   if (itens.length > ui.mapa.lim) h += `<button class="btn-t" data-a="maisreg">${esc(t('mostrarMais', num(itens.length - ui.mapa.lim)))}</button>`;
   return h + creditoMapa();
 }
-const creditoMapa = () => (MAPA.credito ? `<p class="cred">${esc(t('mapaCredito', MAPA.credito))}</p>` : '');
+// As duas bases são CC BY 4.0: pedem o nome de quem fez, o link e o aviso de que houve mudança. Não tirar.
+const creditoMapa = () => '<p class="cred">' + esc(t('mapaCredito')) + ' ' + esc(t('mapaGeo')) + ' <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (fbritoferreira), '
+  + '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' + esc(t('mapaMudou')) + ' ' + esc(t('mapaLugares')) + ' GTA VI Landmarks Data (CC BY 4.0), <a href="https://map.gtadb.org" target="_blank" rel="noopener">map.gtadb.org</a>.</p>';
 function irRegiao(id) {
   const r = REG.get(id);
   ui.mapa.sel = r ? (ui.mapa.sel === r.id && !r.filhos.length ? (r.p || '') : r.id) : '';
@@ -1399,7 +1677,7 @@ const LOJA = {
   url: '',                                               // endereço do checkout
   tipo: '',                                              // qual loja confere a chave (ver CONFERE)
   produto: '',                                           // código do produto na loja
-  preco: { pt: 'US$ 4,99', en: '$4.99', es: 'US$ 4.99' },
+  preco: { pt: 'US$ 1,99', en: '$1.99', es: 'US$ 1.99' },
   capGratis: 1,                                          // história liberada até este capítulo
   gratisPorGrupo: 3                                      // itens liberados em cada lista
 };
@@ -1678,7 +1956,7 @@ function desenhar(manter) {
   $('#limpa').hidden = !ui.q;
   window.scrollTo(0, manter ? y : 0);
   paralaxe();
-  if (MAPA && ui.aba === 'mundo' && !busca) enquadrar(caixaDe(focoDe(REG.get(ui.mapa.sel) || null)));
+  if (MAPA && ui.aba === 'mundo' && !busca) mapaDepois(); else if (ui.mapa.cheio) telaCheiaMapa(false);
   if (!entrou) { entrou = true; setTimeout(() => document.body.classList.add('ja'), 1700); }
 }
 function abrirAtual() {
@@ -1736,6 +2014,10 @@ document.addEventListener('click', e => {
     case 'limpar': ui.q = ''; $('#busca').value = ''; desenhar(false); break;
     case 'folha': abrirFolha(id); break;
     case 'reg': irRegiao(id); desenhar(true); break;
+    case 'mzoom': zoomMapa(id > 0 ? 1.8 : 1 / 1.8, null, null, true); break;
+    case 'mtudo': enquadrar(caixaDe(null)); break;
+    case 'mcheio': telaCheiaMapa(!ui.mapa.cheio); desenhar(true); break;
+    case 'mlista': { telaCheiaMapa(false); desenhar(true); const el = $('.mapa-t'); if (el) el.scrollIntoView({ block: 'start', behavior: semMov ? 'auto' : 'smooth' }); break; }
     case 'mchip': ui.mapa.aba = id; ui.mapa.lim = 40; desenhar(true); break;
     case 'maisreg': ui.mapa.lim += 60; desenhar(true); break;
     case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' && !ui.q ? desenhar(false) : ir('mundo'); } break; }
@@ -1758,6 +2040,7 @@ document.addEventListener('submit', e => { if (e.target.dataset.f === 'chave') {
 document.addEventListener('keydown', e => {
   if (tut.on) { if (e.key === 'Escape') fecharTutorial(); else if (e.key === 'ArrowRight') passoTutorial(1); else if (e.key === 'ArrowLeft') passoTutorial(-1); return; }
   if (e.key === 'Escape' && ui.folha) fecharFolha();
+  else if (e.key === 'Escape' && ui.mapa.cheio) { telaCheiaMapa(false); desenhar(true); }
 });
 // no tutorial, arrastar para o lado troca de passo
 $('#tut').addEventListener('pointerdown', e => { tut.x0 = e.clientX; });
@@ -1804,6 +2087,9 @@ Promise.all([L === 'pt' ? carregar('guia.json') : carregar(`guia.${L}.json`).cat
   F = frente(); abrirAtual(); desenhar(false);
   ligarNuvem();
   chegada();
+  // a geografia do mapa chega depois, sem segurar a abertura do app; as letras do canvas esperam a fonte
+  if (MAPA) carregar('mapa-base.json').then(b => { prepararBase(b); if (BASE && vbAtual && ui.aba === 'mundo') pintarMapa(vbAtual); }).catch(() => {});
+  if (document.fonts && document.fonts.load) Promise.all(['700 12px "Barlow Condensed"', '700 12px Barlow', '600 12px Barlow'].map(f => document.fonts.load(f))).then(() => { if (vbAtual && ui.aba === 'mundo') pintarMapa(vbAtual); }).catch(() => {});
 }).catch(() => { $('#conteudo').innerHTML = `<div class="wasted"><b>${esc(t('seDeuMal'))}</b><p>${esc(t('erroDados'))}</p></div>`; });
 })();
 </script>
