@@ -2686,9 +2686,13 @@ Promise.all([L === 'pt' ? carregar('guia.json') : carregar(`guia.${L}.json`).cat
 <script>
 if ('serviceWorker' in navigator) {
   const tinha = !!navigator.serviceWorker.controller;
-  let recarregou = false;
+  let recarregou = false, reg = null, ult = 0;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && !recarregou) { recarregou = true; location.reload(); } });
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  const procura = () => { if (!reg || !navigator.onLine || Date.now() - ult < 60000) return; ult = Date.now(); reg.update().catch(() => {}); };
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(r => { reg = r; ult = Date.now(); }).catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') procura(); });
+  window.addEventListener('online', procura);
+  setInterval(procura, 30 * 60000);
 }
 </script><style>
 .inst { position: fixed; left: 12px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); z-index: 45; max-width: 520px; margin: 0 auto;
