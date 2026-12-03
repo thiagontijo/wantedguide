@@ -1225,7 +1225,7 @@ function linha(x, o = {}) {
   const { it, g } = x;
   const chk = g.checavel !== false, ok = chk && feito(it.id), tr = !livre(x);
   const ptn = nomePt() && it.np;
-  const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) && !quaseIgual(it.n, it.np) ? (ptn ? it.n : it.np) : '';
+  const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) && !quaseIgual(it.n, it.np) ? (ptn ? it.n : L === 'pt' ? it.np : '') : '';   // no app em inglês ou espanhol o nome em português só aparece se a pessoa disser que joga em português
   const q = ['jason', 'lucia', 'ambos'].includes(norm(it.quem)) ? norm(it.quem) : '';
   const tags = [];
   if (it.quem) tags.push([q, it.quem]);
@@ -1305,7 +1305,7 @@ function tile(x) {
 // Missão: no alto dá para andar pela ordem e abrir a lista; primeiro vem como e quando ela começa.
 function vPagina(x) {
   const { it, g } = x, id = esc(it.id), missao = g.tipo === 'missao', chk = g.checavel !== false, ok = chk && feito(it.id), src = fotoItem(it);
-  const outro = COM_ORIGINAL.has(g.tipo) && it.np && !quaseIgual(it.n, it.np) ? (nomePt() ? it.n : it.np) : '';
+  const outro = COM_ORIGINAL.has(g.tipo) && it.np && !quaseIgual(it.n, it.np) ? (nomePt() ? it.n : L === 'pt' ? it.np : '') : '';
   const longe = it.cap == null || it.cap > F.cap;
   const esconde = st.cfg.spoiler && !ui.rev.has(it.id) && ((it.sp && longe) || (missao && (it.cap || 0) > F.cap));
   const i = missao ? MISSOES.findIndex(m => m.it === it) : -1, ant = i > 0 ? MISSOES[i - 1] : null, prox = i >= 0 ? MISSOES[i + 1] : null;
@@ -2175,7 +2175,7 @@ const LOJA = {
   url: '',                                               // endereço do checkout
   tipo: '',                                              // qual loja confere a chave (ver CONFERE)
   produto: '',                                           // código do produto na loja
-  preco: { pt: 'US$ 2,99', en: '$2.99', es: 'US$ 2.99' },
+  preco: { pt: 'US$ 1,99', en: '$1.99', es: 'US$ 1.99' },
   capGratis: 1,                                          // história liberada até este capítulo
   gratisPorGrupo: 3                                      // itens liberados em cada lista
 };
