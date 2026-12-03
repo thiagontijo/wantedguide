@@ -604,6 +604,10 @@ main { padding-block: 0 56px; }
 .pag-b { display: grid; gap: 12px; margin-top: 18px; }
 .pag-ok { min-height: 66px; font-size: 22px; }
 .pag-ok svg { stroke: currentColor; }
+.pag-topo { display: flex; gap: 10px; margin: 2px 0 16px; }
+.pag-topo > button { flex: 1; width: auto; min-width: 0; margin: 0; min-height: 56px; font-size: 19px; }
+.pag-topo .pag-ok2 svg { stroke: currentColor; }
+.pag-topo .pag-des { flex: 0 0 auto; padding: 0 18px; }
 .pag-b .btn-l { justify-self: start; }
 .btn-mapa { min-height: 60px; font-size: 21px; }
 .btn-feito { min-height: 60px; font-size: 21px; background: rgba(255, 255, 255, .16); }
@@ -1322,6 +1326,14 @@ function vPagina(x) {
   const tags = [curto ? it.onde : '', it.tv ? t('tv_' + it.tv) : '', it.quem, it.opc ? t('opcional') : '', it.seg ? t('secreta') : ''].filter(Boolean);
   if (tags.length) h += `<p class="tags">${tags.map(v => `<span class="tag">${esc(v)}</span>`).join('')}</p>`;
   if (esconde) return h + `<section class="papel"><button class="btn-s" data-a="rev" data-id="${id}">${esc(t('spoiler'))}</button></section></article>`;
+  // missão: os botões de feita / desfazer também no alto, logo abaixo do nome (mais fácil de alcançar com o jogo rodando)
+  if (missao && chk) {
+    h += '<div class="pag-topo">';
+    if (!ok) h += `<button class="btn-mapa pag-ok2" data-a="${prox ? 'passofeita' : 'chk'}" data-id="${id}">${CHECK}${esc(t(prox ? 'passoFeita' : 'marcar'))}</button>`;
+    else h += `<button class="btn-feito is-on pag-des" data-a="chk" data-id="${id}" aria-pressed="true">${CHECK}${esc(t('desfazer'))}</button>`
+      + (prox ? `<button class="btn-mapa pag-ok2" data-a="passoir" data-id="${esc(prox.it.id)}">${esc(t('passoProxC'))} ›</button>` : '');
+    h += '</div>';
+  }
   const bloco = (cl, tit, corpo) => (corpo ? `<section class="papel${cl ? ' ' + cl : ''}">${tit ? `<h2>${esc(tit)}</h2>` : ''}${corpo}</section>` : '');
   const txt = v => `<p>${esc(citar(v, it))}</p>`;
   const ps = it.como ? passos(citar(it.como, it)) : [];
