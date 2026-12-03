@@ -11,7 +11,7 @@
   --cor: var(--agua); --cor2: var(--rosa);
   --f-disp: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
   --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --r: 18px; --topo: 66px;
+  --r: 18px; --topo: 74px;
   --painel: inset 0 1px 0 rgba(255, 255, 255, .1), 0 14px 34px rgba(0, 0, 0, .42);
   color-scheme: dark;
 }
@@ -46,16 +46,17 @@ a { color: #8fdcff; }
 .top::before { content: ""; position: absolute; inset: 0 0 -18px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .25s; background: linear-gradient(180deg, rgba(8, 7, 15, .96) 0%, rgba(8, 7, 15, .86) 58%, rgba(8, 7, 15, 0) 100%); }
 .rolou .top::before { opacity: 1; }
 .hud { display: flex; gap: 10px; align-items: center; padding-block: 10px; }
-.hud input { flex: 1; min-width: 0; height: 46px; border: 1px solid var(--linha2); border-radius: 999px; background-color: rgba(20, 18, 34, .6); color: var(--ink); padding: 0 16px 0 44px; font: 500 16px/1 var(--f-body); -webkit-appearance: none; appearance: none;
+.hud input { flex: 1; min-width: 0; height: 54px; border: 1px solid var(--linha2); border-radius: 999px; background-color: rgba(20, 18, 34, .6); color: var(--ink); padding: 0 16px 0 50px; font: 500 18px/1 var(--f-body); -webkit-appearance: none; appearance: none;
   -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 15px 50%; background-size: 18px; }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 17px 50%; background-size: 21px; }
 .hud input::placeholder { color: rgba(255, 255, 255, .7); }
 .hud input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .hud input:focus { outline: 0; border-color: var(--cor); box-shadow: 0 0 0 3px rgba(92, 200, 255, .3); }
-.limpa { flex: none; height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #ffffff; color: var(--tinta); font: 700 16px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.hud-v { flex: none; height: 54px; padding: 0 16px 0 12px; border: 1.5px solid var(--linha2); border-radius: 999px; background: rgba(20, 18, 34, .82); color: #ffffff; font: 700 18px/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.limpa { flex: none; height: 54px; padding: 0 20px; border: 0; border-radius: 999px; background: #ffffff; color: var(--tinta); font: 700 16px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
 .stars { font-size: 16px; line-height: 1; letter-spacing: 2px; color: rgba(255, 255, 255, .3); white-space: nowrap; }
 .stars b { font-weight: 400; color: var(--ouro); text-shadow: 0 0 10px rgba(255, 194, 71, .7); }
-body[data-aba="inicio"] .hud .stars { display: none; }
+.hud .stars { display: none; }   /* leitura fácil: a barra de cima é só a busca; as estrelas ficam na capa do início */
 .limpa:not([hidden]) + .stars { display: none; }   /* buscando: as estrelas saem e a busca ganha espaço para o texto */
 .aviso { padding-block: 0 10px; color: #ffb3ba; font-size: 14px; }
 
@@ -63,7 +64,7 @@ body[data-aba="inicio"] .hud .stars { display: none; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
 .tabs .wrap { pointer-events: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-radius: 24px; max-width: 520px; background: rgba(14, 12, 26, .82); border: 1px solid var(--linha);
   -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 16px 40px rgba(0, 0, 0, .6); }
-.tab { position: relative; background: none; border: 0; border-radius: 18px; display: grid; justify-items: center; gap: 4px; padding: 8px 0 7px; color: var(--ink3); font: 700 12.5px/1 var(--f-disp); letter-spacing: .07em; text-transform: uppercase; }
+.tab { position: relative; background: none; border: 0; border-radius: 18px; display: grid; justify-items: center; gap: 4px; padding: 8px 0 7px; color: var(--ink3); font: 700 13.5px/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; }
 .tab .ic svg { display: block; width: 23px; height: 23px; }
 .tab[aria-current="page"] { color: var(--c); background: rgba(255, 255, 255, .07); }
 .tab[aria-current="page"] .ic svg { filter: drop-shadow(0 0 7px var(--c)); }
@@ -77,14 +78,14 @@ main > .vazio { margin-top: 12px; }
 .app-h { padding: 18px 2px 14px; }
 .app-h .linha1 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .app-h h1 { min-width: 0; font: italic 800 42px/1 var(--f-disp); text-transform: uppercase; color: #ffffff; overflow-wrap: anywhere; }
-.ferr { display: flex; gap: 6px; align-items: center; overflow-x: auto; margin: 0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 2px var(--gr) 12px var(--gl); scrollbar-width: none; }
+.ferr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 2px var(--gr) 12px var(--gl); scrollbar-width: none; }
 .ferr::-webkit-scrollbar { display: none; }
 .chips { display: contents; }
-.sep { flex: none; width: 1px; height: 22px; margin: 0 4px; background: var(--linha2); }
+.sep { display: none; }
 .h2 { display: flex; align-items: center; gap: 10px; font: italic 800 28px/1.05 var(--f-disp); letter-spacing: .01em; text-transform: uppercase; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
 .h2::before { content: ""; flex: none; width: 6px; height: 22px; border-radius: 2px; background: linear-gradient(180deg, var(--cor), var(--cor2)); transform: skewX(-12deg); box-shadow: 0 0 12px var(--cor); }
-.h3 { font: 700 14px/1.15 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin: 18px 4px 8px; }
-.mut { color: var(--ink2); font-size: 15px; }
+.h3 { font: 700 16.5px/1.15 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin: 18px 4px 8px; }
+.mut { color: var(--ink2); font-size: 16.5px; }
 .vazio { color: var(--ink2); padding: 16px; background: var(--vidro); border: 1px solid var(--linha); border-radius: var(--r); }
 .grana { font: 700 15px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bar { display: block; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .14); }
@@ -99,7 +100,7 @@ main > .vazio { margin-top: 12px; }
 .cena::after { content: ""; position: absolute; inset: 0; }
 .ph { position: absolute; inset: 0; background: center / cover no-repeat; }
 .cena .ph { will-change: transform; transform-origin: 50% 45%; }
-.capa { height: 470px; height: clamp(340px, calc(100svh - 236px), 640px); padding: calc(var(--topo) + env(safe-area-inset-top, 0px) + 14px) var(--gr) 0 var(--gl); }
+.capa { height: 300px; height: clamp(290px, 37svh, 330px); padding: calc(var(--topo) + env(safe-area-inset-top, 0px) + 14px) var(--gr) 0 var(--gl); }
 .capa .ph { background-position: 50% 55%; }
 .capa .cena::after { background: linear-gradient(180deg, rgba(8, 7, 15, .5) 0%, rgba(8, 7, 15, 0) 36%, rgba(8, 7, 15, 0) 72%, rgba(8, 7, 15, .5) 100%); }
 .logo { font: italic 800 clamp(58px, 18.5vw, 86px)/.84 var(--f-disp); letter-spacing: -.01em; text-transform: uppercase; }
@@ -201,41 +202,101 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .mais-link { justify-self: start; border: 0; background: none; padding: 10px 2px 4px; font: 700 16px/1 var(--f-disp); letter-spacing: .06em; color: var(--cor); text-transform: uppercase; }
 
 /* Filtros e grupos */
-.chip { flex: none; min-height: 40px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(15, 13, 27, .62); padding: 8px 15px; color: var(--ink2); font: 700 15px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.chip { flex: none; min-height: 48px; border: 1.5px solid var(--linha2); border-radius: 999px; background: rgba(28, 25, 46, .78); padding: 10px 18px; color: #ffffff; font: 700 18px/1 var(--f-disp); letter-spacing: .04em; text-transform: uppercase; }
 .chip.is-on { background: var(--cor); border-color: var(--cor); color: var(--tinta); }
 .chip-f::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 2px solid currentColor; border-radius: 50%; vertical-align: -1px; }
 .chip-f.is-on { background: #ffffff; border-color: #ffffff; }
 .chip-f.is-on::before { background: currentColor; }
 .grp { margin-top: 12px; scroll-margin-top: 84px; border-radius: var(--r); background: var(--vidro); border: 1px solid var(--linha); box-shadow: var(--painel); overflow: hidden; }
-.grp-h { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; width: 100%; background: none; border: 0; padding: 16px 16px 15px; text-align: left; }
-.grp-t { min-width: 0; font-weight: 700; font-size: 17.5px; line-height: 1.2; overflow-wrap: anywhere; }
-.grp-t small { display: block; margin-top: 3px; font-weight: 500; font-size: 13.5px; color: var(--ink3); }
-.grp-n { font: 700 15px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grp-h { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; width: 100%; background: none; border: 0; padding: 18px 16px 17px; text-align: left; }
+.grp-t { min-width: 0; font-weight: 700; font-size: 20.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.grp-t small { display: block; margin-top: 4px; font-weight: 500; font-size: 15.5px; color: var(--ink3); }
+.grp-n { font: 700 17.5px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .is-full > .grp-h .grp-n { color: var(--verde); }
 .is-full > .grp-h .grp-n::before { content: "✓ "; }
 .grp-h .bar { grid-column: 1 / -1; height: 5px; }
 .is-open > .grp-h { border-bottom: 1px solid var(--linha); background: rgba(255, 255, 255, .04); }
 .grp-b { display: grid; gap: 0; padding: 4px 0 8px; }
-.grp-s { color: var(--ink2); font-size: 15px; padding: 12px 16px 6px; }
-.nota { color: #ffb480; font-size: 14.5px; padding: 8px 16px; }
-.sec { font: 700 14px/1.1 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--cor); padding: 18px 16px 4px; }
+.grp-s { color: var(--ink2); font-size: 17px; padding: 12px 16px 6px; }
+.nota { color: #ffb480; font-size: 16px; padding: 8px 16px; }
+.sec { font: 700 16.5px/1.1 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--cor); padding: 18px 16px 4px; }
+
+/* Grade de capas (listas) e de miniaturas (itens): imagem em cima, nome embaixo */
+.grade-g, .grade-i { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grade-g { margin-top: 12px; }
+.grade-i { padding: 12px; }
+.gcapa, .tile-i { display: grid; align-content: start; min-width: 0; padding: 0 0 13px; text-align: left; background: var(--vidro); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: var(--painel); overflow: hidden; }
+.tile-i { background: rgba(255, 255, 255, .05); box-shadow: none; }
+.gcapa-i, .tile-f { position: relative; display: block; background: #17152b; }
+.gcapa-i { aspect-ratio: 4 / 3; } .tile-f { aspect-ratio: 1 / 1; }
+.gcapa-i img, .tile-f img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gcapa b, .tile-i b { padding: 11px 12px 0; font-weight: 700; font-size: 18.5px; line-height: 1.2; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.gcapa-n { padding: 6px 12px 0; font: 700 16.5px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.gcapa.is-full .gcapa-n { color: var(--verde); }
+.gcapa .bar { margin: 9px 12px 0; height: 5px; }
+.tile-s { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 7, 15, .78); color: var(--ouro); }
+.tile-s svg { width: 16px; height: 16px; stroke: currentColor; }
+.tile-s.ok { background: var(--verde); color: var(--tinta); }
+.tile-i.is-trava b { color: var(--ink2); }
+.tile-i.is-done b { color: var(--ink3); }
+.grp.sozinho { margin-top: 12px; }
+.mapa-v.volta-g { margin: 0 0 12px; min-height: 48px; padding: 8px 20px 8px 14px; font-size: 18px; }
+.volta-g + .btn-mapa { margin: 0 0 12px; }
+.folha-foto { display: block; width: 100%; max-height: 44svh; object-fit: cover; border-radius: 16px; margin: 0 0 14px; }
+.folha .det { background: none; padding: 0; margin-top: 14px; }
+.btn-feito { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; margin-top: 10px; border: 1.5px solid var(--linha2); border-radius: 16px; background: rgba(255, 255, 255, .06); color: #ffffff; font: 700 19px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.btn-feito svg { width: 20px; height: 20px; stroke: currentColor; }
+.btn-feito.is-on { background: var(--verde); border-color: var(--verde); color: var(--tinta); }
+
+/* Missões passo a passo */
+.passo-h { padding-top: 6px; }
+.passo-n { font: 700 16.5px/1.2 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--cor); margin-bottom: 8px; }
+.passo-h h1 { font-size: 38px; }
+.passo-h .mut { margin-top: 6px; }
+.passo-d { font-size: 19px; line-height: 1.5; color: var(--ink2); margin: 0 2px 14px; max-width: 68ch; }
+.passo-c { margin-top: 12px; font-size: 18.5px; line-height: 1.5; display: grid; gap: 10px; }
+.passo-c h2 { font: 700 17px/1.2 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--cor); }
+.passo-c p { max-width: 68ch; overflow-wrap: anywhere; }
+.passo-c .btn-l { justify-self: start; }
+.passo-p { border-color: var(--linha2); }
+.passo-p .passos { margin-top: 2px; gap: 14px; }
+.passo-a { border-color: rgba(212, 42, 69, .7); background: rgba(212, 42, 69, .14); }
+.passo-a h2 { color: #ff9aa8; }
+.passo-b { display: grid; gap: 12px; margin-top: 18px; }
+.passo-ok { min-height: 62px; font-size: 21px; }
+.passo-ok svg { stroke: currentColor; }
+.passo-l { display: flex; justify-content: space-between; gap: 10px; }
+/* Tela inicial: ícones do jogo; e o item procurado no mapa */
+.icones { margin-top: 14px; }
+.gcapa-n svg { width: 15px; height: 15px; margin-right: 5px; vertical-align: -2px; }
+.bloco.b0 { margin-top: 6px; }
+.alvo { margin-top: 12px; border-color: var(--cor); display: grid; gap: 10px; }
+.alvo-r { display: flex; align-items: center; gap: 8px; font: 700 17px/1 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--cor); }
+.alvo-r svg { width: 20px; height: 20px; }
+.alvo-l { font-size: 18px; line-height: 1.45; }
 
 /* Linha de item */
 .item { position: relative; background: var(--vidro); border: 1px solid var(--linha); border-radius: 16px; box-shadow: var(--painel); }
 .grp-b .item { background: none; border: 0; border-top: 1px solid var(--linha); border-radius: 0; box-shadow: none; }
 .grp-b .item:first-child { border-top: 0; }
-.row { display: flex; align-items: stretch; min-height: 60px; }
+.row { display: flex; align-items: stretch; min-height: 72px; }
 .blip { flex: none; width: 48px; display: grid; justify-items: center; align-content: start; padding-top: 16px; }
 .blip b { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #171527; color: #ffffff; border: 2px solid var(--linha2); font: 700 14px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
 .q-jason .blip b { border-color: var(--ceu); }
 .q-lucia .blip b { border-color: var(--rosa); }
 .q-ambos .blip b { border-color: var(--ouro); }
-.row-b { flex: 1; min-width: 0; display: grid; gap: 3px; align-content: center; background: none; border: 0; text-align: left; padding: 12px 4px 12px 16px; }
+.row-b { flex: 1; min-width: 0; display: grid; gap: 4px; align-content: center; background: none; border: 0; text-align: left; padding: 14px 4px 14px 16px; }
 .blip + .row-b { padding-left: 2px; }
+/* miniatura do item (carros raros, criaturas): tocar nela leva ao lugar no mapa */
+.row-th { flex: none; align-self: center; position: relative; width: 66px; height: 66px; margin-left: 12px; padding: 0; border: 1px solid var(--linha2); border-radius: 13px; overflow: hidden; background: #000; }
+.row-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.row-th i { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; display: grid; place-items: center; background: var(--cor); color: var(--tinta); border-radius: 9px 0 0 0; }
+.row-th i svg { width: 14px; height: 14px; }
+.row-th + .row-b { padding-left: 12px; }
 .row-b:disabled { cursor: default; color: inherit; opacity: 1; }
-.row-t { font-weight: 600; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
-.row-alt { font-size: 14.5px; color: var(--ink2); overflow-wrap: anywhere; }
-.row-m { font-size: 14px; line-height: 1.3; color: var(--ink3); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.row-t { font-weight: 600; font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.row-alt { font-size: 16px; color: var(--ink2); overflow-wrap: anywhere; }
+.row-m { font-size: 16px; line-height: 1.3; color: var(--ink3); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .chk { flex: none; width: 60px; display: grid; place-items: center; background: none; border: 0; padding: 0; }
 .chk i { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); display: grid; place-items: center; background: rgba(255, 255, 255, .05); }
 .chk svg { width: 17px; height: 17px; opacity: 0; stroke: var(--tinta); }
@@ -245,7 +306,7 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .is-pop .chk i { animation: pop .3s ease-out; }
 @keyframes pop { 0% { transform: scale(.5); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.tag { font: 700 12.5px/1 var(--f-disp); letter-spacing: .07em; text-transform: uppercase; padding: 4px 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: var(--ink2); }
+.tag { font: 700 14px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: var(--ink2); }
 .tag-seg { background: rgba(255, 138, 61, .2); color: #ffbe94; }
 .tag-rumor { background: rgba(185, 140, 255, .2); color: #d9c4ff; }
 .tag-jason { background: rgba(92, 200, 255, .18); color: #a5e0ff; }
@@ -253,11 +314,16 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .tag-ambos { background: rgba(255, 194, 71, .2); color: #ffd98c; }
 .tag-warn { background: #d42a45; color: #ffffff; }
 .is-ab > .row { background: rgba(255, 255, 255, .05); }
-.det { position: relative; z-index: 1; display: grid; gap: 10px; background: rgba(255, 255, 255, .05); padding: 4px 16px 16px; font-size: 15.5px; overflow-wrap: anywhere; color: var(--ink); }
+.det { position: relative; z-index: 1; display: grid; gap: 14px; background: rgba(255, 255, 255, .05); padding: 6px 16px 18px; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; color: var(--ink); }
 .item.is-ab { overflow: hidden; }
 .det p { max-width: 68ch; white-space: pre-line; }
-.det b { display: block; font: 700 13px/1.3 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--cor); }
-.src { font-size: 13.5px; color: var(--ink3); }
+.det b { display: block; margin-bottom: 3px; font: 700 16px/1.3 var(--f-disp); letter-spacing: .1em; text-transform: uppercase; color: var(--cor); }
+.btn-mapa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 4px; border: 0; border-radius: 16px; background: var(--cor); color: var(--tinta); font: 700 20px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.btn-mapa svg { width: 22px; height: 22px; }
+.passos { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: p; display: grid; gap: 12px; max-width: 68ch; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 11px; align-items: start; }
+.passos li::before { content: counter(p); width: 32px; height: 32px; border-radius: 50%; background: var(--cor); color: var(--tinta); font: 700 18px/32px var(--f-disp); text-align: center; }
+.src { font-size: 15px; color: var(--ink3); }
 .btn-s { display: inline-block; justify-self: start; border: 0; border-radius: 999px; background: #ffffff; padding: 10px 17px; color: var(--tinta); font: 700 15px/1.2 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 /* Rota ligando as missões */
 .rota { display: grid; }
@@ -362,8 +428,8 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .aimle img { display: block; height: 30px; width: auto; }
 .toast { position: fixed; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); z-index: 70; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: #ffffff; color: var(--tinta); font: 700 15px/1.2 var(--f-body); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); overflow-wrap: anywhere; }
 .det-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-.btn-l { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #ffffff; font: 700 15px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
-.btn-l svg { width: 17px; height: 17px; }
+.btn-l { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border: 1px solid var(--linha2); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #ffffff; font: 700 17px/1 var(--f-disp); letter-spacing: .06em; text-transform: uppercase; }
+.btn-l svg { width: 19px; height: 19px; }
 
 /* Mapa de Leonida: a geografia de verdade (costa, ilhas, ruas, bairros) pintada num canvas, no estilo de um atlas de estrada:
    mar turquesa, terra verde, cidade cinza, ruas brancas. Nomes e marcadores também saem no canvas; os botões são da página. */
@@ -395,7 +461,7 @@ html.sem-rolar .top { z-index: 56; }
 .mapa-h.is-cheio .mapa-x { top: calc(66px + env(safe-area-inset-top, 0px)); }
 .acha-s { margin-top: 10px; color: var(--ink2); }
 .mapa-t h1.acha-t { font-size: clamp(30px, 9.4vw, 46px); line-height: .96; }   /* o texto da busca pode ser comprido: letra um pouco menor que a do nome de um lugar */
-.chip svg { width: 15px; height: 15px; margin: -2px 5px -2px -2px; vertical-align: middle; }
+.chip svg { width: 18px; height: 18px; margin: -2px 5px -2px -2px; vertical-align: middle; }
 .chip-a.is-on { background: var(--ouro); border-color: var(--ouro); color: var(--tinta); }
 .acha-b { margin-top: 12px; }
 .k-rosa { --k: var(--rosa); } .k-agua { --k: var(--agua); } .k-ouro { --k: var(--ouro); } .k-roxo { --k: var(--roxo); } .k-lima { --k: var(--lima); } .k-ceu { --k: var(--ceu); } .k-laranja { --k: var(--laranja); }
@@ -451,20 +517,136 @@ html.sem-rolar .top { z-index: 56; }
   .fone { max-width: 780px; }
   .tabs { width: 560px; }
 }
+
+/* ===================== LEITURA FÁCIL (03/12/2026) =====================
+   Pedido do Thiago: telas mais claras, letra maior, abas no topo, Voltar bem visível e cada item na sua página.
+   Este bloco vem por último e vale sobre o que está acima. */
+:root { --bg: #2b1d50; --vidro: rgba(58, 40, 102, .86); --vidro2: rgba(255, 255, 255, .12); --linha: rgba(255, 255, 255, .22); --linha2: rgba(255, 255, 255, .45);
+  --ink2: rgba(255, 255, 255, .93); --ink3: rgba(255, 255, 255, .78); --topo: 148px; --papel: #fff7ec; --papel-ink: #1e1636; --rotulo: #ffe08a; }
+body { font-size: 18px; }
+.fundo::after { background: linear-gradient(180deg, rgba(43, 29, 80, .12) 0%, rgba(43, 29, 80, .38) 45%, rgba(43, 29, 80, .66) 100%); }
+@media (min-width: 860px) { .fone { background: rgba(43, 29, 80, .3); } }
+body::before { background: rgba(43, 29, 80, .6); }
+
+/* barra de cima: Voltar branco, busca e, embaixo, as cinco abas sempre à vista */
+.top::before { opacity: 1; background: linear-gradient(180deg, rgba(43, 29, 80, .96) 0%, rgba(43, 29, 80, .9) 74%, rgba(43, 29, 80, 0) 100%); }
+.hud { padding-block: 10px 8px; }
+.hud-v { height: 56px; padding: 0 18px 0 14px; border: 0; background: #ffffff; color: var(--tinta); font: 700 20px/1 var(--f-disp); letter-spacing: .03em; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hud input { height: 56px; background-color: rgba(255, 255, 255, .16); border-color: var(--linha2); font-size: 19px; }
+.hud input::placeholder { color: rgba(255, 255, 255, .85); }
+.tabs { position: static; padding: 0 0 10px; pointer-events: auto; z-index: auto; }
+.tabs .wrap { pointer-events: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding-top: 0; padding-bottom: 0; border: 0; border-radius: 0; max-width: 540px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tab { gap: 4px; padding: 8px 0 7px; border: 1.5px solid var(--linha2); border-radius: 14px; background: rgba(255, 255, 255, .14); color: #ffffff; font: 700 15px/1 var(--f-disp); letter-spacing: .02em; }
+.tab .ic svg { width: 24px; height: 24px; }
+.tab[aria-current="page"] { background: #ffffff; border-color: #ffffff; color: var(--tinta); }
+.tab[aria-current="page"] .ic svg { filter: none; }
+.tab[aria-current="page"]::before { display: none; }
+@media (min-width: 860px) { .tabs { left: auto; right: auto; width: auto; transform: none; bottom: auto; } }
+main { padding-block: 0 56px; }
+.toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.desfaz { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+.banner { height: 300px; }
+.capa { height: 340px; height: clamp(330px, 41svh, 360px); }
+.logo { font-size: clamp(46px, 14vw, 62px); }
+.mapa-h { margin-top: 0; border-radius: var(--r); }
+
+/* tela inicial: a caixa do progresso vem depois dos ícones, sem subir em cima deles */
+.icones + .prog { margin-top: 16px; }
+.prog { background: var(--vidro); }
+
+/* listas: letra maior e seta mostrando que a linha abre uma página */
+.grp-t { font-size: 21.5px; }
+.grp-s { font-size: 19px; line-height: 1.5; color: #ffffff; }
+.sec, .h3 { font-size: 18px; color: var(--rotulo); }
+.mut { font-size: 18px; }
+.row { min-height: 78px; }
+.row-b:not(:disabled) { position: relative; padding-right: 30px; }
+.row-b:not(:disabled)::after { content: "›"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 400 30px/1 var(--f-body); color: var(--ink3); }
+.row-t { font-size: 20.5px; }
+.row-alt, .row-m { font-size: 17px; }
+.tag { font-size: 15px; background: rgba(255, 255, 255, .18); color: #ffffff; }
+.gcapa b, .tile-i b { font-size: 19.5px; }
+.gcapa-n { font-size: 17px; color: var(--ink2); }
+.chip { font-size: 19px; min-height: 50px; background: rgba(255, 255, 255, .14); }
+.btn-l { min-height: 50px; font-size: 18px; background: rgba(255, 255, 255, .14); border-color: var(--linha2); }
+.info-b { margin: 12px 16px 4px; }
+.cem-o li { font-size: 18px; }
+
+/* página de um item: folhas claras com letra escura e grande */
+.pag { padding-top: 6px; }
+.pag-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 14px; }
+.pag-nav > :last-child { justify-self: end; }
+.pag-nav > :first-child { justify-self: start; }
+.pag-nav .btn-l { padding: 10px 12px; font-size: 17px; letter-spacing: .02em; white-space: nowrap; }
+.pag-nav .pag-lista { background: #ffffff; border-color: #ffffff; color: var(--tinta); }
+.pag-n { margin: 4px 2px 10px; font: 700 18px/1.25 var(--f-disp); letter-spacing: .08em; text-transform: uppercase; color: var(--rotulo); }
+.pag-foto { display: block; width: 100%; max-height: 46svh; object-fit: cover; border-radius: 18px; margin: 0 0 14px; border: 1px solid var(--linha2); }
+.pag-t { font: italic 800 clamp(38px, 11vw, 48px)/1 var(--f-disp); text-transform: uppercase; color: #ffffff; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); overflow-wrap: anywhere; }
+.pag-o { margin-top: 6px; font-size: 19px; color: var(--ink2); }
+.pag .tags { margin-top: 12px; }
+.papel { margin-top: 14px; padding: 18px; border-radius: 18px; background: var(--papel); color: var(--papel-ink); font-size: 21px; line-height: 1.55; font-weight: 500; display: grid; gap: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, .28); }
+.papel h2 { font: 800 20px/1.2 var(--f-disp); letter-spacing: .08em; text-transform: uppercase; color: #b3124f; }
+.papel p { max-width: 68ch; overflow-wrap: anywhere; }
+.papel .mut { color: #4b4363; }
+.papel-c { border-left: 8px solid #1c8fd6; }
+.papel-c h2 { color: #0f5f96; }
+.papel-p .passos { margin-top: 2px; gap: 16px; max-width: none; }
+.papel .passos li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.papel .passos li::before { width: 40px; height: 40px; background: #b3124f; color: #ffffff; font: 800 22px/40px var(--f-disp); }
+.papel-a { background: #fff0c9; border: 2px solid #e2a100; }
+.papel-a h2 { color: #8a5200; }
+.papel-g { background: #e3f9ec; }
+.papel-g h2 { color: #0b6e45; }
+.papel .btn-mapa { margin-top: 4px; }
+.papel .btn-s { background: var(--papel-ink); color: #ffffff; }
+.papel .fora { background: rgba(30, 22, 54, .08); border-color: rgba(30, 22, 54, .2); margin: 4px 0 0; }
+.papel .step button { border-color: rgba(30, 22, 54, .4); background: #ffffff; color: var(--papel-ink); }
+.pag-b { display: grid; gap: 12px; margin-top: 18px; }
+.pag-ok { min-height: 66px; font-size: 22px; }
+.pag-ok svg { stroke: currentColor; }
+.pag-b .btn-l { justify-self: start; }
+.btn-mapa { min-height: 60px; font-size: 21px; }
+.btn-feito { min-height: 60px; font-size: 21px; background: rgba(255, 255, 255, .16); }
+.folha-v { display: inline-flex; align-items: center; margin: 0 0 14px; }
+.folha-t { font-size: 38px; }
+.info-b { width: fit-content; }
+/* tela larga (computador): a mesma página com a letra um pouco maior */
+@media (min-width: 700px) {
+  .papel { font-size: 23px; }
+  .row-t { font-size: 22px; } .row-alt, .row-m { font-size: 18.5px; }
+  .gcapa b, .tile-i b { font-size: 21px; } .gcapa-n { font-size: 18px; }
+  .grp-s { font-size: 20.5px; }
+  .tab { font-size: 17px; padding: 10px 0 9px; } .tabs .wrap { max-width: 640px; }
+  .hud-v { font-size: 22px; } .hud input { font-size: 20px; }
+  .pag-nav .btn-l { font-size: 19px; }
+}
+.folha .papel:first-of-type { margin-top: 6px; }
+/* Capa de lista sem foto (coleções de veículos): a cor da coleção e o desenho do tipo de veículo */
+.gcapa-s { display: grid; place-items: center; background: linear-gradient(150deg, hsl(var(--h) 74% 52%), hsl(calc(var(--h) + 40) 78% 30%)); }
+.gcapa-s svg { width: 48%; height: auto; color: #ffffff; stroke-width: 1.5; filter: drop-shadow(0 3px 7px rgba(0, 0, 0, .3)); }
+/* Família de listas na página de um tipo: título, conta, resumo, os dois botões e as capas */
+.fam { margin-top: 26px; }
+.fam-n { margin-top: 8px; font: 700 18px/1.2 var(--f-disp); letter-spacing: .05em; color: var(--rotulo); }
+.fam-s { margin-top: 8px; font-size: 18px; line-height: 1.5; color: #ffffff; }
+.fam-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.gcapa-s { aspect-ratio: 16 / 10; }
+@media (min-width: 700px) { .fam .grade-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .fam .grade-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 
 <div class="fundo" aria-hidden="true"><i></i><i></i></div>
 <div class="fone">
 <header class="top">
   <div class="wrap hud">
+    <button class="hud-v" id="voltar" data-a="voltar" hidden></button>
     <input id="busca" type="search" placeholder="" aria-label="" autocomplete="off" enterkeyhint="search">
     <button class="limpa" id="limpa" data-a="limpar" hidden></button>
     <span class="stars" id="estrelas" aria-hidden="true"></span>
   </div>
+  <nav class="tabs" id="nav"><div class="wrap" id="abas"></div></nav>
   <p class="wrap aviso" id="aviso" role="status" hidden></p>
 </header>
 <main class="wrap" id="conteudo"><p class="vazio">…</p></main>
-<nav class="tabs" id="nav"><div class="wrap" id="abas"></div></nav>
 </div>
 <div class="faixa" id="faixa" role="status" hidden></div>
 <div class="desfaz" id="desfaz" role="status" hidden><p id="desfaz-t"></p><button type="button" data-a="desfazer" id="desfaz-b"></button></div>
@@ -613,9 +795,9 @@ Object.assign(TX.es, {
   termos: 'Términos, privacidad y reembolsos', produtoDa: 'Un producto de', fechar: 'Cerrar', ofertaP: 'Todo desbloqueado con un solo pago', maisCoisas: 'Más'
 });
 // textos do mapa (a aba "mundo" passa a se chamar Mapa)
-Object.assign(TX.pt, { mapaCredito: 'Desenho próprio, não oficial: as cores e o traço são do app, não do jogo. As divisas de condados e cidades são aproximadas.', mapaGeo: 'Geografia:', mapaMudou: ', simplificada e redesenhada.', mapaLugares: 'Posição dos lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arraste e aproxime o mapa. Toque num lugar para ver tudo o que tem lá.', mapaMais: 'Aproximar', mapaMenos: 'Afastar', mapaTudo: 'Ver Leonida inteira', mapaCheio: 'Mapa em tela cheia', mapaSair: 'Voltar', mapaLista: 'Ver a lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
-Object.assign(TX.en, { mapaCredito: 'Our own drawing, unofficial: the colours and line work are the app\'s, not the game\'s. County and city borders are approximate.', mapaGeo: 'Geography:', mapaMudou: ', simplified and redrawn.', mapaLugares: 'Place positions:', mundo: 'Map', noMundo: 'World', mapaDica: 'Drag and zoom the map. Tap a place to see everything in it.', mapaMais: 'Zoom in', mapaMenos: 'Zoom out', mapaTudo: 'See all of Leonida', mapaCheio: 'Full-screen map', mapaSair: 'Back', mapaLista: 'See the list', mapaRotulo: 'Map of Leonida', mundoLista: 'Missions and activities', verNoMapa: 'See on map', mostrarMais: 'Show more ({0})', nadaRegiao: 'Nothing here with that filter.', todaLeonida: 'Leonida' });
-Object.assign(TX.es, { mapaCredito: 'Dibujo propio, no oficial: los colores y el trazo son de la app, no del juego. Los límites de condados y ciudades son aproximados.', mapaGeo: 'Geografía:', mapaMudou: ', simplificada y redibujada.', mapaLugares: 'Posición de los lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arrastra y acerca el mapa. Toca un lugar para ver todo lo que hay.', mapaMais: 'Acercar', mapaMenos: 'Alejar', mapaTudo: 'Ver toda Leonida', mapaCheio: 'Mapa a pantalla completa', mapaSair: 'Volver', mapaLista: 'Ver la lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Misiones y actividades', verNoMapa: 'Ver en el mapa', mostrarMais: 'Mostrar más ({0})', nadaRegiao: 'Nada aquí con ese filtro.', todaLeonida: 'Leonida' });
+Object.assign(TX.pt, { comoPegar: 'Como pegar', quantoVale: 'Quanto vale', tv_c: 'Carro', tv_m: 'Moto', tv_s: 'Scooter', tv_p: 'Bicicleta', tv_b: 'Barco', tv_a: 'Aeronave', famListas: '{0} coleções', passoProxC: 'Próxima', passoComeca: 'Como e quando começa', comoFunciona: 'Como funciona', verItem: 'Abrir', voltarB: 'Voltar', passoT: 'Missões passo a passo', passoN: 'Missão {0} de {1}', passoSub: 'Próxima: {0}', passoAntes: 'Antes de começar', passoPassos: 'Passo a passo', passoFeita: 'Feita. Ir para a próxima', passoProx: 'Próxima missão', passoAnt: 'Anterior', passoPular: 'Pular', passoTodas: 'Lista de missões', passoTrava: 'Esta missão faz parte da versão completa.', passoFim: 'Você fechou todas as missões da história.', icoCem: 'Zerar 100%', icoCarros: 'Carros raros', icoArmas: 'Armas', icoJoias: 'Joias e roubos', icoRelogios: 'Relógios de luxo', mapaPergunta: 'O que você quer ver no mapa?', mapaOpTudo: 'Tudo', mapaOpDe: 'Tudo de {0}', mapaEscolha: 'Escolha a lista', aquiFica: 'Fica aqui', tambemAqui: 'Também neste lugar', mapaSemLista: 'Mostrar tudo no mapa', mapaCredito: 'Desenho próprio, não oficial: as cores e o traço são do app, não do jogo. As divisas de condados e cidades são aproximadas.', mapaGeo: 'Geografia:', mapaMudou: ', simplificada e redesenhada.', mapaLugares: 'Posição dos lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arraste e aproxime o mapa. Toque num lugar para ver tudo o que tem lá.', mapaMais: 'Aproximar', mapaMenos: 'Afastar', mapaTudo: 'Ver Leonida inteira', mapaCheio: 'Mapa em tela cheia', mapaSair: 'Voltar', mapaLista: 'Ver a lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
+Object.assign(TX.en, { comoPegar: 'How to get it', quantoVale: 'What it is worth', tv_c: 'Car', tv_m: 'Motorbike', tv_s: 'Scooter', tv_p: 'Bicycle', tv_b: 'Boat', tv_a: 'Aircraft', famListas: '{0} collections', passoProxC: 'Next', passoComeca: 'How and when it starts', comoFunciona: 'How it works', verItem: 'Open', voltarB: 'Back', passoT: 'Missions step by step', passoN: 'Mission {0} of {1}', passoSub: 'Next: {0}', passoAntes: 'Before you start', passoPassos: 'Step by step', passoFeita: 'Done. Go to the next one', passoProx: 'Next mission', passoAnt: 'Previous', passoPular: 'Skip', passoTodas: 'Mission list', passoTrava: 'This mission is part of the full version.', passoFim: 'You finished every story mission.', icoCem: 'Get 100%', icoCarros: 'Rare cars', icoArmas: 'Weapons', icoJoias: 'Jewels and robberies', icoRelogios: 'Luxury watches', mapaPergunta: 'What do you want to see on the map?', mapaOpTudo: 'Everything', mapaOpDe: 'Everything in {0}', mapaEscolha: 'Pick a list', aquiFica: 'It is here', tambemAqui: 'Also in this place', mapaSemLista: 'Show everything on the map', mapaCredito: 'Our own drawing, unofficial: the colours and line work are the app\'s, not the game\'s. County and city borders are approximate.', mapaGeo: 'Geography:', mapaMudou: ', simplified and redrawn.', mapaLugares: 'Place positions:', mundo: 'Map', noMundo: 'World', mapaDica: 'Drag and zoom the map. Tap a place to see everything in it.', mapaMais: 'Zoom in', mapaMenos: 'Zoom out', mapaTudo: 'See all of Leonida', mapaCheio: 'Full-screen map', mapaSair: 'Back', mapaLista: 'See the list', mapaRotulo: 'Map of Leonida', mundoLista: 'Missions and activities', verNoMapa: 'See on map', mostrarMais: 'Show more ({0})', nadaRegiao: 'Nothing here with that filter.', todaLeonida: 'Leonida' });
+Object.assign(TX.es, { comoPegar: 'Cómo conseguirlo', quantoVale: 'Cuánto vale', tv_c: 'Auto', tv_m: 'Moto', tv_s: 'Scooter', tv_p: 'Bicicleta', tv_b: 'Barco', tv_a: 'Aeronave', famListas: '{0} colecciones', passoProxC: 'Siguiente', passoComeca: 'Cómo y cuándo empieza', comoFunciona: 'Cómo funciona', verItem: 'Abrir', voltarB: 'Volver', passoT: 'Misiones paso a paso', passoN: 'Misión {0} de {1}', passoSub: 'Siguiente: {0}', passoAntes: 'Antes de empezar', passoPassos: 'Paso a paso', passoFeita: 'Hecha. Ir a la siguiente', passoProx: 'Siguiente misión', passoAnt: 'Anterior', passoPular: 'Saltar', passoTodas: 'Lista de misiones', passoTrava: 'Esta misión es parte de la versión completa.', passoFim: 'Cerraste todas las misiones de la historia.', icoCem: 'Lograr el 100%', icoCarros: 'Autos raros', icoArmas: 'Armas', icoJoias: 'Joyas y robos', icoRelogios: 'Relojes de lujo', mapaPergunta: '¿Qué quieres ver en el mapa?', mapaOpTudo: 'Todo', mapaOpDe: 'Todo de {0}', mapaEscolha: 'Elige la lista', aquiFica: 'Está aquí', tambemAqui: 'También en este lugar', mapaSemLista: 'Mostrar todo en el mapa', mapaCredito: 'Dibujo propio, no oficial: los colores y el trazo son de la app, no del juego. Los límites de condados y ciudades son aproximados.', mapaGeo: 'Geografía:', mapaMudou: ', simplificada y redibujada.', mapaLugares: 'Posición de los lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arrastra y acerca el mapa. Toca un lugar para ver todo lo que hay.', mapaMais: 'Acercar', mapaMenos: 'Alejar', mapaTudo: 'Ver toda Leonida', mapaCheio: 'Mapa a pantalla completa', mapaSair: 'Volver', mapaLista: 'Ver la lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Misiones y actividades', verNoMapa: 'Ver en el mapa', mostrarMais: 'Mostrar más ({0})', nadaRegiao: 'Nada aquí con ese filtro.', todaLeonida: 'Leonida' });
 // textos da lupa do mapa
 Object.assign(TX.pt, { buscaMapaPh: 'Buscar no mapa…', achaNoMapa: '{0} no mapa, em {1}', achaLugar1: '1 lugar', achaLugares: '{0} lugares', achaSem: 'Sem lugar no mapa ({0})', achaSemP: 'Não têm um lugar certo, ou os guias não dizem onde ficam.', achaNada: 'Nada no mapa com “{0}”.', achaTodos: 'Todos os achados', achaNome: 'Só os exatos · {0}', achaCita: 'Tudo que cita · {0}', achaVer: 'Ver no mapa · {0}', achaAqui: '{0} aqui', achaToque: 'Toque num número dourado para ver só os de lá.', achaLugaresT: 'Lugares com esse nome' });
 Object.assign(TX.en, { buscaMapaPh: 'Search the map…', achaNoMapa: '{0} on the map, in {1}', achaLugar1: '1 place', achaLugares: '{0} places', achaSem: 'No spot on the map ({0})', achaSemP: "They have no fixed spot, or the guides don't say where they are.", achaNada: 'Nothing on the map for “{0}”.', achaTodos: 'All results', achaNome: 'Exact only · {0}', achaCita: 'Everything that mentions it · {0}', achaVer: 'See on map · {0}', achaAqui: '{0} here', achaToque: 'Tap a gold number to see only the ones there.', achaLugaresT: 'Places with that name' });
@@ -772,6 +954,13 @@ ICO.mapa = svg('<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="
 ICO.mais = svg('<path d="M12 5v14M5 12h14"/>'); ICO.menos = svg('<path d="M5 12h14"/>');
 ICO.tudo = svg('<path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/>');
 ICO.cheio = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
+// Capa de uma coleção de veículos enquanto ela não tem foto: o desenho do tipo de veículo sobre a cor da coleção
+Object.assign(ICO, {
+  carro: svg('<path d="M2.5 15.5v-2.3c0-.8.5-1.5 1.3-1.7l2.4-.7 2-3.1c.4-.6 1-.9 1.7-.9h4.4c.6 0 1.2.3 1.6.8l2.5 3.2 1.9.5c.9.2 1.5 1 1.5 1.9v2.3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6M2.5 15.5H5M19 15.5h2.3M6.6 10.8h11"/>'),
+  moto: svg('<circle cx="5" cy="16.5" r="3"/><circle cx="19" cy="16.5" r="3"/><path d="M5 16.5l3-5.5h3.5l2 2.5h3.2M8 11H5.5M11.5 11l2-1.5h3l2.5 7M16.5 9.5l-1-2.5h-2M13.500 13.5l-2.500 3H8.200"/>'),
+  barco: svg('<path d="M3 15h18l-2.2 4.2a1.5 1.5 0 01-1.3.8H6.5a1.5 1.5 0 01-1.3-.8z"/><path d="M12 15V4l6 8h-6M12 6.5L7.5 12H12"/>'),
+  bici: svg('<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16L9 9h6l3.5 7M9 9l3.5 7h-7M12.5 16L15 9M8 7h2.5M14 7.5h2.5"/>')
+});
 const CADEADO = '<svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.2" width="10" height="6.8" rx="1.6"/><path d="M5.3 7V5.2a2.7 2.7 0 015.4 0V7"/></svg>';
 const CHAVE = 'guia-leonida:v1';
 
@@ -783,7 +972,7 @@ let F = null;                 // onde o jogador está (recalculado a cada desenh
 
 // Progresso. done[id] = +hora (feito) ou -hora (desmarcado); vale sempre o registro mais novo.
 const st = { done: {}, extra: {}, cfg: { spoiler: true, lang: 'en', t: 0 } };
-const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40, cheio: false, amplo: false } };
+const ui = { aba: 'inicio', q: '', falta: false, dobra: new Set(), open: new Set(), exp: new Set(), rev: new Set(), cem: new Set(), chip: {}, grupo: {}, ult: null, mapa: { sel: '', aba: 'tudo', lim: 40, cheio: false, amplo: false, grupo: '', aberto: false, op: '', item: '', veio: '' }, item: '', volta: null, manterQ: false, rolarSec: '' };   // item: o item que está aberto na página dele; volta: para onde o Voltar leva quando o item foi aberto do mapa ou da busca   // mapa.aberto: o mapa só aparece quando a pessoa pede; passo: a missão aberta no passo a passo   // grupo: a lista aberta em cada aba; mapa.grupo: o mapa mostrando só uma lista
 const nuvem = { ref: null, existe: null, modo: 'local', fila: null, gravando: false, erro: false, lento: false, tentou: false, relogio: 0 };
 
 const feito = id => (st.done[id] || 0) > 0;
@@ -1012,9 +1201,29 @@ const barra = c => `<span class="bar"><i style="width:${pct(c)}%"></i></span>`;
 const nomeCap = n => { const g = G.grupos.find(x => x.tipo === 'missao' && x.cap === n); return g ? tituloCurto(g) : (n ? t('capitulo', n) : t('prologo')); };
 
 /* ---------- pedaços de tela ---------- */
+// Miniaturas: ilustrações nossas, no estilo do app, dos itens que a pessoa reconhece pela imagem (arquivos img/th-<nome>.jpg).
+// Não são imagens do jogo. Para pôr mais uma: salve a miniatura quadrada em img/ e acrescente o id do item aqui.
+const MINI = {
+  'v-maibatsu-97-penumbra-ff': 'carro', 'v-hauners-p-996-lazer-caca': 'caca', 'v-hauners-rhino-tanque': 'tanque', 'v-shitzu-squalo': 'lancha',
+  'e-kraken-no-fundo-do-mar': 'kraken', 'e-bigfoot-de-leonida-o-skunk-ape': 'pegrande', 'e-cacada-ao-mr-mangrove-com-kirk-3-missoes': 'pegrande',
+  'e-faroleiros-fantasmas-e-o-navio-fantasma': 'navio', 'e-domestobot-de-vice-city-stories': 'relogio',
+  'v-hauners-ridgway-tanque-do-bunker': 'tanque2', 'v-95-grotti-cheetah': 'cheetah', 'v-67-vapid-dominator-buggy': 'buggy',
+  'v-classic-car-collection-ultimate-edition': 'classicos', 'v-dinka-enduro': 'enduro', 'v-crest-caiaque': 'caiaque',
+  'v-vapid-ganado-retro-build': 'picape', 'v-freddie-s-dubster': 'dubster', 'v-moto-chopper-do-portal-de-vice-city': 'chopper',
+  'v-declasse-74-vamos-do-toretto': 'vamos', 'v-vanessa-s-growler-garagem-del-rio-boulevard': 'growler', 'v-carro-caro-do-patio-da-policia': 'patio',
+  'e-caranguejo-mutante-gigante': 'caranguejo'
+};
+/*FOTOS-INI (linhas escritas por tools/miniaturas.py: grupos com img/g-<id>.jpg e itens com img/i-<id>.jpg)*/
+const CAPA = new Set(["arma-armas-brancas", "arma-arremessaveis", "arma-equipamento", "arma-escopetas", "arma-fuzis-de-assalto", "arma-lancadores", "arma-metralhadoras", "arma-pistolas", "arma-revolveres", "arma-rifles-caca-pequena", "arma-rifles-taticos", "arma-snipers", "arma-submetralhadoras", "avisos", "cap-0", "cap-1", "cap-2", "cap-3", "cap-4", "cap-5", "cheats", "col-1010-murals", "col-ahol-street-art", "col-basketball-hoops", "col-cocaine-flamingos", "col-collectible-cards", "col-discovered-styles", "col-kenton-sets", "col-magazines-books-comics", "col-meditation-spots", "col-underwater-discoveries", "col-unique-playlists", "col-waink-locations", "col-wymans-cars", "dicas", "dinheiro", "enredo", "locais", "misterios", "mundo-activities", "mundo-fences", "mundo-gang-operations", "mundo-other-optional-missions", "mundo-payday-loan-jobs", "mundo-properties-garages", "mundo-random-events", "mundo-robberies", "mundo-secret-missions", "mundo-smash-n-grabs", "mundo-strangers-freaks", "ovos", "redes", "stunt-base-jumps", "stunt-knife-flights", "stunt-stunt-jumps", "stunt-under-the-bridges", "trofeus", "vd-all-terrain", "vd-blinged-up", "vd-chopper", "vd-clout-chaser", "vd-demolition-derby", "vd-donks", "vd-driveshaft-famous", "vd-fine-art", "vd-girlypop", "vd-hot-rods", "vd-law-and-order", "vd-leonida-man", "vd-lowriders", "vd-mudder", "vd-patriot", "vd-pedal-power", "vd-race-bikes", "vd-retro", "vd-ripped-and-shredded", "vd-stock-car", "vd-street-racer", "vd-swamp-style", "vd-throwback", "vd-topper", "vd-ultra-luxe", "videos"]);
+const FOTO = new Set(["a-adb-fra", "a-adb-m350", "a-adb-pd-90", "a-assassin-nipper-38", "a-backdoor-hobo", "a-baseball-bat-crowbar-golf-club-hammer-pipe-wrench-pool-c", "a-basher-gorse-425", "a-baton", "a-brainwasher-1922-pistol", "a-brass-knuckles", "a-brontasaurus-bat", "a-bruiser-super400", "a-bzi-vatra", "a-chromium-w-10", "a-clunker-556", "a-cold-war-556", "a-crabshack-vf5", "a-cursed-knife", "a-darknite-drifter", "a-dazzler-dw-9", "a-deever-tech-dsg", "a-deever-tech-glr40", "a-donnie-s-h-and-l-38", "a-drug-mule-kz-59", "a-duke-1922", "a-duke-556", "a-duke-mustang-357", "a-duval-signature-es9", "a-explorer-s-knife-soldier-s-combat-knife-donnie-s-knife-b", "a-fairview-ff-50", "a-fairview-ff-sr", "a-fairview-kalinga-50", "a-fincredible-laird-350", "a-firebreak-sm-69", "a-flash-grenade", "a-fortune-and-son-gorse-425", "a-fortune-and-son-laird-350", "a-fortune-and-son-moreland-850", "a-frag-grenade", "a-girardi-az1200", "a-girardi-es18", "a-girardi-es9", "a-girardi-super400", "a-girardi-verro", "a-goodwin-comshot-12", "a-goodwin-lmg-6", "a-gutterball-moreland-850", "a-hauners-h-at", "a-hawk-and-little-38", "a-hawk-and-little-mediator", "a-hawk-and-little-morgan", "a-hellspawn-comshot-12", "a-hillinger-boomer", "a-hillinger-heathen", "a-hillinger-m306-tmr", "a-hillinger-m306", "a-honky-tonk-mustang-357", "a-hunter-s-laird-350", "a-hunting-knife", "a-iron-and-oak-wcr-1", "a-island-poacher-ff-50", "a-jerry-can", "a-killtelligence-sm-69", "a-kingfishers-akulus", "a-kingfishers-laird-350", "a-kingfishers-w-22", "a-klose-k17-mcd", "a-klose-k17-personalizada-da-lucia", "a-klose-k17", "a-kozlov-hind", "a-kozlov-kvga-12", "a-kozlov-kz-59", "a-little-cuba-hind", "a-marabunta-grande-hobo", "a-mason-and-keen-longshot", "a-mason-and-keen-shortstraw", "a-molotov", "a-moneymaker-w-10", "a-mossy-mediator", "a-neon-sunset-type-9", "a-nite-raptor-k17", "a-nitepower-az1200", "a-outras-facas-bushcraft-edc-survival-diving-combat-knife-", "a-quarter-mile-es9", "a-rogue-alpha-drx", "a-russo-s-1922-pistol", "a-sand-storm-es9", "a-schlamm-drx", "a-schlamm-dw-9", "a-scorpio-akulus", "a-scorpio-nipper-38", "a-shark-knife", "a-shrewsbury-drifter", "a-shrewsbury-hobo", "a-shrewsbury-sm-69-gratis-na-torre-de-key-lento", "a-shrewsbury-sm-69", "a-shrewsbury-sms-01", "a-smuggler-gorse-425", "a-spangled-vatra", "a-speargun", "a-star-spangled-556", "a-sticky-bomb", "a-tallaloko-knife", "a-the-silver-1992", "a-turnt-nipper-38", "a-unpacked-comshot-12", "a-vice-city-heathen", "a-vom-feuer-vf-g1", "a-vom-feuer-vf5", "a-vom-feuer-vf5c", "a-watcher-pro-moreland-850", "a-woodhatch-longshot", "a-wortham-w-10", "a-wortham-w-14", "a-wortham-w-22", "a-wortham-wcr1", "a-zhang-wu-type-9", "a-zodiac-nipper-38", "c-discovered-b-and-g-ark-royal-ashore-black-ceramic", "c-discovered-b-and-g-ark-royal-ashore-chrono-variant", "c-discovered-b-and-g-ark-royal-ashore-jason", "c-discovered-b-and-g-ark-royal-ashore-lucia", "c-discovered-b-and-g-ark-royal-ashore-silver", "c-discovered-b-and-g-ark-royal-ashore-variant-2", "c-discovered-b-and-g-ark-royal-ashore-variant", "c-discovered-b-and-g-ark-royal-quantum-variant", "c-discovered-b-and-g-ark-royal-quantum", "c-discovered-b-and-g-royal-ashore-chrono", "c-discovered-b-and-g-royal-ashore", "c-discovered-crowex-ambassador-2", "c-discovered-crowex-ambassador-breakfast", "c-discovered-crowex-ambassador-sprunk", "c-discovered-crowex-ambassador-variant", "c-discovered-crowex-ambassador", "c-discovered-crowex-octane-elite", "c-discovered-crowex-octane-kaleidoscope", "c-discovered-crowex-octane-midas", "c-discovered-crowex-octane-orca", "c-discovered-crowex-octane-plutus", "c-discovered-crowex-submerge-ratface", "c-discovered-crowex-submerge", "c-discovered-novak-laurent-alcazar", "c-discovered-novak-laurent-argonaut-2", "c-discovered-novak-laurent-argonaut-jason", "c-discovered-novak-laurent-argonaut-variant", "c-discovered-novak-laurent-argonaut", "c-discovered-novak-laurent-haute-grandeur", "eq-ammo-pack", "eq-ammo", "eq-attachments-grips-magazines-optics-muzzle-tactical", "eq-backpacks-duffel-bags", "eq-body-armor", "eq-explosives-pack", "eq-painkillers-trauma-kit", "eq-parachute-parachute-bag", "eq-slim-jim-snap-gun-key-cloner-immobilizer-bypass-dye-pack", "eq-taser", "eq-weapon-palettes-tints", "l-brainwashing-program-president-s-bunker", "l-bunker-das-frampton-islands", "l-bunker-do-freddie-prepper", "l-celas-secretas-da-policia-de-capri-by-invitation-only", "l-cume-do-mount-kalaga", "l-del-rio-boulevard-garage-vanessa-s-growler", "l-dog-island", "l-driscoll-tower-heliponto", "l-esconderijo-sob-o-assoalho-do-jason-rainy-day-fund", "l-estacao-submarina-burg-industries-facility-1", "l-fonte-da-juventude-de-capri", "l-galpao-da-torre-de-vigia-stone-hills", "l-galpao-dos-turistas-desaparecidos", "l-ilha-sos-send-beer", "l-instalacao-abandonada-do-alienigena-south-point-airfield", "l-marbelle-hotel", "l-outlaw-s-cabin-martha-e-lyle", "l-pelican-valley-research-outpost", "l-president-s-bunker-sharktooth-island", "l-president-s-hatch-iaa-black-site", "l-psychic-fortune-teller-caixa-trancada", "l-ringue-de-luta-no-quintal-the-gentrifier", "l-sala-de-ritual-do-lake-tallaloko", "l-southside-storage-1010-cheetah", "l-three-sheets-liquor-exotic-animals-front", "l-tiki-touchdown-bar-nudista", "l-trailer-do-banco-de-areia-cottonmouth-lake"]);
+/*FOTOS-FIM*/
+const fotoItem = it => (MINI[it.id] ? `img/th-${MINI[it.id]}.jpg` : FOTO.has(it.id) ? `img/i-${it.id}.jpg` : '');
+const fotoGrupo = g => (g.id === 'veiculos-raros' ? 'img/th-carro.jpg' : CAPA.has(g.id) ? `img/g-${g.id}.jpg` : '');
+const COM_CAPAS = new Set(['historia', 'mundo', 'colecao', 'segredos']);   // nestas abas as listas aparecem como grade de capas e cada uma abre numa tela própria
+const emGrade = g => g.tipo !== 'missao' && g.itens.length > 0 && g.itens.filter(it => fotoItem(it)).length >= g.itens.length * .6;   // lista com foto em quase tudo: miniaturas com o nome embaixo
 function linha(x, o = {}) {
   const { it, g } = x;
-  const chk = g.checavel !== false, ok = chk && feito(it.id), tr = !livre(x), ab = !tr && ui.exp.has(it.id);
+  const chk = g.checavel !== false, ok = chk && feito(it.id), tr = !livre(x);
   const ptn = nomePt() && it.np;
   const nome = ptn ? it.np : it.n, outro = COM_ORIGINAL.has(g.tipo) && !quaseIgual(it.n, it.np) ? (ptn ? it.n : it.np) : '';
   const q = ['jason', 'lucia', 'ambos'].includes(norm(it.quem)) ? norm(it.quem) : '';
@@ -1030,7 +1239,12 @@ function linha(x, o = {}) {
   const id = esc(it.id);
   let h = `<div class="row${ok ? ' is-done' : ''}${ui.ult === it.id ? ' is-pop' : ''}${q ? ' q-' + q : ''}">`;
   if (g.tipo === 'missao') h += `<span class="blip" aria-hidden="true"><b>${it.num}</b></span>`;
-  h += tr ? `<button class="row-b" data-a="folha" data-id="loja">` : `<button class="row-b" data-a="exp" data-id="${id}" aria-expanded="${ab}"${mais ? '' : ' disabled'}>`;
+  const mini = fotoItem(it);
+  if (mini) {
+    const foto = `<img src="${mini}" alt="" loading="lazy">`;
+    h += `<button class="row-th" data-a="${tr ? 'folha' : 'item'}" data-id="${tr ? 'loja' : id}" tabindex="-1" aria-hidden="true">${foto}</button>`;
+  }
+  h += tr ? `<button class="row-b" data-a="folha" data-id="loja">` : `<button class="row-b" data-a="item" data-id="${id}"${mais && ITEM.has(it.id) ? '' : ' disabled'}>`;
   h += `<span class="row-t">${esc(nome)}</span>`;
   if (outro) h += `<span class="row-alt">${esc(outro)}</span>`;
   if (meta) h += `<span class="row-m">${esc(meta)}</span>`;
@@ -1039,23 +1253,12 @@ function linha(x, o = {}) {
   if (tr) h += `<button class="chk is-trava" data-a="folha" data-id="loja" aria-label="${esc(t('travado'))}: ${esc(nome)}"><i>${CADEADO}</i></button>`;
   else if (chk) h += `<button class="chk" data-a="chk" data-id="${id}" aria-pressed="${ok}" aria-label="${ok ? t('desmarcar') : t('marcar')}: ${esc(nome)}"><i>${CHECK}</i></button>`;
   h += '</div>';
-  if (ab && mais) h += detalhe(x);
-  return `<div class="item${ab && mais ? ' is-ab' : ''}${tr ? ' is-trava' : ''}" id="i-${id}">${h}</div>`;
+  return `<div class="item${tr ? ' is-trava' : ''}" id="i-${id}">${h}</div>`;
 }
-function detalhe({ it, g }) {
-  const id = esc(it.id);
-  const longe = it.cap == null || it.cap > F.cap;   // ainda não chegou nesse ponto da história
-  const esconde = st.cfg.spoiler && !ui.rev.has(it.id) && ((it.sp && longe) || (g.tipo === 'missao' && (it.cap || 0) > F.cap));
-  if (esconde) return `<div class="det"><button class="btn-s" data-a="rev" data-id="${id}">${esc(t('spoiler'))}</button></div>`;
-  let h = '<div class="det">';
-  for (const [r, v] of [['', it.d], [t('onde'), it.local], [t('como'), it.como], [t('req'), it.req], [t('rec'), it.rec], [t('atencao'), typeof it.perde === 'string' ? it.perde : '']]) {
-    if (v) h += `<p>${r ? `<b>${esc(r)}</b>` : ''}${esc(citar(v, it))}</p>`;
-  }
-  if (https(it.link)) h += `<a class="btn-s" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(t('video'))}</a>`;
-  const src = (it.src || []).filter(https);
-  if (src.length) h += `<p class="src">${esc(t('fonte'))}: ${src.slice(0, 4).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(dominio(u))}</a>`).join(', ')}</p>`;
-  if (ITEM.has(it.id)) h += `<div class="det-a">${it._r ? `<button class="btn-l" data-a="nomapa" data-id="${id}">${ICO.mapa}${esc(t('verNoMapa'))}</button>` : ''}<button class="btn-l" data-a="partilhar" data-id="${id}">${ICO.partilhar}${esc(t('compartilhar'))}</button></div>`;
-  return h + '</div>';
+// "Como fazer" vira passos numerados: uma frase por passo (quebra de linha também separa)
+function passos(s) {
+  let p; try { p = String(s).split(new RegExp('(?<=[.!?])\\s+(?=[A-ZÀ-Ú0-9"\'“(¿¡])|\\n+')); } catch (e) { p = [String(s)]; }
+  return p.map(x => x.trim()).filter(Boolean);
 }
 function grupoHTML(g) {
   const c = contagem(g), ab = ui.open.has(g.id), chk = g.checavel !== false;
@@ -1065,20 +1268,118 @@ function grupoHTML(g) {
   if (ab) h += corpo(g, c);
   return h + '</section>';
 }
+// Capa de uma lista: imagem em cima, nome e contagem embaixo. Tocar abre a lista numa tela só dela.
+// Lista sem foto que tem ícone (coleções de veículos): a cor da coleção com o desenho do tipo de veículo.
+const semFoto = g => (g.icone && ICO[g.icone] ? `<span class="gcapa-i gcapa-s" style="--h:${Number(g.cor) || 280}">${ICO[g.icone]}</span>` : '<span class="gcapa-i"></span>');
+// Família: listas que são partes de uma coisa só (as 25 coleções de veículos de destaque). Fora da página dela, aparece como uma capa.
+const FAM = id => (G && G.familias && G.familias[id]) || null;
+function capaHTML(g) {
+  const c = contagem(g), chk = g.checavel !== false, src = fotoGrupo(g);
+  return `<button class="gcapa${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" data-a="grp" data-id="${esc(g.id)}">`
+    + (src ? `<span class="gcapa-i"><img src="${src}" alt="" loading="lazy"></span>` : semFoto(g)) + `<b>${esc(tituloCurto(g))}</b>`
+    + `<span class="gcapa-n">${chk ? t('de', num(c.feitos), num(c.total)) : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
+}
+function capaFam(fid, gs, acao, alvo) {
+  const f = FAM(fid) || {}, c = soma(gs), src = fotoGrupo(gs[0]);
+  return `<button class="gcapa${c.total && c.feitos >= c.total ? ' is-full' : ''}" data-a="${acao}" data-id="${esc(alvo)}" data-de="aba">`
+    + (src ? `<span class="gcapa-i"><img src="${src}" alt="" loading="lazy"></span>` : semFoto(gs[0])) + `<b>${esc(f.titulo || fid)}</b>`
+    + `<span class="gcapa-n">${esc(t('de', num(c.feitos), num(c.total)))}</span>${barra(c)}</button>`;
+}
+// Numa grade, as listas de uma família viram uma capa só (a primeira ocupa o lugar de todas); "abertas" mostra cada uma.
+function gradeGrupos(gs, abertas) {
+  const vistas = new Set();
+  return '<div class="grade-g">' + gs.map(g => {
+    if (!g.fam || abertas) return capaHTML(g);
+    if (vistas.has(g.fam)) return '';
+    vistas.add(g.fam);
+    return capaFam(g.fam, gs.filter(x => x.fam === g.fam), 'tipo', g.aba + ':' + g.tipo);
+  }).join('') + '</div>';
+}
+// Miniatura de um item: imagem e nome embaixo. Tocar abre a imagem grande com a ficha; travado continua com o cadeado.
+function tile(x) {
+  const { it, g } = x, ok = g.checavel !== false && feito(it.id), tr = !livre(x), src = fotoItem(it);
+  return `<button class="tile-i${ok ? ' is-done' : ''}${tr ? ' is-trava' : ''}" data-a="${tr ? 'folha' : 'item'}" data-id="${tr ? 'loja' : esc(it.id)}">`
+    + `<span class="tile-f">${src ? `<img src="${src}" alt="" loading="lazy">` : ''}${tr ? `<i class="tile-s">${CADEADO}</i>` : ok ? `<i class="tile-s ok">${CHECK}</i>` : ''}</span><b>${esc(nomeDe(it))}</b></button>`;
+}
+// A página de um item. Tudo o que se toca abre uma página só dele: texto grande em folhas claras, um assunto por folha.
+// Missão: no alto dá para andar pela ordem e abrir a lista; primeiro vem como e quando ela começa.
+function vPagina(x) {
+  const { it, g } = x, id = esc(it.id), missao = g.tipo === 'missao', chk = g.checavel !== false, ok = chk && feito(it.id), src = fotoItem(it);
+  const outro = COM_ORIGINAL.has(g.tipo) && it.np && !quaseIgual(it.n, it.np) ? (nomePt() ? it.n : it.np) : '';
+  const longe = it.cap == null || it.cap > F.cap;
+  const esconde = st.cfg.spoiler && !ui.rev.has(it.id) && ((it.sp && longe) || (missao && (it.cap || 0) > F.cap));
+  const i = missao ? MISSOES.findIndex(m => m.it === it) : -1, ant = i > 0 ? MISSOES[i - 1] : null, prox = i >= 0 ? MISSOES[i + 1] : null;
+  let h = '<article class="pag">';
+  if (missao) {
+    h += '<nav class="pag-nav">' + (ant ? `<button class="btn-l" data-a="passoir" data-id="${esc(ant.it.id)}">‹ ${esc(t('passoAnt'))}</button>` : '<span></span>')
+      + `<button class="btn-l pag-lista" data-a="grp" data-id="${esc(g.id)}">${esc(t('passoTodas'))}</button>`
+      + (prox ? `<button class="btn-l" data-a="passoir" data-id="${esc(prox.it.id)}">${esc(t('passoProxC'))} ›</button>` : '<span></span>') + '</nav>';
+  }
+  h += `<p class="pag-n">${missao ? esc(t('passoN', num(i + 1), num(MISSOES.length))) + ' · ' : ''}${g.fam && FAM(g.fam) ? esc(FAM(g.fam).titulo) + ' · ' : ''}${esc(tituloCurto(g))}${it.sec && !missao ? ' · ' + esc(it.sec) : ''}</p>`;
+  if (src) h += `<img class="pag-foto" src="${src}" alt="">`;
+  h += `<h1 class="pag-t">${esc(nomeDe(it))}</h1>` + (outro ? `<p class="pag-o">${esc(outro)}</p>` : '');
+  const curto = g.tipo === 'arma' || (g.tipo === 'veiculo' && !it.tv);   // nestes o campo "onde" é o preço ou o tipo do veículo, não o lugar (veículo com "tv" já traz o bairro em "onde")
+  const tags = [curto ? it.onde : '', it.tv ? t('tv_' + it.tv) : '', it.quem, it.opc ? t('opcional') : '', it.seg ? t('secreta') : ''].filter(Boolean);
+  if (tags.length) h += `<p class="tags">${tags.map(v => `<span class="tag">${esc(v)}</span>`).join('')}</p>`;
+  if (esconde) return h + `<section class="papel"><button class="btn-s" data-a="rev" data-id="${id}">${esc(t('spoiler'))}</button></section></article>`;
+  const bloco = (cl, tit, corpo) => (corpo ? `<section class="papel${cl ? ' ' + cl : ''}">${tit ? `<h2>${esc(tit)}</h2>` : ''}${corpo}</section>` : '');
+  const txt = v => `<p>${esc(citar(v, it))}</p>`;
+  const ps = it.como ? passos(citar(it.como, it)) : [];
+  const lugares = (curto ? [it.local] : [it.onde, it.local]).filter(Boolean);
+  if (!it.tv) h += bloco('', '', it.d ? txt(it.d) : '');   // no veículo de destaque esse texto é o preço: vai para o fim, depois do lugar e de como pegar
+  if (missao) h += bloco('papel-c', t('passoComeca'), it.req ? txt(it.req) : '');
+  h += bloco('', t('onde'), lugares.map(txt).join('') + (it._r ? `<button class="btn-mapa" data-a="nomapa" data-id="${id}">${ICO.mapa}${esc(t('verNoMapa'))}</button>` : ''));
+  h += bloco('papel-p', missao ? t('passoPassos') : g.tipo === 'veiculo' ? t('comoPegar') : t('como'), ps.length > 1 ? `<ol class="passos">${ps.map(v => `<li>${esc(v)}</li>`).join('')}</ol>` : ps.length ? `<p>${esc(ps[0])}</p>` : '');
+  if (!missao) h += bloco('', t('req'), it.req ? txt(it.req) : '');
+  h += bloco('papel-a', t('atencao'), typeof it.perde === 'string' ? txt(it.perde) : '');
+  h += bloco('papel-g', t('rec'), it.rec ? txt(it.rec) : '');
+  if (it.tv) h += bloco('', t('quantoVale'), it.d ? txt(it.d) : '');
+  if (https(it.link)) h += `<a class="btn-s" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(t('video'))}</a>`;
+  h += '<div class="pag-b">';
+  if (chk && missao && !ok && prox) h += `<button class="btn-mapa pag-ok" data-a="passofeita" data-id="${id}">${CHECK}${esc(t('passoFeita'))}</button>`;
+  else if (chk) h += `<button class="btn-feito${ok ? ' is-on' : ''}" data-a="chk" data-id="${id}" aria-pressed="${ok}">${CHECK}${esc(t(ok ? 'desmarcar' : 'marcar'))}</button>`;
+  if (missao && ok && prox) h += `<button class="btn-mapa pag-ok" data-a="passoir" data-id="${esc(prox.it.id)}">${esc(t('passoProx'))} ›</button>`;
+  return h + `<button class="btn-l" data-a="partilhar" data-id="${id}">${ICO.partilhar}${esc(t('compartilhar'))}</button></div></article>`;
+}
+// "Como funciona" de uma lista (como conta, o que você ganha, dicas): abre numa folha por cima, com Voltar.
+function vInfo(gid) {
+  const g = GRUPO.get(gid); if (!g) return '';
+  return `<button class="hud-v folha-v" data-a="fechar">‹ ${esc(t('voltarB'))}</button><h2 class="folha-t">${esc(tituloCurto(g))}</h2>`
+    + (g.sub ? `<section class="papel"><p>${esc(g.sub)}</p></section>` : '') + (g.info || []).map(b => `<section class="papel"><h2>${esc(b.t)}</h2><p>${esc(citar(b.d || ''))}</p></section>`).join('');
+}
+function vFam(fid) {
+  const f = FAM(fid); if (!f) return '';
+  return `<button class="hud-v folha-v" data-a="fechar">‹ ${esc(t('voltarB'))}</button><h2 class="folha-t">${esc(f.titulo)}</h2>`
+    + (f.sub ? `<section class="papel"><p>${esc(f.sub)}</p></section>` : '') + (f.info || []).map(b => `<section class="papel"><h2>${esc(b.t)}</h2><p>${esc(citar(b.d || ''))}</p></section>`).join('');
+}
+function vGrupo(g) {
+  const c = contagem(g), chk = g.checavel !== false;
+  let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-${g.aba}.jpg)"></i></div><div class="banner-t">`
+    + `<h1>${esc(tituloCurto(g))}</h1>`;
+  if (chk && c.total) h += `<div class="aba-p">${barra(c)}<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span></div>`;
+  h += '</div></header>';
+  if (MAPA && g.itens.some(it => it._r)) h += `<button class="btn-mapa" data-a="gmapa" data-id="${esc(g.id)}">${ICO.mapa}${esc(t('verNoMapa'))}</button>`;
+  if (chk) h += `<div class="ferr"><button class="chip chip-f${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">${esc(t('soFalta'))}</button></div>`;
+  return h + `<section class="grp is-open sozinho" id="g-${esc(g.id)}">${corpo(g, c)}</section>`;
+}
 function corpo(g, c) {
   const chk = g.checavel !== false, missao = g.tipo === 'missao';
   let h = '<div class="grp-b">';
   if (g.sub && !(st.cfg.spoiler && missao && (g.cap || 0) > F.cap)) h += `<p class="grp-s">${esc(g.sub)}</p>`;
   if (g.nota) h += `<p class="nota">${esc(g.nota)}</p>`;
-  (g.info || []).forEach((b, i) => { h += linha({ it: { id: 'info-' + g.id + '-' + i, n: b.t, d: b.d }, g: { checavel: false, tipo: 'info', titulo: '' } }); });
+  if ((g.info || []).length) h += `<button class="btn-l info-b" data-a="folha" data-id="info:${esc(g.id)}">${esc(t('comoFunciona'))} ›</button>`;
+  else if (g.fam && FAM(g.fam) && (FAM(g.fam).info || []).length) h += `<button class="btn-l info-b" data-a="folha" data-id="fam:${esc(g.fam)}">${esc(t('comoFunciona'))} ›</button>`;
   const itens = ui.falta && chk ? g.itens.filter(it => !feito(it.id)) : g.itens;
   if (missao) h += '<div class="rota">' + itens.map(it => linha({ it, g })).join('') + '</div>';
   else {
-    let sec = null;
+    const grade = emGrade(g); let sec = null, aberta = false;
     for (const it of itens) {
-      if (it.sec && it.sec !== sec) { sec = it.sec; h += `<h3 class="sec">${esc(sec)}</h3>`; }
-      h += linha({ it, g });
+      if (it.sec && it.sec !== sec) { sec = it.sec; if (aberta) { h += '</div>'; aberta = false; } h += `<h3 class="sec">${esc(sec)}</h3>`; }
+      if (!grade) { h += linha({ it, g }); continue; }
+      if (!aberta) { h += '<div class="grade-i">'; aberta = true; }
+      h += tile({ it, g });
     }
+    if (aberta) h += '</div>';
   }
   if (!itens.length) h += `<p class="vazio">${esc(g.itens.length ? t('tudoFeito') : t('semLista'))}</p>`;
   if (missao && g.cap != null) {
@@ -1095,24 +1396,64 @@ function corpo(g, c) {
 
 /* ---------- telas ---------- */
 function vAba(aba) {
-  if (aba === 'mundo' && MAPA) return vMapa();
+  const gp = GRUPO.get(ui.grupo[aba]); if (gp && gp.aba === aba) return vGrupo(gp);
+  if (aba === 'mundo' && MAPA) return ui.mapa.aberto ? vMapa() : vMundo();
   const grupos = G.grupos.filter(g => g.aba === aba);
   const tipos = [...new Map(grupos.map(g => [g.tipo, g.tipoNome || g.tipo])).entries()];
-  const at = tipos.some(([id]) => id === ui.chip[aba]) ? ui.chip[aba] : 'tudo';
-  const s = soma(grupos);
-  let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-${aba}.jpg)"></i></div><div class="banner-t"><h1>${esc(t(aba))}</h1>`;
+  const comTipos = tipos.length > 1 && tipos.length < grupos.length && grupos.length > 8;   // com poucas listas, as capas já mostram tudo   // se cada tipo é um grupo só, os botões só repetiriam a lista de baixo
+  const at = (comTipos || grupos.some(g => g.fam)) && tipos.some(([id]) => id === ui.chip[aba]) ? ui.chip[aba] : 'tudo';   // uma família abre pela capa mesmo numa aba sem os botões de tipo
+  const vis = grupos.filter(g => at === 'tudo' || g.tipo === at), s = soma(vis);
+  let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-${aba}.jpg)"></i></div><div class="banner-t"><h1>${esc(at === 'tudo' ? t(aba) : (tipos.find(([id]) => id === at) || [])[1] || t(aba))}</h1>`;
   if (s.total) h += `<div class="aba-p">${barra(s)}<span class="grana">${esc(t('de', num(s.feitos), num(s.total)))}</span></div>`;
   h += '</div></header>';
   h += `<div class="ferr"><button class="chip chip-f${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">${esc(t('soFalta'))}</button>`;
-  if (tipos.length > 1) {
+  if (comTipos) {
     h += `<i class="sep" aria-hidden="true"></i><div class="chips" role="group" aria-label="${esc(t('umTipo'))}">` + [['tudo', t('tudo')], ...tipos].map(([id, n]) =>
       `<button class="chip${at === id ? ' is-on' : ''}" data-a="chip" data-id="${esc(id)}" aria-pressed="${at === id}">${esc(n)}</button>`).join('') + '</div>';
   }
   h += '</div>';
-  const vis = grupos.filter(g => at === 'tudo' || g.tipo === at);
-  h += vis.map(grupoHTML).join('');
+  if (!COM_CAPAS.has(aba)) h += vis.map(grupoHTML).join('');
+  else if (at === 'tudo') h += gradeGrupos(vis);
+  else {
+    const soltas = vis.filter(g => !g.fam), fams = [...new Set(vis.filter(g => g.fam).map(g => g.fam))];
+    if (soltas.length) h += gradeGrupos(soltas);
+    for (const fid of fams) {
+      const f = FAM(fid) || {}, gs = vis.filter(g => g.fam === fid), cf = soma(gs);
+      h += `<section class="bloco fam"><h2 class="h2">${esc(f.titulo || fid)}</h2><p class="fam-n">${esc(t('famListas', num(gs.length)))} · ${esc(t('de', num(cf.feitos), num(cf.total)))}</p>`
+        + (f.sub ? `<p class="fam-s">${esc(f.sub)}</p>` : '') + '<div class="fam-b">'
+        + ((f.info || []).length ? `<button class="btn-l" data-a="folha" data-id="fam:${esc(fid)}">${esc(t('comoFunciona'))} ›</button>` : '')
+        + (MAPA && gs.some(g => g.itens.some(it => it._r)) ? `<button class="btn-l" data-a="gmapa" data-id="fam:${esc(fid)}" data-de="hub">${ICO.mapa}${esc(t('verNoMapa'))}</button>` : '')
+        + '</div>' + gradeGrupos(gs, true) + '</section>';
+    }
+  }
   if (!vis.length) h += `<p class="vazio">${esc(t('nadaAqui'))}</p>`;
   return h;
+}
+// Aba Mapa sem o mapa aberto: primeiro as caixas (tudo ou uma parte do guia), depois as listas daquela parte. Escolheu, o mapa abre só com aquilo.
+function vMundo() {
+  const grupos = G.grupos.filter(g => g.aba === 'mundo'), s = soma(grupos), op = ['historia', 'mundo', 'colecao', 'segredos'].includes(ui.mapa.op) ? ui.mapa.op : '';
+  const nLug = g => g.itens.filter(it => it._r).length;
+  const caixa = (id, img, nome, n) => `<button class="gcapa" data-a="${id.startsWith('op:') ? 'mapaop' : 'gmapa'}" data-id="${esc(id.replace(/^op:/, ''))}"><span class="gcapa-i">${img ? `<img src="${img}" alt="" loading="lazy">` : ''}</span><b>${esc(nome)}</b><span class="gcapa-n">${ICO.mapa}${num(n)}</span></button>`;
+  let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-mundo.jpg)"></i></div><div class="banner-t"><h1>${esc(t('mundo'))}</h1>`;
+  if (s.total) h += `<div class="aba-p">${barra(s)}<span class="grana">${esc(t('de', num(s.feitos), num(s.total)))}</span></div>`;
+  h += '</div></header>';
+  if (op) {
+    const listas = G.grupos.filter(g => g.aba === op && nLug(g) > 0);
+    h += `<section class="bloco b0"><h2 class="h2">${esc(t('mapaEscolha'))}</h2><div class="grade-g">`
+      + caixa('aba:' + op, `img/tile-${op}.jpg`, t('mapaOpDe', op === 'mundo' ? t('noMundo') : t(op)), listas.reduce((n, g) => n + nLug(g), 0))
+      + listas.map(g => {
+        if (!g.fam) return caixa(g.id, fotoGrupo(g), tituloCurto(g), nLug(g));
+        const gs = listas.filter(x => x.fam === g.fam); if (gs[0] !== g) return '';
+        const f = FAM(g.fam) || {}, n = gs.reduce((k, x) => k + nLug(x), 0), src = fotoGrupo(g);
+        return `<button class="gcapa" data-a="gmapa" data-id="fam:${esc(g.fam)}">` + (src ? `<span class="gcapa-i"><img src="${src}" alt="" loading="lazy"></span>` : semFoto(g)) + `<b>${esc(f.titulo || g.fam)}</b><span class="gcapa-n">${ICO.mapa}${num(n)}</span></button>`;
+      }).join('') + '</div></section>';
+    return h;
+  }
+  const porAba = a => G.grupos.filter(g => g.aba === a).reduce((n, g) => n + nLug(g), 0);
+  h += `<section class="bloco b0"><h2 class="h2">${esc(t('mapaPergunta'))}</h2><div class="grade-g">` + caixa('', 'img/tile-mundo.jpg', t('mapaOpTudo'), MAPA.todos.length)
+    + [['historia', 'img/tile-historia.jpg'], ['mundo', 'img/g-mundo-robberies.jpg'], ['colecao', 'img/tile-colecao.jpg'], ['segredos', 'img/tile-segredos.jpg']].filter(([a]) => porAba(a) > 0)
+      .map(([a, img]) => caixa('op:' + a, img, a === 'mundo' ? t('mundoLista') : t(a), porAba(a))).join('') + '</div></section>';
+  return h + `<section class="bloco"><h2 class="h2">${esc(t('mundoLista'))}</h2>${gradeGrupos(grupos)}</section>`;
 }
 /* ---------- 100%: a lista do jogo, com a conta do que falta ---------- */
 // Cada requisito vem de regra100 (id, nome, precisa, total, grupos, peso, nota). Os que têm lista no app contam sozinhos.
@@ -1154,21 +1495,26 @@ function cemSomar(id, d) {
   if (n >= max && antes < max) faixa(cemTotal().pct >= 100 ? t('cemTudo') : t('cemReqOk'), q.nome);
 }
 function cemLinha(q) {
-  const c = cemConta(q), id = esc(q.id), ab = ui.cem.has(q.id);
+  const c = cemConta(q), id = esc(q.id);
   const din = cemDinheiro(q), tem = c.mao ? c.precisa : c.feitos;
   const quanto = din ? t('de', cemValor(tem), cemValor(c.precisa)) : t('de', num(tem), num(c.precisa));
-  let h = `<div class="row${c.pronto ? ' is-done' : ''}"><button class="row-b" data-a="cemexp" data-id="${id}" aria-expanded="${ab}">`
+  const h = `<div class="row${c.pronto ? ' is-done' : ''}"><button class="row-b" data-a="folha" data-id="cem:${id}">`
     + `<span class="row-t">${esc(q.nome)}</span><span class="cem-q"><span>${esc(quanto)}</span>${q.peso ? `<small>${esc(t('cemVale', num(q.peso)))}</small>` : ''}</span>`
     + barra({ feitos: tem, total: c.precisa }) + '</button>'
     + `<button class="chk" data-a="cemchk" data-id="${id}" aria-pressed="${c.pronto}" aria-label="${c.pronto ? t('desmarcar') : t('marcar')}: ${esc(q.nome)}"><i>${CHECK}</i></button></div>`;
-  if (ab) {
-    h += `<div class="det">${q.nota ? `<p>${esc(citar(q.nota))}</p>` : ''}<p class="mut">${esc(t(c.lista ? 'cemAuto' : 'cemMao'))}</p>`
-      + (!c.lista && !c.mao ? `<div class="fora"><span>${esc(t('cemQuantos'))}</span><span class="step">`
-        + `<button data-a="cemmenos" data-id="${id}" aria-label="${esc(t('cemMenos'))}">−</button><output>${esc(din ? num(c.feitos / 1000) + (L === 'en' ? 'k' : ' mil') : num(c.feitos))}</output>`
-        + `<button data-a="cemmais" data-id="${id}" aria-label="${esc(t('cemMais'))}">+</button></span></div>` : '')
-      + (c.lista ? `<div class="det-a"><button class="btn-l" data-a="${c.lista === 'historia' ? 'aba' : 'vergrupo'}" data-id="${esc(c.lista)}">${esc(t('cemAbrir'))}${ICO.seta}</button></div>` : '') + '</div>';
-  }
-  return `<div class="item${ab ? ' is-ab' : ''}" id="cem-${id}">${h}</div>`;
+  return `<div class="item" id="cem-${id}">${h}</div>`;
+}
+// Um requisito dos 100% aberto numa folha: o que é, como a conta é feita e o atalho para a lista dele.
+function vCemItem(qid) {
+  const q = cemTem() && G.regra100.itens.find(x => x.id === qid); if (!q) return '';
+  const c = cemConta(q), id = esc(q.id), din = cemDinheiro(q), tem = c.mao ? c.precisa : c.feitos;
+  const quanto = din ? t('de', cemValor(tem), cemValor(c.precisa)) : t('de', num(tem), num(c.precisa));
+  return `<button class="hud-v folha-v" data-a="fechar">‹ ${esc(t('voltarB'))}</button><h2 class="folha-t">${esc(q.nome)}</h2>`
+    + `<section class="papel"><h2>${esc(quanto)}</h2>${q.nota ? `<p>${esc(citar(q.nota))}</p>` : ''}<p>${esc(t(c.lista ? 'cemAuto' : 'cemMao'))}</p>`
+    + (!c.lista && !c.mao ? `<div class="fora"><span>${esc(t('cemQuantos'))}</span><span class="step">`
+      + `<button data-a="cemmenos" data-id="${id}" aria-label="${esc(t('cemMenos'))}">−</button><output>${esc(din ? num(c.feitos / 1000) + (L === 'en' ? 'k' : ' mil') : num(c.feitos))}</output>`
+      + `<button data-a="cemmais" data-id="${id}" aria-label="${esc(t('cemMais'))}">+</button></span></div>` : '') + '</section>'
+    + (c.lista ? `<button class="btn-mapa" data-a="${c.lista === 'historia' ? 'aba' : 'vergrupo'}" data-id="${esc(c.lista)}">${esc(t('cemAbrir'))} ›</button>` : '');
 }
 function vCem() {
   const r = G.regra100, tt = cemTotal();
@@ -1176,7 +1522,7 @@ function vCem() {
     + `<div class="aba-p">${barra({ feitos: tt.pct, total: 100 })}<span class="grana">${tt.pct}%</span></div></div></header>`;
   h += `<div class="ferr"><button class="chip chip-f${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">${esc(t('soFalta'))}</button></div>`;
   h += `<section class="cartao cem-r"><b>${esc(tt.prontos >= tt.total ? t('cemTudo') : t('cemResumo', tt.prontos, tt.total))}</b><p class="mut">${esc(t('cemPelo'))}</p></section>`;
-  h += `<details class="dobra" id="b-cemordem"${ui.dobra.has('cemordem') ? ' open' : ''} data-dobra="cemordem"><summary>${esc(t('cemOrdemT'))}</summary><ol class="cem-o">`
+  h += `<details class="dobra" id="b-cemordem" open data-dobra="cemordem"><summary>${esc(t('cemOrdemT'))}</summary><ol class="cem-o">`
     + [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<li><span>${esc(citar(t('cemP' + n)))}</span></li>`).join('') + '</ol></details>';
   let de = 0;
   CEM_PARTES.forEach((ate, b) => {
@@ -1254,6 +1600,21 @@ function vInicio() {
   const todos = [...ITEM.values()].filter(x => x.g.checavel !== false && !feito(x.it.id));
   let h = `<section class="capa"><div class="cena"><i class="ph" style="background-image:url(img/fundo-inicio.jpg)"></i></div><h1 class="logo" aria-label="Wanted Guide"><span>Wanted</span><b>Guide</b></h1>`
     + `<p class="wanted"><span class="stars" aria-hidden="true">${e.html}</span>${esc(t('capsFechados', e.fechados, e.caps))}</p></section>`;
+  // Os ícones do jogo: o que a pessoa veio fazer, em botões grandes com imagem. Primeiro o caminho dos 100%: missões em ordem e o checklist.
+  const ic = (a, id, img, nome, sub) => `<button class="gcapa" data-a="${a}" data-id="${esc(id)}"><span class="gcapa-i"><img src="${img}" alt=""></span><b>${esc(nome)}</b>${sub ? `<span class="gcapa-n">${esc(sub)}</span>` : ''}</button>`;
+  const conta = ids => { const c = soma(ids.map(i => GRUPO.get(i)).filter(Boolean)); return c.total ? t('de', num(c.feitos), num(c.total)) : ''; };
+  const armas = G.grupos.filter(g => g.tipo === 'arma').map(g => g.id), veics = G.grupos.filter(g => g.tipo === 'veiculo').map(g => g.id), cem = cemTem() ? cemTotal() : null;
+  h += '<nav class="grade-g icones">'
+    + ic('passoabrir', '', `img/g-cap-${Math.max(0, Math.min(5, F.cap || 0))}.jpg`, t('passoT'), F.proxima ? t('passoSub', nomeDe(F.proxima.it)) : '')
+    + (cem ? ic('aba', 'cem', 'img/g-trofeus.jpg', t('icoCem'), cem.pct + '%') : '')
+    + (veics.length > 1 ? ic('tipo', 'colecao:veiculo', 'img/th-carro.jpg', t('icoCarros'), conta(veics)) : GRUPO.has('veiculos-raros') ? ic('grp', 'veiculos-raros', 'img/th-carro.jpg', t('icoCarros'), conta(['veiculos-raros'])) : '')
+    + (armas.length ? ic('tipo', 'colecao:arma', 'img/g-arma-pistolas.jpg', t('icoArmas'), conta(armas)) : '')
+    + (GRUPO.has('mundo-smash-n-grabs') ? ic('grp', 'mundo-smash-n-grabs', 'img/g-mundo-smash-n-grabs.jpg', t('icoJoias'), conta(['mundo-smash-n-grabs'])) : '')
+    + (GRUPO.has('col-discovered-styles') ? ic('secao', 'col-discovered-styles:Luxury Watches', 'img/th-relogio.jpg', t('icoRelogios'), '') : '')
+    + ic('aba', 'segredos', 'img/g-locais.jpg', t('segredos'), conta(G.grupos.filter(g => g.aba === 'segredos').map(g => g.id)))
+    + ic('aba', 'mundo', 'img/tile-mundo.jpg', t('mundo'), '')
+    + '</nav>';
+
   h += '<section class="cartao prog">'
     + `<div class="prog-l h"><b>${esc(t('historia'))}</b><span>${num(hist.feitos)} <small>/ ${num(hist.total)}</small></span>${barra(hist)}</div>`
     + `<div class="prog-l g"><b>${esc(t('guiaTodo'))}</b><span>${num(tudo.feitos)} <small>/ ${num(tudo.total)}</small></span>${barra(tudo)}</div>`
@@ -1262,25 +1623,9 @@ function vInicio() {
   // Só aparece com a loja aberta e antes da compra
   if (!pago()) h += `<button class="oferta" data-a="folha" data-id="loja"><b>${esc(t('completa2'))}</b><small>${esc(t('ofertaP'))}</small><span class="preco">${esc(LOJA.preco[L])}</span></button>`;
 
-  // O botão dos 100%: abre o checklist do jogo
-  if (cemTem()) {
-    const c = cemTotal();
-    h += `<button class="cem-b" data-a="aba" data-id="cem"><span class="cem-n">${esc(t('cem'))}</span><span class="cem-t"><b>${esc(t('cemBotT'))}</b><small>${esc(t('cemBotP', c.total, c.pct))}</small></span>${ICO.seta}${barra({ feitos: c.pct, total: 100 })}</button>`;
-  }
-
-  // As quatro seções, cada uma com a sua foto
-  h += '<nav class="tiles">' + ['historia', 'mundo', 'colecao', 'segredos'].map(a => {
-    const s = soma(G.grupos.filter(g => g.aba === a));
-    return `<button class="tile c-${a}" data-a="aba" data-id="${a}"><i class="ph" style="background-image:url(img/tile-${a}.jpg)"></i><span class="tile-t"><b>${esc(t(a))}</b>${s.total ? `<small>${esc(t('de', num(s.feitos), num(s.total)))}</small>` : ''}</span>${s.total ? barra(s) : ''}</button>`;
-  }).join('') + '</nav>';
-
-  // O que faço agora? Só a próxima missão e o que não dá para perder
-  h += `<section class="bloco"><h2 class="h2">${esc(t('agora'))}</h2>`;
-  if (F.acabou) h += `<p class="mut">${esc(t('acabou'))}</p>`;
-  else if (F.proxima) h += `<div class="lista">${linha(F.proxima)}</div><button class="mais-link" data-a="aba" data-id="historia">${esc(t('verHistoria'))}</button>`;
+  // O que não dá para perder no capítulo em que a pessoa está
   const perde = todos.filter(x => x.it.perde && x.g.tipo !== 'missao' && x.it.cap != null && x.it.cap === F.cap).slice(0, 3);
-  if (perde.length) h += `<h3 class="h3">${esc(t('naoPercaCap', nomeCap(F.cap)))}</h3><div class="lista">${perde.map(x => linha(x, { grupo: true })).join('')}</div>`;
-  h += '</section>';
+  if (perde.length) h += `<section class="bloco"><h2 class="h2">${esc(t('naoPercaCap', nomeCap(F.cap)))}</h2><div class="lista">${perde.map(x => linha(x, { grupo: true })).join('')}</div></section>`;
 
   // Uma dica por vez
   const fase = F.cap <= 1 ? 'inicio' : F.cap <= 3 ? 'meio' : 'fim';
@@ -1420,7 +1765,8 @@ NOME_MAPA.b = NOME_MAPA.i = NOME_MAPA.a; NOME_MAPA.p = NOME_MAPA.m;
 // a escala em que uma caixa do desenho cabe inteira na tela (com a mesma folga de caixaDe)
 const encaixe = (b, W, H) => Math.min(W / ((b[2] - b[0]) * 1.14), H / ((b[3] - b[1]) * 1.27));
 const espaco = (g, v) => { if ('letterSpacing' in g) g.letterSpacing = v + 'px'; };
-function contaMapa(r) { let c = contasMapa.get(r.id); if (!c) { c = contaReg(r.itens); contasMapa.set(r.id, c); } return c; }
+const doMapa = l => { const f = ui.mapa.grupo; return !f ? l : f.startsWith('aba:') ? l.filter(x => x.g.aba === f.slice(4)) : f.startsWith('fam:') ? l.filter(x => x.g.fam === f.slice(4)) : l.filter(x => x.g.id === f); };   // com uma lista escolhida, o mapa conta e mostra só os itens dela
+function contaMapa(r) { let c = contasMapa.get(r.id); if (!c) { c = contaReg(doMapa(r.itens)); contasMapa.set(r.id, c); } return c; }
 // a vista de agora, já no formato da tela: s = pontos de tela para cada ponto do desenho; x, y = canto de cima à esquerda
 function vistaMapa() {
   const W = cvMapa.clientWidth, H = cvMapa.clientHeight, vb = vbAtual, s = Math.min(W / vb[2], H / vb[3]);
@@ -1663,7 +2009,7 @@ function tocarMapa(x, y) {
   irRegiao(id); desenhar(true);
 }
 // sai da busca e abre um lugar do mapa, com tudo o que tem nele
-function abrirLugar(id) { ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; ui.mapa.sel = REG.has(id) ? id : ''; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; desenhar(false); }
+function abrirLugar(id) { ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; ui.mapa.aberto = true; ui.mapa.item = ''; ui.mapa.sel = REG.has(id) ? id : ''; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; desenhar(false); }
 function ligarMapa(cv) {
   // apoio para as ferramentas de gravação e de teste: onde está cada marcador na tela e qual é a vista
   cv.mapa = { alvos: () => alvosMapa, vista: vistaMapa, sel: () => ui.mapa.sel,
@@ -1772,25 +2118,32 @@ function vMapaLupa(a) {
 }
 function vMapa() {
   const lupa = achar(); if (lupa) return vMapaLupa(lupa);
-  const sel = REG.get(ui.mapa.sel) || null, cheio = ui.mapa.cheio;
-  const c = contaReg(sel ? sel.itens : MAPA.todos);
+  const sel = REG.get(ui.mapa.sel) || null, cheio = ui.mapa.cheio, gf = GRUPO.get(ui.mapa.grupo) || null;
+  const fAba = ui.mapa.grupo.startsWith('aba:') ? ui.mapa.grupo.slice(4) : '', fFam = ui.mapa.grupo.startsWith('fam:') ? FAM(ui.mapa.grupo.slice(4)) : null;
+  const fNome = gf ? tituloCurto(gf) : fFam ? fFam.titulo : fAba ? (fAba === 'mundo' ? t('mundoLista') : t(fAba)) : '';
+  const alvo = sel && ITEM.get(ui.mapa.item) && ITEM.get(ui.mapa.item).it._r === sel.id ? ITEM.get(ui.mapa.item) : null;   // veio de "Ver no mapa" de um item: ele aparece primeiro
+  const c = contaReg(doMapa(sel ? sel.itens : MAPA.todos));
   let h = quadroDoMapa(cheio, cartaoMapa(sel, c)) + '<div class="mapa-t">';
   if (sel) { const p = REG.get(sel.p); h += `<button class="mapa-v" data-a="reg" data-id="${p ? esc(p.id) : ''}">‹ ${esc(p ? p.n : t('todaLeonida'))}</button>`; }
-  h += `<h1>${esc(sel ? sel.n : t('mundo'))}</h1>`;
+  else if (gf) h += `<button class="mapa-v" data-a="grp" data-id="${esc(gf.id)}">‹ ${esc(tituloCurto(gf))}</button>`;
+  h += `<h1>${esc(sel ? sel.n : fNome || t('mundo'))}</h1>`;
+  if (fNome) h += `<div class="ferr"><button class="chip" data-a="gmapa" data-id="">✕ ${esc(t('mapaSemLista'))}</button></div>`;
   if (c.total) h += `<div class="aba-p">${barra(c)}<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span></div>`;
   h += '</div>';
   if (!sel) {
     // mapa inteiro: as regiões em cartões e, embaixo, as listas do mundo
-    h += `<p class="mut mapa-d">${esc(t('mapaDica'))}</p><div class="lista">` + MAPA.regioes.filter(r => r.nivel === 1 && r.itens.length).map(r => {
-      const cr = contaReg(r.itens);
+    h += `<p class="mut mapa-d">${esc(t('mapaDica'))}</p><div class="lista">` + MAPA.regioes.filter(r => r.nivel === 1 && doMapa(r.itens).length).map(r => {
+      const cr = contaReg(doMapa(r.itens));
       return `<button class="area k-${r.k}" data-a="reg" data-id="${esc(r.id)}"><b>${esc(r.n)}</b><span>${esc(t('de', num(cr.feitos), num(cr.total)))}</span>${barra(cr)}</button>`;
     }).join('') + '</div>';
-    return h + `<section class="bloco"><h2 class="h2">${esc(t('mundoLista'))}</h2>${G.grupos.filter(g => g.aba === 'mundo').map(grupoHTML).join('')}</section>` + creditoMapa();
+    return h + creditoMapa();
   }
   // lugares dentro da região escolhida
-  const fil = sel.filhos.filter(r => r.itens.length).sort((a, b) => b.itens.length - a.itens.length);
-  if (fil.length) h += '<div class="ferr">' + fil.map(r => `<button class="chip" data-a="reg" data-id="${esc(r.id)}">${esc(r.n)} · ${num(r.itens.length)}</button>`).join('') + '</div>';
-  const porAba = {}; for (const x of sel.itens) porAba[x.g.aba] = (porAba[x.g.aba] || 0) + 1;
+  if (alvo) h += `<section class="cartao alvo"><p class="alvo-r">${ICO.mapa}${esc(t('aquiFica'))}</p><div class="lista">${linha(alvo)}</div>${alvo.it.local ? `<p class="alvo-l">${esc(alvo.it.local)}</p>` : ''}</section><h3 class="h3">${esc(t('tambemAqui'))}</h3>`;
+  const daqui = doMapa(sel.itens).filter(x => x !== alvo), nReg = r => doMapa(r.itens).length;
+  const fil = sel.filhos.filter(nReg).sort((a, b) => nReg(b) - nReg(a));
+  if (fil.length) h += '<div class="ferr">' + fil.map(r => `<button class="chip" data-a="reg" data-id="${esc(r.id)}">${esc(r.n)} · ${num(nReg(r))}</button>`).join('') + '</div>';
+  const porAba = {}; for (const x of daqui) porAba[x.g.aba] = (porAba[x.g.aba] || 0) + 1;
   const abas = ['historia', 'mundo', 'colecao', 'segredos'].filter(a => porAba[a]), at = abas.includes(ui.mapa.aba) ? ui.mapa.aba : 'tudo';
   h += `<div class="ferr"><button class="chip chip-f${ui.falta ? ' is-on' : ''}" data-a="falta" aria-pressed="${ui.falta}">${esc(t('soFalta'))}</button>`;
   if (abas.length > 1) {
@@ -1798,7 +2151,7 @@ function vMapa() {
       `<button class="chip${at === id ? ' is-on' : ''}" data-a="mchip" data-id="${id}" aria-pressed="${at === id}">${esc(n)}</button>`).join('');
   }
   h += '</div>';
-  const itens = sel.itens.filter(x => (at === 'tudo' || x.g.aba === at) && !(ui.falta && x.g.checavel !== false && feito(x.it.id)));
+  const itens = daqui.filter(x => (at === 'tudo' || x.g.aba === at) && !(ui.falta && x.g.checavel !== false && feito(x.it.id)));
   h += itens.length ? `<div class="lista">${itens.slice(0, ui.mapa.lim).map(x => linha(x, { grupo: true })).join('')}</div>` : `<p class="vazio">${esc(t('nadaRegiao'))}</p>`;
   if (itens.length > ui.mapa.lim) h += `<button class="btn-t" data-a="maisreg">${esc(t('mostrarMais', num(itens.length - ui.mapa.lim)))}</button>`;
   return h + creditoMapa();
@@ -1887,7 +2240,7 @@ function fecharFolha() {
   antesDaFolha = null;
 }
 function desenharFolha() {
-  const el = $('#folha'), c = $('#folha-c'), ver = { loja: vLoja, chave: vChave, obrigado: vObrigado, sobre: vSobre, seguro: vSeguro }[ui.folha];
+  const el = $('#folha'), c = $('#folha-c'), nf = String(ui.folha || ''), ver = nf.startsWith('info:') ? () => vInfo(nf.slice(5)) : nf.startsWith('fam:') ? () => vFam(nf.slice(4)) : nf.startsWith('cem:') ? () => vCemItem(nf.slice(4)) : { loja: vLoja, chave: vChave, obrigado: vObrigado, sobre: vSobre, seguro: vSeguro }[ui.folha];
   if (!ver || !G) { el.hidden = true; c.innerHTML = ''; document.documentElement.classList.remove('com-folha'); return; }
   c.innerHTML = `<button class="folha-x" data-a="fechar" aria-label="${esc(t('fechar'))}">×</button>` + ver();
   el.hidden = false; document.documentElement.classList.add('com-folha');
@@ -1979,20 +2332,68 @@ function compartilharItem(id) {
   const nome = nomeDe(x.it);
   compartilhar(nome, t('partilhaItem', nome), SITE + 'app/#i=' + encodeURIComponent(id));
 }
-// Endereço que termina em #i=<id> abre direto naquele item.
+// Endereço que termina em #g=<id> abre direto naquela lista (assim o "voltar" do celular fecha a lista).
+function grupoDoEndereco() {
+  const m = /^#g=(.+)$/.exec(location.hash); if (!m || !G) return false;
+  let id = m[1]; try { id = decodeURIComponent(id); } catch (e) { /* fica como veio */ }
+  const g = GRUPO.get(id); if (!g || !COM_CAPAS.has(g.aba)) return false;
+  ui.q = ''; $('#busca').value = ''; ui.item = ''; ui.aba = g.aba; ui.grupo = { [g.aba]: id };
+  F = frente(); desenhar(false); return true;
+}
+function abrirGrupo(id) { const g = GRUPO.get(id); if (!g) return false; if (!COM_CAPAS.has(g.aba)) return false; location.hash = 'g=' + encodeURIComponent(id); return true; }
+function fecharMapa() { ui.mapa.aberto = false; ui.mapa.op = ''; ui.mapa.grupo = ''; ui.mapa.sel = ''; ui.mapa.item = ''; ui.mapa.veio = ''; if (ui.mapa.cheio) telaCheiaMapa(false); }
+// O botão Voltar da barra de cima: fecha o que está por cima, sobe um nível e, no fim, chega à tela inicial.
+function voltarTela() {
+  if (ui.folha) { fecharFolha(); return; }
+  if (ui.item) {
+    const x = ITEM.get(ui.item), v = ui.volta; ui.volta = null;
+    if (x && x.g.tipo !== 'missao' && v) {   // veio da busca ou da lista do mapa: volta para lá, do jeito que estava
+      ui.q = v.q || ''; $('#busca').value = ui.q; ui.manterQ = true;
+      if (location.hash === v.hash) aoMudarEndereco(); else location.hash = v.hash; return;
+    }
+    if (x && abrirGrupo(x.g.id)) return;   // senão, a lista do item (a missão volta para a lista de missões do capítulo)
+    ir(x ? x.g.aba : 'inicio'); return;
+  }
+  if (ui.q.trim()) { ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; desenhar(false); return; }
+  if (ui.aba === 'mundo' && !ui.grupo.mundo) {
+    if (ui.mapa.aberto) {
+      if (ui.mapa.sel && ui.mapa.veio !== 'item') { const r = REG.get(ui.mapa.sel), p = r && REG.get(r.p); ui.mapa.sel = p ? p.id : ''; ui.mapa.lim = 40; desenhar(false); return; }
+      const gf = ui.mapa.veio === 'grupo' ? GRUPO.get(ui.mapa.grupo) : null, op = ui.mapa.veio === 'opcoes' ? ui.mapa.op : '', it = ui.mapa.veio === 'item' ? ITEM.get(ui.mapa.item) : null;
+      const hub = ui.mapa.veio === 'hub' ? ui.mapa.hub : null;
+      fecharMapa(); ui.mapa.op = op;
+      if (hub && hub.aba) { ui.chip[hub.aba] = hub.tipo || 'tudo'; ir(hub.aba); return; }   // veio do "Ver no mapa" de uma família: volta para a página dela
+      if (gf && abrirGrupo(gf.id)) return;                                   // veio do "Ver no mapa" de uma lista: volta para ela
+      if (it) { irItem(it.it.id); return; }                                    // veio de um item: volta para a página dele
+      desenhar(false); return;
+    }
+    if (ui.mapa.op) { ui.mapa.op = ''; desenhar(false); return; }
+  }
+  if (ui.grupo[ui.aba]) { const g = GRUPO.get(ui.grupo[ui.aba]); if (g && g.fam) ui.chip[ui.aba] = g.tipo; ir(ui.aba); return; }   // coleção de uma família: volta para a página da família
+  if (ui.tipoDe && ui.tipoDe === ui.aba && ui.chip[ui.aba] && ui.chip[ui.aba] !== 'tudo') { ui.chip[ui.aba] = 'tudo'; ui.tipoDe = ''; desenhar(false); return; }
+  ir('inicio');
+}
+function irMapa() { ui.grupo = {}; ui.item = ''; if (ui.aba === 'mundo') { if (location.hash !== '#mundo') history.replaceState(null, '', '#mundo'); desenhar(false); } else ir('mundo'); }
+// Endereço que termina em #i=<id> é a página daquele item (o mesmo endereço do botão Compartilhar).
 function itemDoEndereco() {
   const m = /^#i=(.+)$/.exec(location.hash); if (!m || !G) return false;
   let id = m[1]; try { id = decodeURIComponent(id); } catch (e) { /* fica como veio */ }
-  const x = ITEM.get(id);
-  history.replaceState(null, '', location.pathname + location.search + '#' + (x ? x.g.aba : 'inicio'));
-  ui.q = ''; $('#busca').value = '';
-  if (!x) { ui.aba = 'inicio'; F = frente(); desenhar(false); return true; }
-  ui.aba = x.g.aba; ui.chip[x.g.aba] = 'tudo'; ui.falta = false; ui.open.add(x.g.id);
-  if (livre(x)) ui.exp.add(id);
-  F = frente(); desenhar(false);
-  const el = document.getElementById('i-' + id); if (el) el.scrollIntoView({ block: 'center' });
-  if (!livre(x)) abrirFolha('loja');
+  const x = ITEM.get(id), aqui = location.pathname + location.search;
+  ui.q = ''; $('#busca').value = ''; ui.item = '';
+  if (!x) { history.replaceState(null, '', aqui + '#inicio'); ui.aba = 'inicio'; ui.grupo = {}; F = frente(); desenhar(false); return true; }
+  const emTela = COM_CAPAS.has(x.g.aba);
+  ui.aba = x.g.aba; if (ui.chip[x.g.aba] !== x.g.tipo) ui.chip[x.g.aba] = 'tudo'; ui.grupo = emTela ? { [x.g.aba]: x.g.id } : {};
+  if (!livre(x)) {   // item da versão completa: mostra a lista dele e a oferta
+    history.replaceState(null, '', aqui + '#' + (emTela ? 'g=' + encodeURIComponent(x.g.id) : x.g.aba));
+    F = frente(); desenhar(false); abrirFolha('loja'); return true;
+  }
+  ui.item = id; F = frente(); desenhar(false);
   return true;
+}
+// Abre a página de um item. Com "troca", a página nova ocupa o lugar da atual (andar de missão em missão não empilha telas).
+function irItem(id, troca) {
+  const h = '#i=' + encodeURIComponent(id);
+  if (troca) { history.replaceState(null, '', location.pathname + location.search + h); itemDoEndereco(); }
+  else if (location.hash === h) itemDoEndereco(); else location.hash = h;
 }
 function reconferir() {
   if (!LOJA.url || !lic.ok || !lic.chave) return;
@@ -2089,12 +2490,15 @@ function desenhar(manter) {
   if (!G) return;
   F = frente();
   // na aba do mapa a busca é a lupa do mapa: o mapa fica na tela e marca os achados. Nas outras abas, a busca troca a tela pela lista.
-  const noMapa = ui.aba === 'mundo' && !!MAPA, busca = !!ui.q.trim() && !noMapa;
+  const pag = ui.item && ITEM.get(ui.item), noMapa = !pag && ui.aba === 'mundo' && !!MAPA && !ui.grupo.mundo && ui.mapa.aberto, busca = !!ui.q.trim() && !noMapa;
   const y = window.scrollY, fx = manter ? ($('.ferr') || {}).scrollLeft || 0 : 0;
   $('#busca').placeholder = t(noMapa ? 'buscaMapaPh' : 'buscaPh');
   document.body.dataset.aba = busca ? 'busca' : ui.aba;
+  document.body.classList.toggle('lendo', !!pag && !busca);
   ambiente(ui.aba === 'cem' ? 'inicio' : ui.aba);
-  $('#conteudo').innerHTML = busca ? vBusca() : ui.aba === 'inicio' ? vInicio() : ui.aba === 'cem' ? vCem() : vAba(ui.aba);
+  $('#conteudo').innerHTML = busca ? vBusca() : pag ? vPagina(pag) : ui.aba === 'inicio' ? vInicio() : ui.aba === 'cem' ? vCem() : vAba(ui.aba);
+  const bv = $('#voltar'); bv.textContent = '‹ ' + t('voltarB'); bv.hidden = ui.aba === 'inicio' && !busca && !pag;   // fora da tela inicial, sempre dá para voltar
+  if (ui.rolarSec) { const alvo = [...document.querySelectorAll('h3.sec')].find(e => e.textContent === ui.rolarSec); ui.rolarSec = ''; if (alvo) setTimeout(() => alvo.scrollIntoView({ block: 'start' }), 60); }
   if (fx) { const f = $('.ferr'); if (f) f.scrollLeft = fx; }
   ui.ult = null;
   for (const b of document.querySelectorAll('.tab')) {
@@ -2104,7 +2508,7 @@ function desenhar(manter) {
   $('#limpa').hidden = !ui.q;
   window.scrollTo(0, manter ? y : 0);
   paralaxe();
-  if (MAPA && ui.aba === 'mundo' && !busca) mapaDepois(); else if (ui.mapa.cheio) telaCheiaMapa(false);
+  if (noMapa && !busca) mapaDepois(); else if (ui.mapa.cheio) telaCheiaMapa(false);
   if (!entrou) { entrou = true; setTimeout(() => document.body.classList.add('ja'), 1700); }
 }
 function abrirAtual() {
@@ -2117,10 +2521,11 @@ function ir(aba) {
   if (!ehTela(aba)) aba = 'inicio';
   ui.q = ''; $('#busca').value = '';
   if (location.hash.slice(1) !== aba) { location.hash = aba; return; }
-  ui.aba = aba; F = frente(); abrirAtual(); desenhar(false);
+  ui.aba = aba; ui.grupo = {}; ui.item = ''; F = frente(); desenhar(false);
 }
 function verGrupo(gid) {
   const g = GRUPO.get(gid); if (!g) return;
+  if (abrirGrupo(gid)) return;
   ui.q = ''; $('#busca').value = ''; ui.aba = g.aba; ui.chip[g.aba] = 'tudo'; ui.open.add(gid);
   if (location.hash.slice(1) !== g.aba) history.replaceState(null, '', '#' + g.aba);
   desenhar(false);
@@ -2133,20 +2538,32 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const id = b.dataset.id;
   switch (b.dataset.a) {
-    case 'aba': ir(id); break;
+    case 'aba': if (id === 'mundo' && !b.classList.contains('mapa-v')) fecharMapa(); if (ui.folha) fecharFolha(); ui.volta = null; ui.chip[id] = 'tudo'; ui.tipoDe = ''; ir(id); break;   // a aba abre inteira, sem o tipo que tinha ficado escolhido   // tocar na aba Mapa abre a página de opções, sem o mapa
+    case 'item': {   // abre a página do item; se veio da busca ou da lista do mapa, o Voltar devolve para lá
+      const daLista = !ui.item && (!!ui.q.trim() || (ui.aba === 'mundo' && ui.mapa.aberto && !ui.grupo.mundo));
+      ui.volta = daLista ? { hash: location.hash || '#' + ui.aba, q: ui.q } : null; irItem(id); break;
+    }
+    case 'passoabrir': { const x = F.proxima || MISSOES[0]; if (x) { ui.volta = null; irItem(x.it.id); } break; }
+    case 'voltar': voltarTela(); break;
+    case 'mapaop': ui.mapa.op = id; desenhar(false); break;
+    case 'tipo': { const [a, tp] = id.split(':'); ui.chip[a] = tp; ui.tipoDe = b.dataset.de === 'aba' ? a : ''; ir(a); break; }   // tipoDe: a página do tipo foi aberta por uma capa da própria aba (o Voltar devolve para a aba inteira)
+    case 'secao': { const k = id.indexOf(':'); ui.rolarSec = id.slice(k + 1); if (!abrirGrupo(id.slice(0, k))) ui.rolarSec = ''; break; }
+    case 'passoir': irItem(id, true); break;
+    case 'passofeita': { const k = MISSOES.findIndex(x => x.it.id === id), px = MISSOES[k + 1]; if (!feito(id)) alternar(id); if (px) irItem(px.it.id, true); break; }
     case 'chk': alternar(id); break;
     case 'desfazer': if (idDesfaz && feito(idDesfaz)) alternar(idDesfaz); fecharDesfazer(); break;
     case 'exp': vira(ui.exp, id); desenhar(true); break;
-    case 'grp': vira(ui.open, id); desenhar(true); break;
+    case 'grp': if (ui.folha) fecharFolha(); if (!abrirGrupo(id)) { vira(ui.open, id); desenhar(true); } break;
+    case 'gmapa': ui.mapa.grupo = GRUPO.has(id) || /^(aba|fam):/.test(id) ? id : ''; ui.mapa.aberto = true; ui.mapa.veio = b.dataset.de === 'hub' ? 'hub' : b.closest('.grade-g') || b.closest('.ferr') ? 'opcoes' : 'grupo'; if (ui.mapa.veio === 'hub') ui.mapa.hub = { aba: ui.aba, tipo: ui.chip[ui.aba] }; ui.mapa.item = ''; ui.mapa.sel = ''; ui.mapa.lim = 40; ui.mapa.aba = 'tudo'; mapaVisto = null; irMapa(); break;
     case 'rev': ui.rev.add(id); desenhar(true); break;
-    case 'chip': ui.chip[ui.aba] = id; desenhar(true); break;
+    case 'chip': ui.chip[ui.aba] = id; ui.tipoDe = ''; desenhar(true); break;
     case 'falta': ui.falta = !ui.falta; desenhar(true); break;
     case 'mais': fora(id, 1); break;
     case 'menos': fora(id, -1); break;
     case 'spoiler': ajustar('spoiler', !st.cfg.spoiler); break;
     case 'lang': ajustar('nome', id === 'pt' ? 'pt' : 'en'); break;
     case 'idioma': trocarIdioma(id); break;
-    case 'vergrupo': verGrupo(id); break;
+    case 'vergrupo': if (ui.folha) fecharFolha(); verGrupo(id); break;
     case 'cemexp': vira(ui.cem, id); desenhar(true); break;
     case 'cemchk': {
       const q = cemTem() && G.regra100.itens.find(x => x.id === id); if (!q) break;
@@ -2155,23 +2572,23 @@ document.addEventListener('click', e => {
       if (feito(cemId(q))) { const d = cemTotal(); faixa(d.pct >= 100 && antes < 100 ? t('cemTudo') : t('cemReqOk'), q.nome); }
       break;
     }
-    case 'cemmais': cemSomar(id, 1); break;
-    case 'cemmenos': cemSomar(id, -1); break;
+    case 'cemmais': cemSomar(id, 1); if (ui.folha) desenharFolha(); break;
+    case 'cemmenos': cemSomar(id, -1); if (ui.folha) desenharFolha(); break;
     case 'focobusca': { const i = $('#busca'); window.scrollTo(0, 0); i.focus(); break; }
     case 'rolar': { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); break; }
     case 'limpar': ui.q = ''; $('#busca').value = ''; ui.mapa.amplo = false; desenhar(false); break;
     case 'mamplo': ui.mapa.amplo = id === '1'; ui.mapa.sel = ''; ui.mapa.lim = 40; desenhar(true); break;
     case 'lugar': abrirLugar(id); break;
-    case 'bmapa': ui.mapa.sel = ''; ui.mapa.amplo = false; ui.mapa.lim = 40; ui.aba = 'mundo'; if (location.hash.slice(1) !== 'mundo') history.replaceState(null, '', '#mundo'); desenhar(false); break;
+    case 'bmapa': ui.mapa.aberto = true; ui.mapa.item = ''; ui.mapa.grupo = ''; ui.mapa.sel = ''; ui.mapa.amplo = false; ui.mapa.lim = 40; ui.aba = 'mundo'; if (location.hash.slice(1) !== 'mundo') history.replaceState(null, '', '#mundo'); desenhar(false); break;
     case 'folha': abrirFolha(id); break;
-    case 'reg': irRegiao(id); desenhar(true); break;
+    case 'reg': ui.mapa.item = ''; irRegiao(id); desenhar(true); break;
     case 'mzoom': zoomMapa(id > 0 ? 1.8 : 1 / 1.8, null, null, true); break;
     case 'mtudo': enquadrar(caixaDe(null)); break;
     case 'mcheio': telaCheiaMapa(!ui.mapa.cheio); desenhar(true); break;
     case 'mlista': { telaCheiaMapa(false); desenhar(true); const el = $('.mapa-t'); if (el) el.scrollIntoView({ block: 'start', behavior: semMov ? 'auto' : 'smooth' }); break; }
     case 'mchip': ui.mapa.aba = id; ui.mapa.lim = 40; desenhar(true); break;
     case 'maisreg': ui.mapa.lim += 60; desenhar(true); break;
-    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { ui.mapa.sel = x.it._r; irAoLugar = true; mapaVisto = null; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; ui.aba === 'mundo' ? desenhar(false) : ir('mundo'); } break; }
+    case 'nomapa': { const x = ITEM.get(id); if (x && x.it._r) { if (ui.folha) fecharFolha(); ui.mapa.grupo = ''; ui.mapa.aberto = true; ui.mapa.item = id; ui.mapa.veio = 'item'; ui.mapa.sel = x.it._r; irAoLugar = true; mapaVisto = null; ui.mapa.aba = 'tudo'; ui.mapa.lim = 40; irMapa(); } break; }
     case 'fechar': fecharFolha(); break;
     case 'cliente':
       comoCliente = !comoCliente; lic.ok = false; lic.chave = ''; lerLicenca();
@@ -2199,7 +2616,13 @@ $('#tut').addEventListener('pointerup', e => { if (tut.x0 == null) return; const
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.dobra) { if (d.open) ui.dobra.add(d.dataset.dobra); else ui.dobra.delete(d.dataset.dobra); } }, true);
 let tBusca = 0;
 $('#busca').addEventListener('input', e => { clearTimeout(tBusca); const v = e.target.value; tBusca = setTimeout(() => { ui.q = v; ui.mapa.amplo = false; if (ui.aba === 'mundo') { ui.mapa.sel = ''; ui.mapa.lim = 40; } desenhar(false); }, 140); });
-window.addEventListener('hashchange', () => { if (itemDoEndereco()) return; const a = location.hash.slice(1); ui.aba = ehTela(a) ? a : 'inicio'; ui.q = ''; $('#busca').value = ''; F = frente(); abrirAtual(); desenhar(false); });
+function aoMudarEndereco() {
+  if (itemDoEndereco() || grupoDoEndereco()) return;
+  const a = location.hash.slice(1); ui.aba = ehTela(a) ? a : 'inicio'; ui.grupo = {}; ui.item = '';
+  if (ui.manterQ) ui.manterQ = false; else { ui.q = ''; $('#busca').value = ''; }   // voltando de um item aberto pela busca, a busca continua lá
+  F = frente(); desenhar(false);
+}
+window.addEventListener('hashchange', aoMudarEndereco);
 
 function preparar(dados) {
   G = dados; G.grupos = G.grupos || [];
@@ -2207,6 +2630,7 @@ function preparar(dados) {
   for (const g of G.grupos) {
     g.itens = g.itens || []; GRUPO.set(g.id, g);
     let ordem = 0;
+    const fam = g.fam && FAM(g.fam) ? FAM(g.fam).titulo + ' standout' : '';
     for (const it of g.itens) {
       it._i = ordem++;
       if (it.cap == null && g.cap != null) it.cap = g.cap;
@@ -2216,7 +2640,7 @@ function preparar(dados) {
       if (it.onde && /^(n[aã]o|no|not) (informado|reported|specified)/i.test(it.onde)) it.onde = it.onde.replace(/^\S+ \S+\s*/, '').replace(/^\((.*)\)$/, '$1');
       it._s = norm([it.n, it.np, it.d, it.onde, it.local, it.como, it.rec, it.req, g.titulo, g.tituloPt].join(' '));
       // o que diz o que o item É: nome, seção, tipo e o título do grupo (o título de capítulo não entra: é nome de capítulo, não tipo de coisa)
-      it._n = norm([it.n, it.np, it.sec, (BUSCA_SECAO[L] || {})[norm(it.sec)], g.tipo === 'veiculo' ? it.onde : '', g.tipo === 'missao' ? '' : g.titulo, g.tipo === 'missao' ? '' : g.tituloPt, g.tipoNome].join(' '));
+      it._n = norm([it.n, it.np, it.sec, (BUSCA_SECAO[L] || {})[norm(it.sec)], g.tipo === 'veiculo' ? it.onde : '', g.tipo === 'missao' ? '' : g.titulo, g.tipo === 'missao' ? '' : g.tituloPt, g.tipoNome, fam].join(' '));
       const x = { it, g }; ITEM.set(it.id, x); porNoMapa(x);
     }
   }
@@ -2238,8 +2662,7 @@ Promise.all([L === 'pt' ? carregar('guia.json') : carregar(`guia.${L}.json`).cat
   prepararMapa(mapa);
   preparar(dados);
   const a = location.hash.slice(1);
-  ui.aba = ehTela(a) ? a : 'inicio';
-  F = frente(); abrirAtual(); desenhar(false);
+  if (!grupoDoEndereco()) { ui.aba = ehTela(a) ? a : 'inicio'; F = frente(); desenhar(false); }
   ligarNuvem();
   chegada();
   // a geografia do mapa chega depois, sem segurar a abertura do app; as letras do canvas esperam a fonte
