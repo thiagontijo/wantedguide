@@ -212,6 +212,16 @@ section { position: relative; }
 .passos li { counter-increment: p; padding: 22px 22px 22px; background: var(--vidro); border: 1px solid var(--linha); border-radius: 18px; font-size: 17.5px; color: var(--ink2); }
 .passos li::before { content: counter(p); display: block; margin-bottom: 8px; font: italic 800 50px/1 var(--f-disp); color: var(--agua); }
 .passos strong { color: #ffffff; }
+.como-grade { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.como-video .fone { width: 100%; max-width: 300px; margin: 0 auto; }
+.como-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: inherit; background: #000; }
+.como .passos { grid-template-columns: 1fr; gap: 10px; }
+.como .passos li { position: relative; padding: 16px 18px 16px 62px; }
+.como .passos li::before { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 38px; }
+.como-baixar { margin-top: 22px; }
+.como [hidden] { display: none !important; }
+.como-grade.sem-video { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .como-grade { grid-template-columns: 1fr; gap: 28px; } .como-video { order: 2; } .como-video .fone { max-width: 260px; } }
 
 /* perguntas */
 .faq details { border-top: 1px solid var(--linha); }
@@ -305,6 +315,28 @@ section { position: relative; }
   <span>154 misiones de la historia</span><span>95 misiones secundarias y ocultas</span><span>61 trucos</span><span>68 easter eggs</span><span>281 vehículos únicos y dónde está cada uno</span><span>95 cosas que desaparecen para siempre</span><span>2500+ cosas para marcar</span><span>Cero spoilers</span><span>Funciona sin internet</span>
   <span>154 misiones de la historia</span><span>95 misiones secundarias y ocultas</span><span>61 trucos</span><span>68 easter eggs</span><span>281 vehículos únicos y dónde está cada uno</span><span>95 cosas que desaparecen para siempre</span><span>2500+ cosas para marcar</span><span>Cero spoilers</span><span>Funciona sin internet</span>
 </div></div>
+
+<section class="bloco como" id="como" aria-labelledby="t-como">
+  <div class="wrap como-grade">
+    <div class="como-video sobe">
+      <div class="fone"><video id="vid-instalar" src="../video/instalar-en.mp4" poster="../video/instalar-en.jpg" muted playsinline loop preload="none" controls aria-label="Video: cómo instalar Wanted Guide en el iPhone"></video></div>
+    </div>
+    <div class="como-texto">
+      <p class="kick sobe">En 20 segundos</p>
+      <h2 class="titulo sobe" id="t-como">Cómo descargarlo</h2>
+      <p class="lead sobe">Se instala directo desde el navegador, sin tienda y sin registro. El ícono queda en la pantalla de inicio, como cualquier app.</p>
+      <div class="abas sobe" role="tablist" aria-label="Elige tu dispositivo">
+        <button role="tab" id="ab-ios" aria-selected="true" aria-controls="p-ios" data-p="ios">iPhone y iPad</button>
+        <button role="tab" id="ab-and" aria-selected="false" aria-controls="p-and" data-p="and" tabindex="-1">Android</button>
+        <button role="tab" id="ab-pc" aria-selected="false" aria-controls="p-pc" data-p="pc" tabindex="-1">Computadora</button>
+      </div>
+      <ol class="passos" id="p-ios" role="tabpanel" aria-labelledby="ab-ios"><li>Abre <strong>wantedguide.app</strong> en <strong>Safari</strong> y toca <strong>Descargar gratis</strong>.</li><li>Toca el botón <strong>☰</strong> de la barra de direcciones y luego <strong>Compartir</strong>.</li><li>Toca <strong>Ver más</strong> y <strong>Añadir a pantalla de inicio</strong>. Listo.</li></ol>
+      <ol class="passos" id="p-and" role="tabpanel" aria-labelledby="ab-and" hidden><li>Abre este sitio en <strong>Chrome</strong> y toca <strong>Descargar gratis</strong>.</li><li>Toca <strong>Instalar</strong> en la barra que aparece abajo.</li><li>Confirma. Wanted Guide entra en tu lista de apps.</li></ol>
+      <ol class="passos" id="p-pc" role="tabpanel" aria-labelledby="ab-pc" hidden><li>Ábrelo en <strong>Chrome</strong> o <strong>Edge</strong> y haz clic en <strong>Descargar gratis</strong>.</li><li>Haz clic en <strong>Instalar</strong> en la barra de la app o en el ícono de la barra de direcciones.</li><li>Se abre en su propia ventana, al lado del juego.</li></ol>
+      <a class="baixar como-baixar sobe" href="../app/?instalar&amp;lang=es"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14M5 10l7 7 7-7M3 22h18"/></svg>Descargar gratis</a>
+    </div>
+  </div>
+</section>
 
 <section class="bloco nums" aria-labelledby="t-nums">
   <div class="wrap">
@@ -474,21 +506,6 @@ section { position: relative; }
 </section>
 
 
-<section class="bloco como" id="como" aria-labelledby="t-como">
-  <div class="wrap">
-    <p class="kick sobe">En 10 segundos</p>
-    <h2 class="titulo sobe" id="t-como">Cómo descargarla</h2>
-    <p class="lead sobe">Se instala directo desde el navegador, sin tienda y sin registro. Queda en tu pantalla de inicio con su ícono, como cualquier app.</p>
-    <div class="abas sobe" role="tablist" aria-label="Elige tu dispositivo">
-      <button role="tab" id="ab-ios" aria-selected="true" aria-controls="p-ios" data-p="ios">iPhone y iPad</button>
-      <button role="tab" id="ab-and" aria-selected="false" aria-controls="p-and" data-p="and" tabindex="-1">Android</button>
-      <button role="tab" id="ab-pc" aria-selected="false" aria-controls="p-pc" data-p="pc" tabindex="-1">Computadora</button>
-    </div>
-    <ol class="passos" id="p-ios" role="tabpanel" aria-labelledby="ab-ios"><li>Abre este sitio en <strong>Safari</strong> y toca <strong>Descargar gratis</strong>.</li><li>Toca el botón <strong>Compartir</strong>, el cuadrado con la flecha hacia arriba.</li><li>Elige <strong>Agregar a inicio</strong> (o <strong>Añadir a pantalla de inicio</strong>). Listo, aparece el ícono.</li></ol>
-    <ol class="passos" id="p-and" role="tabpanel" aria-labelledby="ab-and" hidden><li>Abre este sitio en <strong>Chrome</strong> y toca <strong>Descargar gratis</strong>.</li><li>Toca <strong>Instalar</strong> en la barra que aparece abajo.</li><li>Confirma. Wanted Guide entra en tu lista de apps.</li></ol>
-    <ol class="passos" id="p-pc" role="tabpanel" aria-labelledby="ab-pc" hidden><li>Ábrelo en <strong>Chrome</strong> o <strong>Edge</strong> y haz clic en <strong>Descargar gratis</strong>.</li><li>Haz clic en <strong>Instalar</strong> en la barra de la app o en el ícono de la barra de direcciones.</li><li>Se abre en su propia ventana, al lado del juego.</li></ol>
-  </div>
-</section>
 
 <section class="bloco faq" aria-labelledby="t-faq">
   <div class="wrap">
@@ -549,6 +566,9 @@ section { position: relative; }
     }), { threshold: .4 });
     nums.forEach(n => io2.observe(n));
   }
+  // vídeo do tutorial: toca mudo quando aparece, pausa quando sai da tela
+  const vid = document.getElementById('vid-instalar');
+  if (vid && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: .45 }).observe(vid);
   // abas do "como baixar"; abre na do aparelho de quem está vendo
   const abas = [...document.querySelectorAll('[role="tab"]')];
   function escolher(id, foco) {
@@ -558,6 +578,9 @@ section { position: relative; }
       document.getElementById(b.getAttribute('aria-controls')).hidden = !sim;
       if (sim && foco) b.focus();
     });
+    // o vídeo mostra o caminho do iPhone: some na aba do Android, que só tem um toque
+    const cv = document.querySelector('.como-video');
+    if (cv) { cv.hidden = id === 'and'; document.querySelector('.como-grade').classList.toggle('sem-video', id === 'and'); if (id === 'and' && vid) vid.pause(); }
   }
   abas.forEach((b, i) => {
     b.addEventListener('click', () => escolher(b.dataset.p));
