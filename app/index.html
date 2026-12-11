@@ -210,6 +210,7 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .grp { margin-top: 12px; scroll-margin-top: 84px; border-radius: var(--r); background: var(--vidro); border: 1px solid var(--linha); box-shadow: var(--painel); overflow: hidden; }
 .grp-h { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; width: 100%; background: none; border: 0; padding: 18px 16px 17px; text-align: left; }
 .grp-t { min-width: 0; font-weight: 700; font-size: 20.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.cap-e { display: block; margin-bottom: 5px; font: 700 13px/1.1 var(--f-disp); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
 .grp-t small { display: block; margin-top: 4px; font-weight: 500; font-size: 15.5px; color: var(--ink3); }
 .grp-n { font: 700 17.5px/1 var(--f-disp); letter-spacing: .06em; color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .is-full > .grp-h .grp-n { color: var(--verde); }
@@ -368,6 +369,7 @@ details.dobra .item { background: var(--vidro2); box-shadow: none; }
 .item.is-trava .row-t { color: var(--ink2); }
 .oferta { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; width: 100%; margin-top: 12px; padding: 14px 14px 14px 16px; border: 1px solid rgba(255, 194, 71, .5); border-radius: var(--r);
   background: linear-gradient(110deg, rgba(255, 194, 71, .2), rgba(255, 61, 139, .16)), var(--vidro); text-align: left; box-shadow: var(--painel); }
+.oferta.doar { color: inherit; text-decoration: none; box-sizing: border-box; }
 .oferta b { font: italic 800 23px/1.05 var(--f-disp); text-transform: uppercase; }
 .oferta small { grid-column: 1; color: var(--ink2); font-size: 14.5px; line-height: 1.3; }
 .oferta .preco { grid-row: 1 / span 2; grid-column: 2; padding: 11px 14px; border-radius: 999px; background: var(--ouro); color: var(--tinta); font: 800 18px/1 var(--f-disp); letter-spacing: .03em; white-space: nowrap; }
@@ -756,7 +758,7 @@ Object.assign(TX.pt, {
   loja3: 'Mais de {0} itens: segredos, colecionáveis, armas e carros raros', loja4: 'Abre sem internet, em português, inglês e espanhol',
   umaVez: 'pagamento único', desbloquear: 'Desbloquear tudo', jaComprei: 'Já comprei: digitar a chave',
   lojaN: 'O pagamento é feito na página segura da loja. A chave aparece na tela e chega no seu e-mail.',
-  chaveT: 'Digite a sua chave', chaveP: 'A chave apareceu na tela depois da compra e está no e-mail de confirmação.', chavePh: 'Cole a chave aqui', ativar: 'Ativar', conferindo: 'Conferindo…',
+  chaveT: 'Digite a sua chave', chaveP: 'A chave apareceu na tela depois da compra e está no e-mail de confirmação.', chavePh: 'Cole a chave ou o código', ativar: 'Ativar', conferindo: 'Conferindo…',
   chaveErro: 'Essa chave não foi reconhecida. Confira se copiou inteira.', chaveRede: 'Não consegui conferir agora. Veja a internet e tente de novo.', chaveAjuda: 'Não achou a chave? Fale com a gente',
   liberado: 'Tudo liberado!', obrigado: 'Obrigado por apoiar o Wanted Guide', obrigadoT: 'Compra confirmada',
   obrigadoP: 'A versão completa já está ativa neste aparelho. Guarde a sua chave: ela libera o app em outro aparelho.',
@@ -764,7 +766,8 @@ Object.assign(TX.pt, {
   copiarChave: 'Copiar a chave', chaveCopiada: 'Chave copiada', comecar: 'Começar',
   compartilhar: 'Compartilhar', compartilharApp: 'Compartilhar o app', partilhaApp: 'Guia de fã com as missões em ordem, o mapa e os segredos, com checklist até os 100%.', partilhaItem: '{0}: veja no Wanted Guide', linkCopiado: 'Link copiado',
   contato: 'Fale com a gente', comoUsar: 'Como usar', sobre: 'Sobre', sobreP: 'Guia de fã com checklist, feito para você não perder nada do jogo.', completaAtiva: 'Versão completa ativa',
-  termos: 'Termos, privacidade e reembolso', produtoDa: 'Um produto', fechar: 'Fechar', ofertaP: 'Tudo liberado com um pagamento só', maisCoisas: 'Mais'
+  termos: 'Termos, privacidade e reembolso', produtoDa: 'Um produto', fechar: 'Fechar', ofertaP: 'Tudo liberado com um pagamento só', maisCoisas: 'Mais',
+  doarT: 'Gostou do app? Apoie', doarP: 'O Wanted Guide é grátis. Doe quanto quiser para manter tudo atualizado.', doar: 'Doar'
 });
 Object.assign(TX.en, {
   travado: 'Full version only', completa2: 'Full version', lojaT: 'Everything unlocked, forever',
@@ -772,7 +775,7 @@ Object.assign(TX.en, {
   loja3: 'Over {0} items: secrets, collectibles, weapons and rare cars', loja4: 'Works offline, in English, Portuguese and Spanish',
   umaVez: 'one-time payment', desbloquear: 'Unlock everything', jaComprei: 'Already bought: enter your key',
   lojaN: "You pay on the store's secure page. Your key shows on screen and arrives by email.",
-  chaveT: 'Enter your key', chaveP: 'Your key was shown after the purchase and is in the confirmation email.', chavePh: 'Paste your key here', ativar: 'Activate', conferindo: 'Checking…',
+  chaveT: 'Enter your key', chaveP: 'Your key was shown after the purchase and is in the confirmation email.', chavePh: 'Paste your key or code', ativar: 'Activate', conferindo: 'Checking…',
   chaveErro: "That key wasn't recognized. Check that you copied all of it.", chaveRede: "Couldn't check right now. Check your connection and try again.", chaveAjuda: "Can't find your key? Contact us",
   liberado: 'Everything unlocked!', obrigado: 'Thanks for supporting Wanted Guide', obrigadoT: 'Purchase confirmed',
   obrigadoP: 'The full version is active on this device. Keep your key: it unlocks the app on another device.',
@@ -780,7 +783,8 @@ Object.assign(TX.en, {
   copiarChave: 'Copy key', chaveCopiada: 'Key copied', comecar: 'Start',
   compartilhar: 'Share', compartilharApp: 'Share the app', partilhaApp: 'Fan guide with every mission in order, the map and the secrets, plus a checklist to 100%.', partilhaItem: '{0}: see it on Wanted Guide', linkCopiado: 'Link copied',
   contato: 'Contact us', comoUsar: 'How to use', sobre: 'About', sobreP: "A fan guide with a checklist, made so you don't miss anything in the game.", completaAtiva: 'Full version active',
-  termos: 'Terms, privacy and refunds', produtoDa: 'A product by', fechar: 'Close', ofertaP: 'Everything unlocked with a single payment', maisCoisas: 'More'
+  termos: 'Terms, privacy and refunds', produtoDa: 'A product by', fechar: 'Close', ofertaP: 'Everything unlocked with a single payment', maisCoisas: 'More',
+  doarT: 'Like the app? Support it', doarP: 'Wanted Guide is free. Give what you want to keep it up to date.', doar: 'Donate'
 });
 Object.assign(TX.es, {
   travado: 'Solo en la versión completa', completa2: 'Versión completa', lojaT: 'Todo desbloqueado, para siempre',
@@ -788,7 +792,7 @@ Object.assign(TX.es, {
   loja3: 'Más de {0} ítems: secretos, coleccionables, armas y autos raros', loja4: 'Funciona sin internet, en español, inglés y portugués',
   umaVez: 'pago único', desbloquear: 'Desbloquear todo', jaComprei: 'Ya compré: escribir la clave',
   lojaN: 'El pago se hace en la página segura de la tienda. La clave aparece en pantalla y llega a tu correo.',
-  chaveT: 'Escribe tu clave', chaveP: 'La clave apareció después de la compra y está en el correo de confirmación.', chavePh: 'Pega tu clave aquí', ativar: 'Activar', conferindo: 'Comprobando…',
+  chaveT: 'Escribe tu clave', chaveP: 'La clave apareció después de la compra y está en el correo de confirmación.', chavePh: 'Pega tu clave o código', ativar: 'Activar', conferindo: 'Comprobando…',
   chaveErro: 'No reconocimos esa clave. Revisa que la copiaste completa.', chaveRede: 'No pude comprobarla ahora. Revisa tu conexión e inténtalo de nuevo.', chaveAjuda: '¿No encuentras tu clave? Escríbenos',
   liberado: '¡Todo desbloqueado!', obrigado: 'Gracias por apoyar Wanted Guide', obrigadoT: 'Compra confirmada',
   obrigadoP: 'La versión completa ya está activa en este dispositivo. Guarda tu clave: desbloquea la app en otro dispositivo.',
@@ -796,7 +800,8 @@ Object.assign(TX.es, {
   copiarChave: 'Copiar la clave', chaveCopiada: 'Clave copiada', comecar: 'Empezar',
   compartilhar: 'Compartir', compartilharApp: 'Compartir la app', partilhaApp: 'Guía de fans con todas las misiones en orden, el mapa y los secretos, con checklist hasta el 100%.', partilhaItem: '{0}: míralo en Wanted Guide', linkCopiado: 'Enlace copiado',
   contato: 'Escríbenos', comoUsar: 'Cómo usar', sobre: 'Acerca de', sobreP: 'Una guía de fans con checklist, hecha para que no te pierdas nada del juego.', completaAtiva: 'Versión completa activa',
-  termos: 'Términos, privacidad y reembolsos', produtoDa: 'Un producto de', fechar: 'Cerrar', ofertaP: 'Todo desbloqueado con un solo pago', maisCoisas: 'Más'
+  termos: 'Términos, privacidad y reembolsos', produtoDa: 'Un producto de', fechar: 'Cerrar', ofertaP: 'Todo desbloqueado con un solo pago', maisCoisas: 'Más',
+  doarT: '¿Te gusta la app? Apóyala', doarP: 'Wanted Guide es gratis. Dona lo que quieras para mantenerla al día.', doar: 'Donar'
 });
 // textos do mapa (a aba "mundo" passa a se chamar Mapa)
 Object.assign(TX.pt, { comoPegar: 'Como pegar', quantoVale: 'Quanto vale', tv_c: 'Carro', tv_m: 'Moto', tv_s: 'Scooter', tv_p: 'Bicicleta', tv_b: 'Barco', tv_a: 'Aeronave', famListas: '{0} coleções', passoProxC: 'Próxima', passoComeca: 'Como e quando começa', comoFunciona: 'Como funciona', verItem: 'Abrir', voltarB: 'Voltar', passoT: 'Missões passo a passo', passoN: 'Missão {0} de {1}', passoSub: 'Próxima: {0}', passoAntes: 'Antes de começar', passoPassos: 'Passo a passo', passoFeita: 'Feita. Ir para a próxima', passoProx: 'Próxima missão', passoAnt: 'Anterior', passoPular: 'Pular', passoTodas: 'Lista de missões', passoTrava: 'Esta missão faz parte da versão completa.', passoFim: 'Você fechou todas as missões da história.', icoCem: 'Zerar 100%', icoCarros: 'Carros raros', icoArmas: 'Armas', icoJoias: 'Joias e roubos', icoRelogios: 'Relógios de luxo', mapaPergunta: 'O que você quer ver no mapa?', mapaOpTudo: 'Tudo', mapaOpDe: 'Tudo de {0}', mapaEscolha: 'Escolha a lista', aquiFica: 'Fica aqui', tambemAqui: 'Também neste lugar', mapaSemLista: 'Mostrar tudo no mapa', mapaCredito: 'Desenho próprio, não oficial: as cores e o traço são do app, não do jogo. As divisas de condados e cidades são aproximadas.', mapaGeo: 'Geografia:', mapaMudou: ', simplificada e redesenhada.', mapaLugares: 'Posição dos lugares:', mundo: 'Mapa', noMundo: 'Mundo', mapaDica: 'Arraste e aproxime o mapa. Toque num lugar para ver tudo o que tem lá.', mapaMais: 'Aproximar', mapaMenos: 'Afastar', mapaTudo: 'Ver Leonida inteira', mapaCheio: 'Mapa em tela cheia', mapaSair: 'Voltar', mapaLista: 'Ver a lista', mapaRotulo: 'Mapa de Leonida', mundoLista: 'Missões e atividades', verNoMapa: 'Ver no mapa', mostrarMais: 'Mostrar mais ({0})', nadaRegiao: 'Nada aqui com esse filtro.', todaLeonida: 'Leonida' });
@@ -1202,6 +1207,9 @@ function estrelas() {
 }
 const pct = c => (c.total ? Math.round(100 * c.feitos / c.total) : 0);
 const barra = c => `<span class="bar"><i style="width:${pct(c)}%"></i></span>`;
+// Etiqueta "Capítulo N" em cima do nome dos capítulos da história (o prólogo já tem o nome no título).
+const rotCap = g => (g && g.tipo === 'missao' && (g.cap || 0) >= 1 ? t('capitulo', g.cap) : '');
+const capE = (g, tag) => { const r = rotCap(g); return r ? `<${tag} class="cap-e">${esc(r)}</${tag}>` : ''; };
 const nomeCap = n => { const g = G.grupos.find(x => x.tipo === 'missao' && x.cap === n); return g ? tituloCurto(g) : (n ? t('capitulo', n) : t('prologo')); };
 
 /* ---------- pedaços de tela ---------- */
@@ -1267,7 +1275,7 @@ function passos(s) {
 function grupoHTML(g) {
   const c = contagem(g), ab = ui.open.has(g.id), chk = g.checavel !== false;
   let h = `<section class="grp${ab ? ' is-open' : ''}${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" id="g-${esc(g.id)}">`;
-  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${esc(tituloCurto(g))}${nomePt() && g.tituloPt && !quaseIgual(g.tituloPt, g.tituloOr || g.titulo) ? `<small>${esc(g.tituloOr || g.titulo)}</small>` : ''}</span>`;
+  h += `<button class="grp-h" data-a="grp" data-id="${esc(g.id)}" aria-expanded="${ab}"><span class="grp-t">${capE(g, 'em')}${esc(tituloCurto(g))}${nomePt() && g.tituloPt && !quaseIgual(g.tituloPt, g.tituloOr || g.titulo) ? `<small>${esc(g.tituloOr || g.titulo)}</small>` : ''}</span>`;
   h += `<span class="grp-n">${chk ? t('de', num(c.feitos), num(c.total)) : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
   if (ab) h += corpo(g, c);
   return h + '</section>';
@@ -1280,7 +1288,7 @@ const FAM = id => (G && G.familias && G.familias[id]) || null;
 function capaHTML(g) {
   const c = contagem(g), chk = g.checavel !== false, src = fotoGrupo(g);
   return `<button class="gcapa${chk && c.total && c.feitos >= c.total ? ' is-full' : ''}" data-a="grp" data-id="${esc(g.id)}">`
-    + (src ? `<span class="gcapa-i"><img src="${src}" alt="" loading="lazy"></span>` : semFoto(g)) + `<b>${esc(tituloCurto(g))}</b>`
+    + (src ? `<span class="gcapa-i"><img src="${src}" alt="" loading="lazy"></span>` : semFoto(g)) + `<b>${capE(g, 'em')}${esc(tituloCurto(g))}</b>`
     + `<span class="gcapa-n">${chk ? t('de', num(c.feitos), num(c.total)) : num(c.listados)}</span>${chk ? barra(c) : ''}</button>`;
 }
 function capaFam(fid, gs, acao, alvo) {
@@ -1367,7 +1375,7 @@ function vFam(fid) {
 function vGrupo(g) {
   const c = contagem(g), chk = g.checavel !== false;
   let h = `<header class="banner"><div class="cena"><i class="ph" style="background-image:url(img/fundo-${g.aba}.jpg)"></i></div><div class="banner-t">`
-    + `<h1>${esc(tituloCurto(g))}</h1>`;
+    + capE(g, 'p') + `<h1>${esc(tituloCurto(g))}</h1>`;
   if (chk && c.total) h += `<div class="aba-p">${barra(c)}<span class="grana">${esc(t('de', num(c.feitos), num(c.total)))}</span></div>`;
   h += '</div></header>';
   if (MAPA && g.itens.some(it => it._r)) h += `<button class="btn-mapa" data-a="gmapa" data-id="${esc(g.id)}">${ICO.mapa}${esc(t('verNoMapa'))}</button>`;
@@ -1633,6 +1641,7 @@ function vInicio() {
     + '</section>';
 
   // Só aparece com a loja aberta e antes da compra
+  if (!LOJA.url && LOJA.doacao) h += `<a class="oferta doar" href="${esc(LOJA.doacao)}" target="_blank" rel="noopener"><b>${esc(t('doarT'))}</b><small>${esc(t('doarP'))}</small><span class="preco">${esc(t('doar'))} ♥</span></a>`;
   if (!pago()) h += `<button class="oferta" data-a="folha" data-id="loja"><b>${esc(t('completa2'))}</b><small>${esc(t('ofertaP'))}</small><span class="preco">${esc(LOJA.preco[L])}</span></button>`;
 
   // O que não dá para perder no capítulo em que a pessoa está
@@ -2185,6 +2194,7 @@ const CONTATO = 'info@wantedguide.app';
 const ANO = new Date().getFullYear();
 const LOJA = {
   url: '',                                               // endereço do checkout
+  doacao: '',                                            // página de doação (app grátis)
   tipo: '',                                              // qual loja confere a chave (ver CONFERE)
   produto: '',                                           // código do produto na loja
   preco: { pt: 'US$ 0,99', en: '$0.99', es: 'US$ 0.99' },
@@ -2192,6 +2202,7 @@ const LOJA = {
   gratisPorGrupo: 3                                      // itens liberados em cada lista
 };
 function aplicarLoja(c) {
+  if (c && https(c.doacao)) LOJA.doacao = c.doacao;
   if (!c || !c.aberta || !https(c.url)) return;
   LOJA.url = c.url; LOJA.tipo = String(c.tipo || ''); LOJA.produto = String(c.produto || '');
   if (c.preco) LOJA.preco = Object.assign({}, LOJA.preco, c.preco);
@@ -2215,6 +2226,8 @@ const PEDIU_DEMO = new URLSearchParams(location.search).get('loja') === 'demo';
 let comoCliente = false;
 try { comoCliente = localStorage.getItem('wanted:cliente') === '1'; } catch (e) { /* sem armazenamento */ }
 const CHAVE_DEMO = 'DEMO-TESTE-0000';
+// Códigos de acesso grátis: liberam tudo sem pagar, em qualquer aparelho. Maiúsculas ou minúsculas tanto faz.
+const CODIGOS_GRATIS = ['GTA1000'];
 const demo = () => !LOJA.url && (PEDIU_DEMO || (comoCliente && dono()));
 const lic = { chave: '', ok: false };
 function lerLicenca() { try { const b = JSON.parse(localStorage.getItem('wanted:licenca') || 'null'); if (b && b.k) { lic.chave = String(b.k); lic.ok = true; } } catch (e) { /* sem armazenamento */ } }
@@ -2230,11 +2243,12 @@ async function ativar(chave) {
   chave = String(chave || '').trim();
   if (!chave) return false;
   let ok;
-  if (demo()) ok = /^demo/i.test(chave);
+  if (CODIGOS_GRATIS.includes(chave.toUpperCase())) ok = true;
+  else if (demo()) ok = /^demo/i.test(chave);
   else { try { ok = !!(await LOJA.verificar(chave, true)); } catch (e) { ok = null; } }
   if (ok) {
     lic.chave = chave; lic.ok = true;
-    if (!demo()) try { localStorage.setItem('wanted:licenca', JSON.stringify({ k: chave, t: Date.now() })); } catch (e) { /* vale só nesta sessão */ }
+    if (!demo() || ok === true && CODIGOS_GRATIS.includes(chave.toUpperCase())) try { localStorage.setItem('wanted:licenca', JSON.stringify({ k: chave, t: Date.now() })); } catch (e) { /* vale só nesta sessão */ }
   }
   return ok;
 }
@@ -2408,7 +2422,7 @@ function irItem(id, troca) {
   else if (location.hash === h) itemDoEndereco(); else location.hash = h;
 }
 function reconferir() {
-  if (!LOJA.url || !lic.ok || !lic.chave) return;
+  if (!LOJA.url || !lic.ok || !lic.chave || CODIGOS_GRATIS.includes(lic.chave.toUpperCase())) return;
   let b = null; try { b = JSON.parse(localStorage.getItem('wanted:licenca') || 'null'); } catch (e) { return; }
   if (!b || Date.now() - (b.v || b.t || 0) < 864e5) return;
   LOJA.verificar(lic.chave, false).then(ok => {
