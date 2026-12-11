@@ -2240,7 +2240,7 @@ let comoCliente = false;
 try { comoCliente = localStorage.getItem('wanted:cliente') === '1'; } catch (e) { /* sem armazenamento */ }
 const CHAVE_DEMO = 'DEMO-TESTE-0000';
 // Códigos de acesso grátis: liberam tudo sem pagar, em qualquer aparelho. Maiúsculas ou minúsculas tanto faz.
-const CODIGOS_GRATIS = ['GTA1000'];
+const CODIGOS_GRATIS = [];
 const demo = () => !LOJA.url && (PEDIU_DEMO || (comoCliente && dono()));
 const lic = { chave: '', ok: false };
 function lerLicenca() { try { const b = JSON.parse(localStorage.getItem('wanted:licenca') || 'null'); if (b && b.k) { lic.chave = String(b.k); lic.ok = true; } } catch (e) { /* sem armazenamento */ } }
